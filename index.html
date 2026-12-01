@@ -608,7 +608,7 @@
 
       grid.innerHTML = filtered.map(({ item, originalIdx }) => `
         <article class="bento-card rounded-3xl overflow-hidden flex flex-col justify-between">
-          <div onclick="window.location.href='news.html?id=' + encodeURIComponent(item.id)" class="cursor-pointer group">
+          <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block cursor-pointer group">
             ${item.photoUrl
               ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-48 object-cover border-b border-neutral-100 group-hover:scale-[1.02] transition-transform duration-300" />`
               : `<div class="w-full h-36 bg-gradient-to-r from-red-700 to-neutral-900 flex items-center justify-center text-white font-bold text-xs px-4 text-center">सब कुछ घर बैठे न्यूज़ • अतरौली</div>`
@@ -624,7 +624,7 @@
               <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${escapeHtml(item.body)}</p>
               <span class="inline-block mt-2.5 text-[11px] font-bold text-red-600">पूरी खबर पढ़ें →</span>
             </div>
-          </div>
+          </a>
 
           <div class="px-5 py-3 bg-neutral-50/90 border-t border-neutral-100 flex items-center justify-between gap-2 text-[11px]">
             <span class="font-bold text-neutral-800 truncate">📍 ${escapeHtml(item.panchayat)} (${escapeHtml(item.block)})</span>

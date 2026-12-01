@@ -11,168 +11,232 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --skgb-red: #DC2626;
+      --skgb-ink: #111827;
+      --skgb-bg: #F5F5F7;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Devanagari", sans-serif;
-      background-color: #F4F5F7;
-      color: #1D1D1F;
+      background-color: var(--skgb-bg);
+      color: var(--skgb-ink);
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
-    .apple-glass {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
+    }
+    .bento-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(229, 231, 235, 0.95);
+      box-shadow: 0 4px 20px -2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.02);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -8px rgba(17, 24, 39, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- ================= 1. टॉप नेविगेशन ================= -->
-  <header class="sticky top-0 z-40 apple-glass border-b border-neutral-200/80 px-4 sm:px-8 py-3">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center space-x-3">
-        <a href="index.html">
-          <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-12 w-auto object-contain" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/E31B23/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
+  <!-- ================= 1. मॉडर्न स्टिकी नेविगेशन ================= -->
+  <header class="sticky top-0 z-40 glass-nav px-4 sm:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center space-x-3.5">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/E31B23/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
         </a>
-        <div class="hidden md:block border-l border-neutral-300 pl-3">
-          <span class="text-xs font-bold text-neutral-900 block leading-tight">अतरौली तहसील डिजिटल संवाद नेटवर्क</span>
-          <span class="text-[10px] text-neutral-500 font-medium">234 ग्राम पंचायतें • स्वतंत्र एवं निष्पक्ष ग्रामीण पत्रकारिता</span>
+        <div class="hidden md:block border-l border-neutral-200 pl-3.5">
+          <span class="text-xs font-extrabold text-neutral-900 block tracking-tight">सब कुछ घर बैठे न्यूज़</span>
+          <span class="text-[11px] text-neutral-500 font-medium">अतरौली तहसील • 234 ग्राम पंचायत संवाद नेटवर्क</span>
         </div>
       </div>
 
-      <div class="flex items-center space-x-2">
-        <a href="report.html" class="text-xs px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-black text-white font-bold shadow-sm transition flex items-center gap-1.5">
+      <nav class="flex items-center space-x-2">
+        <a href="#live-news-section" class="hidden lg:inline-block text-xs px-3 py-2 rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-semibold transition">
+          ताज़ा खबरें
+        </a>
+        <a href="#pillars-section" class="hidden lg:inline-block text-xs px-3 py-2 rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-semibold transition">
+          3 स्तंभ
+        </a>
+        <a href="report.html" class="text-xs px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-black text-white font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
           <span>✍️</span> <span>खबर भेजें</span>
         </a>
-        <a href="id.html" class="text-xs px-3.5 py-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold border border-neutral-300 transition">
+        <a href="id.html" class="text-xs px-3.5 py-2 rounded-full bg-white hover:bg-neutral-100 text-neutral-800 font-semibold border border-neutral-200 transition">
           आई-कार्ड
         </a>
-        <a href="#join-section" class="hidden sm:inline-block text-xs px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold shadow-sm transition">
+        <a href="#join-section" class="hidden sm:inline-block text-xs px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold shadow-sm shadow-red-600/20 transition active:scale-95">
           टीम से जुड़ें
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 w-full space-y-12">
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 w-full space-y-14">
 
-    <!-- ================= 2. हीरो सेक्शन ================= -->
-    <section class="apple-glass rounded-3xl p-6 sm:p-10 border border-neutral-200 relative overflow-hidden">
-      <div class="max-w-3xl">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold mb-4">
-          <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-          <span>अतरौली • बिजौली • गंगीरी परिक्षेत्र (234 ग्राम पंचायतें)</span>
+    <!-- ================= 2. मॉडर्न बेंटो हीरो सेक्शन ================= -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- बायाँ मुख्य कार्ड -->
+      <div class="lg:col-span-8 bento-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gradient-to-br from-red-500/10 to-amber-500/5 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-red-700 text-[11px] font-bold mb-5">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+            <span>अतरौली • बिजौली • गंगीरी • 234 ग्राम पंचायतें</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-black text-neutral-900 tracking-tight leading-[1.18]">
+            आपकी ग्राम पंचायत की <span class="text-red-600">सच्ची आवाज़</span> अब सीधे तहसील और ज़िले तक पहुंचेगी।
+          </h1>
+
+          <p class="text-sm sm:text-base text-neutral-600 mt-4 leading-relaxed max-w-2xl">
+            <strong>सब कुछ घर बैठे न्यूज़</strong> अतरौली परिक्षेत्र का पारदर्शी, निष्पक्ष और आधुनिक डिजिटल संवाद मंच है। बिना किसी शुल्क या दबाव के अपने गाँव की समस्या, विकास कार्य और जनहित की खबरों के माध्यम से समाज में सार्थक भूमिका निभाएँ।
+          </p>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight leading-snug">
-          आपकी ग्राम पंचायत की सच्ची आवाज़ अब सीधे तहसील और ज़िले तक पहुंचेगी।
-        </h1>
-
-        <p class="text-sm sm:text-base text-neutral-600 mt-3 leading-relaxed">
-          <strong>सब कुछ घर बैठे न्यूज़</strong> अतरौली परिक्षेत्र का एक विश्वसनीय, पारदर्शी और मर्यादित डिजिटल संवाद मंच है। बिना किसी शुल्क या दबाव के अपने गाँव की समस्या, विकास कार्य और जनहित की खबरों के माध्यम से समाज में सार्थक भूमिका निभाएँ।
-        </p>
-
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a href="#join-section" class="px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-md transition active:scale-95">
-            अपनी पंचायत से जुड़ें (निःशुल्क आवेदन) →
+        <div class="mt-8 pt-6 border-t border-neutral-100 flex flex-wrap items-center gap-3 relative z-10">
+          <a href="#join-section" class="px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-lg shadow-red-600/20 transition active:scale-95">
+            अपनी पंचायत से जुड़ें (निःशुल्क) →
           </a>
-          <a href="report.html" class="px-5 py-3.5 rounded-2xl bg-neutral-900 hover:bg-black text-white text-sm font-bold shadow-sm transition active:scale-95">
+          <a href="report.html" class="px-5 py-3.5 rounded-2xl bg-neutral-900 hover:bg-black text-white text-sm font-bold transition active:scale-95">
             ✍️ रिपोर्टर लॉगिन / खबर भेजें
           </a>
-          <a href="id.html" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300 text-sm font-semibold transition">
+          <a href="id.html" class="px-5 py-3.5 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-sm font-semibold transition">
             🪪 आई-कार्ड सत्यापन
           </a>
         </div>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-neutral-200/80 text-xs">
-          <div class="flex items-start space-x-2.5">
-            <span class="text-lg">🛡️</span>
-            <div>
-              <strong class="text-neutral-900 block">100% निःशुल्क व पारदर्शी</strong>
-              <span class="text-neutral-500 text-[11px]">जुड़ने के लिए कोई अग्रिम शुल्क नहीं; सत्यापन के बाद अधिकृत डिजिटल आई-कार्ड।</span>
-            </div>
+      <!-- दायाँ बेंटो स्टैट्स और भरोसा स्तंभ -->
+      <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+        <div class="bento-card rounded-3xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl shrink-0 font-bold border border-red-100">
+            📍
           </div>
-          <div class="flex items-start space-x-2.5">
-            <span class="text-lg">⚖️</span>
-            <div>
-              <strong class="text-neutral-900 block">IT Rules 2021 अनुपालित</strong>
-              <span class="text-neutral-500 text-[11px]">फर्जी खबरों व अनुचित दबाव पर सख्त रोक; संपादकीय जाँच के बाद प्रकाशन।</span>
-            </div>
+          <div>
+            <div class="text-xl font-black text-neutral-900 leading-none">234 पंचायतें</div>
+            <div class="text-xs font-semibold text-neutral-700 mt-1">संपूर्ण अतरौली परिक्षेत्र कवरेज</div>
+            <p class="text-[11px] text-neutral-500 mt-0.5">अतरौली, बिजौली व गंगीरी ब्लॉक के हर गाँव की सीधी आवाज़</p>
           </div>
-          <div class="flex items-start space-x-2.5">
-            <span class="text-lg">📍</span>
-            <div>
-              <strong class="text-neutral-900 block">234 ग्राम पंचायत कवरेज</strong>
-              <span class="text-neutral-500 text-[11px]">हर गाँव और कस्बे की बुनियादी समस्याओं को प्रमुखता से उठाने का संकल्प।</span>
-            </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0 font-bold border border-emerald-100">
+            🛡️
+          </div>
+          <div>
+            <div class="text-base font-extrabold text-neutral-900 leading-tight">100% निःशुल्क व पारदर्शी</div>
+            <p class="text-[11px] text-neutral-500 mt-1 leading-relaxed">जुड़ने के लिए कोई शुल्क नहीं; सत्यापन के बाद डिजिटल प्रेस आई-कार्ड।</p>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl shrink-0 font-bold border border-amber-100">
+            ⚖️
+          </div>
+          <div>
+            <div class="text-base font-extrabold text-neutral-900 leading-tight">IT Rules 2021 अनुपालित</div>
+            <p class="text-[11px] text-neutral-500 mt-1 leading-relaxed">फर्जी खबरों पर सख्त रोक; संपादकीय जाँच के बाद ही प्रकाशन।</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें ================= -->
-    <section id="live-news-section" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें (ब्लॉक फ़िल्टर टैब्स के साथ) ================= -->
+    <section id="live-news-section" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
         <div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">ताज़ा क्षेत्रीय खबरें (अतरौली परिक्षेत्र)</h2>
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-red-600 uppercase tracking-wider mb-1">
+            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+            <span>LIVE REGIONAL DESK</span>
           </div>
-          <p class="text-xs text-neutral-500 mt-0.5">खबर पर क्लिक करके पूरा लेख पढ़ें या ब्रांडेड पोस्टर के साथ WhatsApp पर शेयर करें</p>
+          <h2 class="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">ताज़ा क्षेत्रीय खबरें (अतरौली परिक्षेत्र)</h2>
+          <p class="text-xs text-neutral-500 mt-0.5">किसी भी खबर पर क्लिक करके पूरा लेख पढ़ें या अपनी कस्टम ब्रांड पट्टी के साथ शेयर कार्ड बनाएँ</p>
         </div>
 
-        <button onclick="loadPublicApprovedNews()" class="text-xs px-3 py-1.5 rounded-xl bg-white border border-neutral-300 text-neutral-700 font-semibold hover:bg-neutral-50 transition">
-          ↻ ताज़ा करें
+        <div class="flex items-center gap-2">
+          <button onclick="loadPublicApprovedNews()" class="text-xs px-3.5 py-2 rounded-full bg-white border border-neutral-200 text-neutral-700 font-bold hover:bg-neutral-50 shadow-sm transition">
+            ↻ ताज़ा करें
+          </button>
+        </div>
+      </div>
+
+      <!-- दैनिक भास्कर जैसा क्लीन फ़िल्टर बार -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="blockFilterBar">
+        <button onclick="filterNewsByBlock('ALL')" data-filter="ALL" class="filter-pill px-4 py-2 rounded-full text-xs font-bold bg-neutral-900 text-white shadow-sm transition shrink-0">
+          सभी खबरें
+        </button>
+        <button onclick="filterNewsByBlock('Atrauli')" data-filter="Atrauli" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0">
+          अतरौली ब्लॉक
+        </button>
+        <button onclick="filterNewsByBlock('Bijauli')" data-filter="Bijauli" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0">
+          बिजौली ब्लॉक
+        </button>
+        <button onclick="filterNewsByBlock('Gangiri')" data-filter="Gangiri" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0">
+          गंगीरी ब्लॉक
         </button>
       </div>
 
       <div id="publicNewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="apple-glass rounded-3xl p-5 border border-neutral-200 animate-pulse space-y-3">
-          <div class="h-40 bg-neutral-200 rounded-2xl"></div>
+        <div class="bento-card rounded-3xl p-5 animate-pulse space-y-3">
+          <div class="h-44 bg-neutral-200 rounded-2xl"></div>
           <div class="h-4 bg-neutral-200 rounded w-3/4"></div>
           <div class="h-3 bg-neutral-200 rounded w-full"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 4. सहभागिता के दो सशक्त स्तंभ (Screenshot 2 के अनुसार) ================= -->
-    <section class="space-y-6">
-      <div class="text-center px-1">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">सहभागिता के दो सशक्त स्तंभ</h2>
-        <p class="text-xs sm:text-sm text-neutral-500 mt-1">आप अपनी रुचि और भूमिका के अनुसार नेटवर्क का हिस्सा बन सकते हैं</p>
+    <!-- ================= 4. सहभागिता के तीन सशक्त स्तंभ (3 Pillars) ================= -->
+    <section id="pillars-section" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto px-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-neutral-200/70 text-neutral-700 text-[11px] font-bold mb-2">
+          सबका साथ • सशक्त संवाद
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-neutral-900 tracking-tight">सहभागिता के तीन सशक्त स्तंभ</h2>
+        <p class="text-xs sm:text-sm text-neutral-500 mt-1.5">आप अपनी रुचि, समय और भूमिका के अनुसार हमारे संवाद नेटवर्क का सम्मानित हिस्सा बन सकते हैं</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- स्तंभ 1: ग्राम प्रतिनिधि (सिटिजन रिपोर्टर) -->
-        <div class="apple-glass rounded-3xl p-6 sm:p-8 border border-neutral-200 flex flex-col justify-between relative overflow-hidden hover:border-red-300 transition">
-          <div class="w-28 h-28 rounded-full bg-red-50/80 absolute -top-8 -right-8 pointer-events-none"></div>
+        <div class="bento-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden hover:border-red-300">
+          <div class="w-28 h-28 rounded-full bg-red-50 absolute -top-8 -right-8 pointer-events-none"></div>
           <div>
             <div class="flex items-center justify-between gap-2 mb-5 relative z-10">
               <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-sm overflow-hidden p-1.5">
-                <img src="skgb.png" alt="SKGB" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'font-extrabold text-xl\'>S</span>';" />
+                <img src="skgb.png" alt="SKGB" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class='font-extrabold text-xl'>S</span>';" />
               </div>
-              <span class="px-3.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 text-[11px] font-bold">
                 फील्ड रिपोर्टर विंग
               </span>
             </div>
 
-            <h3 class="text-lg sm:text-xl font-extrabold text-neutral-900">ग्राम प्रतिनिधि (सिटिजन रिपोर्टर)</h3>
+            <h3 class="text-lg font-extrabold text-neutral-900">1. ग्राम प्रतिनिधि (सिटिजन रिपोर्टर)</h3>
             <p class="text-xs font-bold text-red-600 mt-1">गाँव की ज़मीनी खबरों का सशक्त माध्यम</p>
 
-            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-neutral-700">
-              <li class="flex items-start gap-2.5">
+            <ul class="mt-5 space-y-2.5 text-xs text-neutral-700 leading-relaxed">
+              <li class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold mt-0.5">✓</span>
                 <span>पंचायत स्तर की समस्याओं, विकास कार्यों व महत्वपूर्ण घटनाओं की सीधी रिपोर्टिंग।</span>
               </li>
-              <li class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span>संपादकीय सत्यापन के पश्चात डिजिटल रिपोर्टर पहचान-पत्र (Press / Reporter ID)।</span>
+                <span>संपादकीय सत्यापन के पश्चात डिजिटल रिपोर्टर पहचान-पत्र (Press ID)।</span>
               </li>
-              <li class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold mt-0.5">✓</span>
                 <span>क्षेत्रीय डिजिटल मंच पर खबरों का प्राथमिकता से प्रकाशन।</span>
               </li>
@@ -180,107 +244,149 @@
           </div>
 
           <button type="button" onclick="selectRoleAndScroll('ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - S विंग)')"
-            class="mt-7 w-full py-3.5 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
-            रिपोर्टर के रूप में आवेदन करें
+            class="mt-7 w-full py-3.5 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs font-bold shadow-sm transition active:scale-95">
+            रिपोर्टर के रूप में आवेदन करें →
           </button>
         </div>
 
-        <!-- स्तंभ 2: जन-सहयोगी / मार्गदर्शक (गोपनीय सूत्र) -->
-        <div class="apple-glass rounded-3xl p-6 sm:p-8 border border-neutral-200 flex flex-col justify-between relative overflow-hidden hover:border-neutral-300 transition">
-          <div class="w-28 h-28 rounded-full bg-neutral-100 absolute -top-8 -right-8 pointer-events-none"></div>
+        <!-- स्तंभ 2: जन-सहयोगी / मार्गदर्शक -->
+        <div class="bento-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden hover:border-amber-300">
+          <div class="w-28 h-28 rounded-full bg-amber-50 absolute -top-8 -right-8 pointer-events-none"></div>
           <div>
             <div class="flex items-center justify-between gap-2 mb-5 relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-2xl">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-2xl">
                 🤝
               </div>
-              <span class="px-3.5 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-600 text-xs font-bold">
-                गोपनीय सहयोग
+              <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+                प्रबुद्ध मार्गदर्शन विंग
               </span>
             </div>
 
-            <h3 class="text-lg sm:text-xl font-extrabold text-neutral-900">जन-सहयोगी / मार्गदर्शक (गोपनीय सूत्र)</h3>
-            <p class="text-xs font-medium text-neutral-500 mt-1">परामर्श, तथ्य-जाँच एवं संवेदनशील सूचना</p>
+            <h3 class="text-lg font-extrabold text-neutral-900">2. जन-सहयोगी / मार्गदर्शक</h3>
+            <p class="text-xs font-bold text-amber-700 mt-1">परामर्श, तथ्य-जाँच एवं जन-जागरूकता</p>
 
-            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-neutral-700">
-              <li class="flex items-start gap-2.5">
+            <ul class="mt-5 space-y-2.5 text-xs text-neutral-700 leading-relaxed">
+              <li class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold mt-0.5">✓</span>
                 <span>गाँव के प्रतिष्ठित प्रबुद्ध जन, शिक्षक, पूर्व सैनिक व सामाजिक कार्यकर्ताओं के लिए।</span>
               </li>
-              <li class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span>खबरों की सत्यता की पुष्टि, सामयिक सलाह एवं प्रामाणिक सूचनाएं साझा करना।</span>
+                <span>खबरों की सत्यता की पुष्टि, सामयिक सलाह एवं रचनात्मक संवाद में सहयोग।</span>
               </li>
-              <li class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span><strong class="text-neutral-900">पूर्ण गोपनीयता की गारंटी:</strong> व्यक्तिगत पहचान कभी सार्वजनिक नहीं की जाएगी।</span>
+                <span>बिना दैनिक भागदौड़ के अपने अनुभव से क्षेत्र को सही दिशा प्रदान करना।</span>
               </li>
             </ul>
           </div>
 
-          <button type="button" onclick="selectRoleAndScroll('जन-सहयोगी / मार्गदर्शक (गोपनीय सूत्र)')"
-            class="mt-7 w-full py-3.5 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs sm:text-sm font-bold transition active:scale-95">
-            सहयोगी के रूप में जुड़ें
+          <button type="button" onclick="selectRoleAndScroll('जन-सहयोगी / मार्गदर्शक')"
+            class="mt-7 w-full py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs font-bold transition active:scale-95">
+            मार्गदर्शक के रूप में जुड़ें →
+          </button>
+        </div>
+
+        <!-- स्तंभ 3: गोपनीय सूचना सूत्र -->
+        <div class="bento-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden hover:border-emerald-300">
+          <div class="w-28 h-28 rounded-full bg-emerald-50 absolute -top-8 -right-8 pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5 relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-2xl">
+                🔒
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+                100% गोपनीय सुरक्षा
+              </span>
+            </div>
+
+            <h3 class="text-lg font-extrabold text-neutral-900">3. गोपनीय सूचना सूत्र</h3>
+            <p class="text-xs font-bold text-emerald-700 mt-1">संवेदनशील एवं जनहित की प्रमाणिक सूचना</p>
+
+            <ul class="mt-5 space-y-2.5 text-xs text-neutral-700 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span>सार्वजनिक रूप से सामने आए बिना जनहित व भ्रष्टाचार से जुड़ी प्रमाणिक सूचना देना।</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong class="text-neutral-900">पूर्ण गोपनीयता की गारंटी:</strong> आपकी पहचान व विवरण कभी सार्वजनिक नहीं होंगे।</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span>डेस्क द्वारा स्वतंत्र पुष्टि के बाद जनहित में प्रमुखता से प्रकाशन।</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="selectRoleAndScroll('गोपनीय सूचना सूत्र (Confidential Source)')"
+            class="mt-7 w-full py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 text-xs font-bold transition active:scale-95">
+            गोपनीय सूत्र बनें →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ================= 5. नेटवर्क पंजीकरण फॉर्म (Screenshot 3 के अनुसार) ================= -->
-    <section id="join-section" class="apple-glass rounded-3xl p-6 sm:p-9 border border-neutral-200 shadow-sm max-w-2xl mx-auto">
-      <div class="flex items-center gap-3.5 mb-6">
-        <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="w-12 h-12 rounded-xl object-contain shrink-0" onerror="this.style.display='none'" />
+    <!-- ================= 5. नेटवर्क पंजीकरण फॉर्म ================= -->
+    <section id="join-section" class="bento-card rounded-[2rem] p-6 sm:p-10 max-w-2xl mx-auto">
+      <div class="flex items-center gap-4 mb-6 pb-5 border-b border-neutral-100">
+        <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="w-12 h-12 rounded-2xl object-contain shrink-0 shadow-sm border border-neutral-100 p-1" onerror="this.style.display='none'" />
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">नेटवर्क पंजीकरण फॉर्म</h2>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-600 block">1-MINUTE ONBOARDING</span>
+          <h2 class="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">नेटवर्क पंजीकरण फॉर्म</h2>
           <p class="text-xs text-neutral-500 mt-0.5">अपना सही विवरण दर्ज करें; संपादकीय सत्यापन के उपरांत संपर्क किया जाएगा।</p>
         </div>
       </div>
 
       <form id="joinForm" onsubmit="submitJoinApplication(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-neutral-800 mb-1.5">पूरा नाम</label>
-          <input type="text" id="regName" required placeholder="अपना पूरा नाम दर्ज करें"
-            class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">पूरा नाम *</label>
+            <input type="text" id="regName" required placeholder="अपना पूरा नाम दर्ज करें"
+              class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">मोबाइल नंबर (WhatsApp) *</label>
+            <input type="tel" id="regMobile" required maxlength="10" placeholder="10 अंकों का व्हाट्सएप नंबर"
+              class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition" />
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-neutral-800 mb-1.5">मोबाइल नंबर (WhatsApp)</label>
-          <input type="tel" id="regMobile" required maxlength="10" placeholder="10 अंकों का व्हाट्सएप नंबर"
-            class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-neutral-800 mb-1.5">सहभागिता का स्वरूप (भूमिका)</label>
+          <label class="block text-xs font-bold text-neutral-800 mb-1.5">सहभागिता का स्वरूप (भूमिका) *</label>
           <select id="regRole" required
-            class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
-            <option value="ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - S विंग)">ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - 'S' विंग)</option>
-            <option value="जन-सहयोगी / मार्गदर्शक (गोपनीय सूत्र)">जन-सहयोगी / मार्गदर्शक (गोपनीय सूत्र)</option>
+            class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition">
+            <option value="ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - S विंग)">1. ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - 'S' विंग)</option>
+            <option value="जन-सहयोगी / मार्गदर्शक">2. जन-सहयोगी / मार्गदर्शक</option>
+            <option value="गोपनीय सूचना सूत्र (Confidential Source)">3. गोपनीय सूचना सूत्र (Confidential Source)</option>
           </select>
         </div>
 
-        <hr class="border-neutral-200/80 my-2" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">तहसील</label>
+            <select id="regTehsil"
+              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 border border-neutral-300 text-sm font-medium text-neutral-700 focus:outline-none focus:border-red-600">
+              <option value="अतरौली (Atrauli)" selected>अतरौली (Atrauli)</option>
+            </select>
+          </div>
 
-        <div>
-          <label class="block text-xs font-bold text-neutral-800 mb-1.5">तहसील</label>
-          <select id="regTehsil"
-            class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm font-medium text-neutral-700 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
-            <option value="अतरौली (Atrauli)" selected>अतरौली (Atrauli)</option>
-          </select>
-        </div>
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">विकास खंड (Block) *</label>
+            <select id="regBlock" required onchange="populatePanchayats()"
+              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
+              <option value="">— ब्लॉक चुनें —</option>
+            </select>
+          </div>
 
-        <div>
-          <label class="block text-xs font-bold text-neutral-800 mb-1.5">विकास खंड (Block)</label>
-          <select id="regBlock" required onchange="populatePanchayats()"
-            class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
-            <option value="">— ब्लॉक का चयन करें —</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-neutral-800 mb-1.5">ग्राम पंचायत</label>
-          <select id="regPanchayat" required
-            class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
-            <option value="">— पहले ब्लॉक का चयन करें —</option>
-          </select>
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">ग्राम पंचायत *</label>
+            <select id="regPanchayat" required
+              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
+              <option value="">— पहले ब्लॉक चुनें —</option>
+            </select>
+          </div>
         </div>
 
         <label class="flex items-start gap-2.5 pt-2 cursor-pointer select-none">
@@ -291,24 +397,24 @@
         </label>
 
         <button type="submit" id="regSubmitBtn"
-          class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-md transition active:scale-95">
-          आवेदन सुरक्षित दर्ज करें
+          class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-lg shadow-red-600/20 transition active:scale-95">
+          आवेदन सुरक्षित दर्ज करें →
         </button>
       </form>
 
       <div id="regFeedback" class="hidden mt-4"></div>
     </section>
 
-    <!-- ================= 6. शिकायत निवारण तंत्र (Screenshot 1 के अनुसार) ================= -->
-    <section class="rounded-3xl p-6 sm:p-8 bg-neutral-100/90 border border-neutral-200 text-xs text-neutral-700 max-w-5xl mx-auto space-y-4">
-      <div class="flex items-center space-x-2">
+    <!-- ================= 6. शिकायत निवारण तंत्र (IT Rules 2021) ================= -->
+    <section class="rounded-[2rem] p-6 sm:p-8 bg-white border border-neutral-200/90 text-xs text-neutral-700 max-w-5xl mx-auto space-y-4 shadow-sm">
+      <div class="flex items-center space-x-2.5">
         <span class="text-xl">⚖️</span>
         <h4 class="font-extrabold text-base sm:text-lg text-neutral-900">शिकायत निवारण तंत्र (Grievance Redressal Mechanism)</h4>
       </div>
       <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
         सूचना प्रौद्योगिकी (मध्यवर्ती दिशानिर्देश और डिजिटल मीडिया आचार संहिता) नियम, 2021 के अनुपालन में, 'सब कुछ घर बैठे न्यूज़' पर प्रकाशित किसी भी सामग्री या रिपोर्टर आचरण के संबंध में शिकायत निवारण हेतु अधिकृत विवरण:
       </p>
-      <div class="bg-white p-5 rounded-2xl border border-neutral-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+      <div class="bg-neutral-50 p-5 rounded-2xl border border-neutral-200/80 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
         <div>
           <span class="text-neutral-400 text-xs block mb-0.5">अधिकारी का नाम एवं पद:</span>
           <strong class="text-neutral-900">कृष्ण कांत भारद्वाज (Grievance Officer)</strong>
@@ -397,15 +503,16 @@
   </div>
 
   <!-- फुटर -->
-  <footer class="py-6 text-center text-xs text-neutral-400 border-t border-neutral-200/80 bg-white/60 mt-12">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div class="flex items-center space-x-2">
-        <img src="skgb.png" alt="Logo" class="h-5 w-auto object-contain opacity-70" onerror="this.style.display='none'" />
-        <span>© 2026 सब कुछ घर बैठे न्यूज़ • अतरौली तहसील संवाद नेटवर्क</span>
+  <footer class="py-7 text-center text-xs text-neutral-500 border-t border-neutral-200 bg-white mt-14">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center space-x-2.5">
+        <img src="skgb.png" alt="Logo" class="h-6 w-auto object-contain opacity-85" onerror="this.style.display='none'" />
+        <span class="font-medium">© 2026 सब कुछ घर बैठे न्यूज़ • अतरौली तहसील संवाद नेटवर्क</span>
       </div>
-      <div class="flex items-center space-x-4 text-[11px]">
-        <a href="report.html" class="hover:text-neutral-700">रिपोर्टर लॉगिन</a>
-        <a href="id.html" class="hover:text-neutral-700">आई-कार्ड सत्यापन</a>
+      <div class="flex items-center space-x-5 text-xs font-semibold">
+        <a href="report.html" class="hover:text-red-600 transition">रिपोर्टर लॉगिन</a>
+        <a href="id.html" class="hover:text-red-600 transition">आई-कार्ड सत्यापन</a>
+        <a href="#join-section" class="hover:text-red-600 transition">पंजीकरण</a>
       </div>
     </div>
   </footer>
@@ -415,6 +522,7 @@
     const PANCHAYAT_DATA = {"Atrauli": ["Ahamadpura", "Alampur Kayasthan", "Bahadurpur Tabyu", "Baharabud", "Baija", "Baimbirpur", "Barhauli", "Bhavigavh", "Bhojpur Ta Lohgarh", "Bidhipur", "Birner", "Chakathal", "Chalaipur", "Chandaula Sujanpur", "Chandauli Buzurg", "Chapauta", "Chaumuhen", "Chaupur Hauj", "Dadar Alupura", "Daud Garhi", "Dhurra Khas Urf Premnagar", "Fazalpur", "Gahtauli Nirmal", "Ganeshpur Govindpur", "Ganiyavali", "Gaon Khera", "Gazipur", "Gijrauli", "Govali", "Haibatpur", "Harbanshpux", "Izzatpur", "Jakhaira", "Jamal Garhi", "Jamanpur", "Jamuna", "Jirauli Dhoom Singh", "Jujharka", "Kadauli", "Kakethal", "Kalyanpur Rani", "Kanakpur", "Kasimpur Gadaipur", "Kazimabad", "Khairabad", "Khanpur Khitauli", "Khedia Bahadur Garhi", "Khedia Rafaytpur", "Khedia Ta Lohgarh", "Kherha Kalyanpur Bhagirathpur", "Kirthala", "Korah Raghupura", "Kunjalpur", "Kunvarpur", "Lohgarh", "Madhupur", "Mahgavan", "Malahpur", "Meer Garhi", "Mohsanpur", "Muhamedpur Badhera", "Nagla Harji", "Nahal", "Narona Akapur", "Nathpur", "Nauari", "Oreni Dalpatpur", "Pahar Garhi", "Panhara Abdulapur", "Panihara", "Pendra", "Pilkhuni", "Raipur Dalpatpur", "Raipur Munzapta", "Rajatau Seupur", "Rajmargpur", "Sahnaul", "Salarpur", "Shekhupur", "Sherpur", "Simthala", "Sindhauli", "Surajpur", "Suratgarh", "Tehara", "Usmanpur"], "Bijauli": ["Alipur Sesai", "Ata", "Bahona Kotra", "Banupura", "Barhauli", "Barhepura", "Barhsara", "Beelpura", "Bhamauri Khurd", "Bhamsoli Hussainpur", "Bhikanpur", "Bijauli", "Bisanpur Bahanpur", "Bulapur", "Chadzulva Govardhanpur", "Chhaugawan", "Dado", "Dari Alawlpur", "Data Choli Buzurg", "Data Choli Khurd", "Dhurra Todarpur", "Dinapur", "Dudhma", "Ganeshpur Tanah", "Gopalpur", "Haivatpur Kotra", "Hamidpur", "Haranpur Kala", "Hardoi", "Harnot Bhojpur", "Hussainpur Shahjadpur", "Kakrali", "Kalyan Nagar", "Kanchanpur", "Kasimpur Khushipur", "Kasimpur Nagri", "Khadawa", "Khiriri Mastipur", "Lahasiki", "Lehra Salempur", "Mandpur", "Maupur Bhaipur", "Muzaffara", "Nagalyia Jahar", "Nagla Aliya", "Narupura Katka", "Palimukimpur", "Pidhaul Mahmodpur", "Pipli", "Pyavali", "Raipur Khas", "Rajgaon", "Ram Nagar", "Rampur Chandiyana", "Ranmochna", "Rasaini", "Saifpur", "Sankra", "Shamaspur", "Shekhupur Satkuna", "Sihani Faridpur", "Sindhauli Khurd", "Singhpur Himmatpur", "Sirsa", "Taraichi", "Tevathu", "Tochhi", "Todar Pur"], "Gangiri": ["Abhaypur Bahlolpur", "Ajmaindher", "Alampur Fatehpur", "Alampur Rani", "Allahdadpur", "Arni", "Bahadurpur Rachoi", "Baikala", "Baikhuvd", "Bajidpur", "Barauli", "Berla", "Bhamori Buzurg", "Bhay", "Bhonai", "Bhuria Majra Rampur", "Bilauna Chitrasi", "Bisora", "Bonal", "Budhari Buzurg", "Burhagaon", "Chhabilpur", "Chharra Rafatpur", "Chitkura", "Datavali", "Dhansari", "Dorai", "Galibpur", "Gangiri", "Habibpur", "Hasanpur", "Hidramai", "Hussainpur Dehmafi", "Ijjathal", "Jirauli", "Kaka Begpur", "Kanaubi", "Kaser", "Kasimpur", "Khersa", "Madzpur", "Majhaula", "Makhdum Nagar", "Malsai", "Manlana Ummedpur", "Maupur Bahadurpur", "Mohkampur Pithan", "Mudhall", "Muniya Mazra Kaser", "Nabivpur", "Nah", "Naugavan", "Nausha", "Ninamai Ojipur", "Paheripur", "Paindra Nawabpur", "Paraura", "Phusavali", "Piploi", "Puraini Ismailpur", "Rahmapur", "Rajmau", "Rampur Mazra Bhuriya", "Rukhala", "Salgavan", "Samena Tatarpur", "Satarapur", "Shadipur Kamrua", "Shahjahanbad", "Shahjahanpur Vaijana", "Sidhauli Kalan", "Sihavali", "Sikarna", "Sirauli", "Sunhara", "Sunpehar Edalpur", "Tandauli", "Tikari", "Tikta", "Uttra"]};
     const CUSTOM_BRAND_STRIP_URI = "data:image/jpeg;base64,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";
     let loadedNewsList = [];
+    let currentFilterBlock = "ALL";
     let currentPosterBlob = null;
     let currentShareCaption = "";
 
@@ -461,6 +569,73 @@
         .replace(/'/g, "&#39;");
     }
 
+    function filterNewsByBlock(blockKey) {
+      currentFilterBlock = blockKey;
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        if (btn.getAttribute("data-filter") === blockKey) {
+          btn.className = "filter-pill px-4 py-2 rounded-full text-xs font-bold bg-neutral-900 text-white shadow-sm transition shrink-0";
+        } else {
+          btn.className = "filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0";
+        }
+      });
+      renderFilteredNewsCards();
+    }
+
+    function renderFilteredNewsCards() {
+      const grid = document.getElementById("publicNewsGrid");
+      const filtered = loadedNewsList
+        .map((item, originalIdx) => ({ item, originalIdx }))
+        .filter(({ item }) => {
+          if (currentFilterBlock === "ALL") return true;
+          return String(item.block || "").toLowerCase().includes(currentFilterBlock.toLowerCase());
+        });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bento-card rounded-3xl p-8 text-center">
+            <span class="text-3xl block mb-2">🗞️</span>
+            <h3 class="text-sm font-bold text-neutral-900">इस श्रेणी में अभी कोई प्रकाशित खबर उपलब्ध नहीं है</h3>
+            <p class="text-xs text-neutral-500 mt-1 max-w-md mx-auto">
+              जैसे ही सत्यापित संवाददाता इस क्षेत्र की रिपोर्ट भेजेंगे और डेस्क से अप्रूव होगी, वह यहाँ तुरंत दिखेगी।
+            </p>
+            <a href="report.html" class="inline-block mt-4 px-4 py-2 rounded-xl bg-neutral-900 text-white text-xs font-bold">
+              रिपोर्टर लॉगिन करके खबर भेजें →
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ item, originalIdx }) => `
+        <article class="bento-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div onclick="openNewsModal(${originalIdx})" class="cursor-pointer group">
+            ${item.photoUrl
+              ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-48 object-cover border-b border-neutral-100 group-hover:scale-[1.02] transition-transform duration-300" />`
+              : `<div class="w-full h-36 bg-gradient-to-r from-red-700 to-neutral-900 flex items-center justify-center text-white font-bold text-xs px-4 text-center">सब कुछ घर बैठे न्यूज़ • अतरौली</div>`
+            }
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-100">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-[10px] text-neutral-400 font-medium">${escapeHtml(item.dateTime)}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-neutral-900 leading-snug mb-2 group-hover:text-red-600 transition">${escapeHtml(item.headline)}</h3>
+              <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${escapeHtml(item.body)}</p>
+              <span class="inline-block mt-2.5 text-[11px] font-bold text-red-600">पूरी खबर पढ़ें →</span>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 bg-neutral-50/90 border-t border-neutral-100 flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold text-neutral-800 truncate">📍 ${escapeHtml(item.panchayat)} (${escapeHtml(item.block)})</span>
+            <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" class="shrink-0 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold shadow-sm transition">
+              शेयर कार्ड
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
     function loadPublicApprovedNews() {
       const grid = document.getElementById("publicNewsGrid");
       const cb = "publicNewsCb_" + Date.now();
@@ -470,57 +645,12 @@
         const old = document.getElementById("jsonp_pubnews");
         if (old) old.remove();
 
-        if (!res || !res.news || res.news.length === 0) {
-          loadedNewsList = [];
-          grid.innerHTML = `
-            <div class="col-span-full apple-glass rounded-3xl p-8 text-center border border-neutral-200">
-              <span class="text-3xl block mb-2">🗞️</span>
-              <h3 class="text-sm font-bold text-neutral-900">आपकी ग्राम पंचायत की पहली खबर का इंतज़ार है!</h3>
-              <p class="text-xs text-neutral-500 mt-1 max-w-md mx-auto">
-                जैसे ही हमारे सत्यापित संवाददाता अपनी पंचायत की रिपोर्ट भेजेंगे और डेस्क से अप्रूव होगी, वह यहाँ प्रमुखता से प्रकाशित होगी।
-              </p>
-              <a href="report.html" class="inline-block mt-4 px-4 py-2 rounded-xl bg-neutral-900 text-white text-xs font-bold">
-                रिपोर्टर लॉगिन करके खबर भेजें →
-              </a>
-            </div>
-          `;
-          return;
-        }
-
-        loadedNewsList = res.news;
-
-        grid.innerHTML = res.news.map((item, idx) => `
-          <article class="apple-glass rounded-3xl overflow-hidden border border-neutral-200 flex flex-col justify-between hover:shadow-lg transition">
-            <div onclick="openNewsModal(${idx})" class="cursor-pointer group">
-              ${item.photoUrl
-                ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-44 object-cover border-b border-neutral-200 group-hover:scale-[1.02] transition-transform duration-300" />`
-                : `<div class="w-full h-32 bg-gradient-to-r from-red-700 to-neutral-900 flex items-center justify-center text-white font-bold text-xs px-4 text-center">सब कुछ घर बैठे न्यूज़ • अतरौली</div>`
-              }
-              <div class="p-5 pb-3">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-100">
-                    ${escapeHtml(item.category)}
-                  </span>
-                  <span class="text-[10px] text-neutral-400">${escapeHtml(item.dateTime)}</span>
-                </div>
-                <h3 class="text-sm font-extrabold text-neutral-900 leading-snug mb-2 group-hover:text-red-700 transition">${escapeHtml(item.headline)}</h3>
-                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${escapeHtml(item.body)}</p>
-                <span class="inline-block mt-2 text-[11px] font-bold text-red-600">पूरी खबर पढ़ें →</span>
-              </div>
-            </div>
-
-            <div class="px-5 py-3 bg-neutral-50 border-t border-neutral-200/80 flex items-center justify-between gap-2 text-[11px]">
-              <span class="font-bold text-neutral-800 truncate">📍 ${escapeHtml(item.panchayat)} (${escapeHtml(item.block)})</span>
-              <button type="button" onclick="generateAndOpenSharePoster(${idx})" class="shrink-0 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">
-                शेयर कार्ड
-              </button>
-            </div>
-          </article>
-        `).join("");
+        loadedNewsList = (res && res.news) ? res.news : [];
+        renderFilteredNewsCards();
 
         const params = new URLSearchParams(window.location.search);
         const targetId = params.get("news");
-        if (targetId) {
+        if (targetId && loadedNewsList.length > 0) {
           const foundIdx = loadedNewsList.findIndex(n => String(n.id) === String(targetId));
           if (foundIdx !== -1) openNewsModal(foundIdx);
         }
@@ -722,7 +852,7 @@
         if (old) old.remove();
 
         btn.disabled = false;
-        btn.innerText = "आवेदन सुरक्षित दर्ज करें";
+        btn.innerText = "आवेदन सुरक्षित दर्ज करें →";
         fb.classList.remove("hidden");
 
         if (res && res.success) {

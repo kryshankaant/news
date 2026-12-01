@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>सब कुछ घर बैठे न्यूज़ • अतरौली तहसील डिजिटल संवाद नेटवर्क</title>
+  <link rel="icon" href="skgb.png" />
+  <meta property="og:title" content="सब कुछ घर बैठे न्यूज़ • अतरौली तहसील" />
+  <meta property="og:description" content="अतरौली परिक्षेत्र की ताज़ा और सत्यापित ग्रामीण खबरें पढ़ें।" />
+  <meta property="og:image" content="https://kryshankaant.github.io/news/skgb.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +36,7 @@
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center space-x-3">
         <a href="index.html">
-          <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-12 w-auto object-contain" onerror="this.src='https://placehold.co/180x60/E31B23/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
+          <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-12 w-auto object-contain" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/E31B23/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
         </a>
         <div class="hidden md:block border-l border-neutral-300 pl-3">
           <span class="text-xs font-bold text-neutral-900 block leading-tight">अतरौली तहसील डिजिटल संवाद नेटवर्क</span>
@@ -110,7 +114,7 @@
       </div>
     </section>
 
-    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें (क्लिक करने पर पूरी खबर खुलेगी) ================= -->
+    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें ================= -->
     <section id="live-news-section" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <div>
@@ -118,7 +122,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
             <h2 class="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">ताज़ा क्षेत्रीय खबरें (अतरौली परिक्षेत्र)</h2>
           </div>
-          <p class="text-xs text-neutral-500 mt-0.5">किसी भी खबर या फ़ोटो पर क्लिक करके पूरी खबर पढ़ें व WhatsApp पर शेयर करें</p>
+          <p class="text-xs text-neutral-500 mt-0.5">खबर पर क्लिक करके पूरा लेख पढ़ें या ब्रांडेड पोस्टर के साथ WhatsApp पर शेयर करें</p>
         </div>
 
         <button onclick="loadPublicApprovedNews()" class="text-xs px-3 py-1.5 rounded-xl bg-white border border-neutral-300 text-neutral-700 font-semibold hover:bg-neutral-50 transition">
@@ -276,10 +280,9 @@
 
   </main>
 
-  <!-- ================= पूरी खबर पढ़ने का मॉडल (Full News Reader Modal) ================= -->
+  <!-- ================= पूरी खबर पढ़ने का मॉडल ================= -->
   <div id="newsModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeNewsModal(event)">
     <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-neutral-200 my-auto" onclick="event.stopPropagation()">
-      <!-- मॉडल हेडर -->
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 bg-neutral-50">
         <div class="flex items-center gap-2">
           <span id="modalCategory" class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold">श्रेणी</span>
@@ -290,7 +293,6 @@
         </button>
       </div>
 
-      <!-- पूरी खबर की बॉडी -->
       <div class="max-h-[75vh] overflow-y-auto">
         <div id="modalPhotoWrap" class="hidden w-full bg-neutral-100">
           <img id="modalPhoto" src="" alt="News Photo" class="w-full max-h-96 object-cover" />
@@ -308,14 +310,39 @@
         </div>
       </div>
 
-      <!-- मॉडल फुटर -->
       <div class="px-6 py-4 bg-neutral-50 border-t border-neutral-200 flex items-center justify-between gap-3">
         <button onclick="closeNewsModal()" class="px-4 py-2 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-800 text-xs font-bold transition">
           बंद करें
         </button>
         <button id="modalShareBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
-          WhatsApp पर शेयर करें ↗
+          ब्रांडेड पोस्टर के साथ शेयर करें ↗
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ब्रांडेड शेयर कार्ड प्रीव्यू व शेयर पॉप-अप ================= -->
+  <div id="shareCardModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeShareCardModal(event)">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-neutral-200 my-auto p-5 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-neutral-900">ब्रांडेड न्यूज़ शेयर कार्ड</h3>
+          <p class="text-[11px] text-neutral-500">फ़ोटो के साथ ब्रांड पट्टी जुड़ गई है</p>
+        </div>
+        <button onclick="closeShareCardModal()" class="w-8 h-8 rounded-full bg-neutral-200 text-neutral-800 font-bold text-xs">✕</button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100">
+        <img id="generatedPosterPreview" src="" alt="Branded Share Poster" class="w-full h-auto block" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="nativeShareImageBtn" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+          📲 WhatsApp / फ़ोन में शेयर करें
+        </button>
+        <a id="downloadPosterLink" download="SKGB_News_Card.png" class="py-3 px-4 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs font-bold transition">
+          ⬇ डाउनलोड
+        </a>
       </div>
     </div>
   </div>
@@ -338,6 +365,8 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0J7GrsmXcCyAj8gQnSxAYg_PXMcmhN_r_gj-lXeYV55_GIlt9yrtzHxbUDT5xKQ7c/exec";
     const PANCHAYAT_DATA = {"Atrauli": ["Ahamadpura", "Alampur Kayasthan", "Bahadurpur Tabyu", "Baharabud", "Baija", "Baimbirpur", "Barhauli", "Bhavigavh", "Bhojpur Ta Lohgarh", "Bidhipur", "Birner", "Chakathal", "Chalaipur", "Chandaula Sujanpur", "Chandauli Buzurg", "Chapauta", "Chaumuhen", "Chaupur Hauj", "Dadar Alupura", "Daud Garhi", "Dhurra Khas Urf Premnagar", "Fazalpur", "Gahtauli Nirmal", "Ganeshpur Govindpur", "Ganiyavali", "Gaon Khera", "Gazipur", "Gijrauli", "Govali", "Haibatpur", "Harbanshpux", "Izzatpur", "Jakhaira", "Jamal Garhi", "Jamanpur", "Jamuna", "Jirauli Dhoom Singh", "Jujharka", "Kadauli", "Kakethal", "Kalyanpur Rani", "Kanakpur", "Kasimpur Gadaipur", "Kazimabad", "Khairabad", "Khanpur Khitauli", "Khedia Bahadur Garhi", "Khedia Rafaytpur", "Khedia Ta Lohgarh", "Kherha Kalyanpur Bhagirathpur", "Kirthala", "Korah Raghupura", "Kunjalpur", "Kunvarpur", "Lohgarh", "Madhupur", "Mahgavan", "Malahpur", "Meer Garhi", "Mohsanpur", "Muhamedpur Badhera", "Nagla Harji", "Nahal", "Narona Akapur", "Nathpur", "Nauari", "Oreni Dalpatpur", "Pahar Garhi", "Panhara Abdulapur", "Panihara", "Pendra", "Pilkhuni", "Raipur Dalpatpur", "Raipur Munzapta", "Rajatau Seupur", "Rajmargpur", "Sahnaul", "Salarpur", "Shekhupur", "Sherpur", "Simthala", "Sindhauli", "Surajpur", "Suratgarh", "Tehara", "Usmanpur"], "Bijauli": ["Alipur Sesai", "Ata", "Bahona Kotra", "Banupura", "Barhauli", "Barhepura", "Barhsara", "Beelpura", "Bhamauri Khurd", "Bhamsoli Hussainpur", "Bhikanpur", "Bijauli", "Bisanpur Bahanpur", "Bulapur", "Chadzulva Govardhanpur", "Chhaugawan", "Dado", "Dari Alawlpur", "Data Choli Buzurg", "Data Choli Khurd", "Dhurra Todarpur", "Dinapur", "Dudhma", "Ganeshpur Tanah", "Gopalpur", "Haivatpur Kotra", "Hamidpur", "Haranpur Kala", "Hardoi", "Harnot Bhojpur", "Hussainpur Shahjadpur", "Kakrali", "Kalyan Nagar", "Kanchanpur", "Kasimpur Khushipur", "Kasimpur Nagri", "Khadawa", "Khiriri Mastipur", "Lahasiki", "Lehra Salempur", "Mandpur", "Maupur Bhaipur", "Muzaffara", "Nagalyia Jahar", "Nagla Aliya", "Narupura Katka", "Palimukimpur", "Pidhaul Mahmodpur", "Pipli", "Pyavali", "Raipur Khas", "Rajgaon", "Ram Nagar", "Rampur Chandiyana", "Ranmochna", "Rasaini", "Saifpur", "Sankra", "Shamaspur", "Shekhupur Satkuna", "Sihani Faridpur", "Sindhauli Khurd", "Singhpur Himmatpur", "Sirsa", "Taraichi", "Tevathu", "Tochhi", "Todar Pur"], "Gangiri": ["Abhaypur Bahlolpur", "Ajmaindher", "Alampur Fatehpur", "Alampur Rani", "Allahdadpur", "Arni", "Bahadurpur Rachoi", "Baikala", "Baikhuvd", "Bajidpur", "Barauli", "Berla", "Bhamori Buzurg", "Bhay", "Bhonai", "Bhuria Majra Rampur", "Bilauna Chitrasi", "Bisora", "Bonal", "Budhari Buzurg", "Burhagaon", "Chhabilpur", "Chharra Rafatpur", "Chitkura", "Datavali", "Dhansari", "Dorai", "Galibpur", "Gangiri", "Habibpur", "Hasanpur", "Hidramai", "Hussainpur Dehmafi", "Ijjathal", "Jirauli", "Kaka Begpur", "Kanaubi", "Kaser", "Kasimpur", "Khersa", "Madzpur", "Majhaula", "Makhdum Nagar", "Malsai", "Manlana Ummedpur", "Maupur Bahadurpur", "Mohkampur Pithan", "Mudhall", "Muniya Mazra Kaser", "Nabivpur", "Nah", "Naugavan", "Nausha", "Ninamai Ojipur", "Paheripur", "Paindra Nawabpur", "Paraura", "Phusavali", "Piploi", "Puraini Ismailpur", "Rahmapur", "Rajmau", "Rampur Mazra Bhuriya", "Rukhala", "Salgavan", "Samena Tatarpur", "Satarapur", "Shadipur Kamrua", "Shahjahanbad", "Shahjahanpur Vaijana", "Sidhauli Kalan", "Sihavali", "Sikarna", "Sirauli", "Sunhara", "Sunpehar Edalpur", "Tandauli", "Tikari", "Tikta", "Uttra"]};
     let loadedNewsList = [];
+    let currentPosterBlob = null;
+    let currentShareCaption = "";
 
     window.addEventListener("DOMContentLoaded", () => {
       initBlockDropdown();
@@ -382,7 +411,7 @@
         .replace(/'/g, "&#39;");
     }
 
-    // 1. लाइव अप्रूव्ड खबरें लोड करना (हर खबर क्लिक करने पर खुलेगी)
+    // 1. लाइव अप्रूव्ड खबरें लोड करना
     function loadPublicApprovedNews() {
       const grid = document.getElementById("publicNewsGrid");
       const cb = "publicNewsCb_" + Date.now();
@@ -412,13 +441,13 @@
         loadedNewsList = res.news;
 
         grid.innerHTML = res.news.map((item, idx) => `
-          <article onclick="openNewsModal(${idx})" class="cursor-pointer apple-glass rounded-3xl overflow-hidden border border-neutral-200 flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition group">
-            <div>
+          <article class="apple-glass rounded-3xl overflow-hidden border border-neutral-200 flex flex-col justify-between hover:shadow-lg transition">
+            <div onclick="openNewsModal(${idx})" class="cursor-pointer group">
               ${item.photoUrl
                 ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-44 object-cover border-b border-neutral-200 group-hover:scale-[1.02] transition-transform duration-300" />`
                 : `<div class="w-full h-32 bg-gradient-to-r from-red-700 to-neutral-900 flex items-center justify-center text-white font-bold text-xs px-4 text-center">सब कुछ घर बैठे न्यूज़ • अतरौली</div>`
               }
-              <div class="p-5">
+              <div class="p-5 pb-3">
                 <div class="flex items-center justify-between gap-2 mb-2">
                   <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-100">
                     ${escapeHtml(item.category)}
@@ -427,18 +456,19 @@
                 </div>
                 <h3 class="text-sm font-extrabold text-neutral-900 leading-snug mb-2 group-hover:text-red-700 transition">${escapeHtml(item.headline)}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${escapeHtml(item.body)}</p>
-                <span class="inline-block mt-2.5 text-[11px] font-bold text-red-600">पूरी खबर पढ़ें →</span>
+                <span class="inline-block mt-2 text-[11px] font-bold text-red-600">पूरी खबर पढ़ें →</span>
               </div>
             </div>
 
-            <div class="px-5 py-3 bg-neutral-50 border-t border-neutral-200/80 flex items-center justify-between text-[11px]">
-              <span class="font-bold text-neutral-800">📍 ${escapeHtml(item.panchayat)} (${escapeHtml(item.block)})</span>
-              <span class="text-neutral-500">रिपोर्ट: <strong>${escapeHtml(item.reporterName)}</strong></span>
+            <div class="px-5 py-3 bg-neutral-50 border-t border-neutral-200/80 flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-neutral-800 truncate">📍 ${escapeHtml(item.panchayat)} (${escapeHtml(item.block)})</span>
+              <button type="button" onclick="generateAndOpenSharePoster(${idx})" class="shrink-0 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">
+                शेयर कार्ड
+              </button>
             </div>
           </article>
         `).join("");
 
-        // यदि URL में ?news=ID दिया गया हो तो सीधे वही खबर खोलें
         const params = new URLSearchParams(window.location.search);
         const targetId = params.get("news");
         if (targetId) {
@@ -453,7 +483,175 @@
       document.body.appendChild(s);
     }
 
-    // पूरी खबर खोलने का फ़ंक्शन
+    // 2. HTML5 Canvas ब्रांडेड शेयर कार्ड जनरेटर
+    function loadImageSafely(url, useCors = true) {
+      return new Promise((resolve) => {
+        if (!url) return resolve(null);
+        const img = new Image();
+        if (useCors) img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => {
+          if (useCors) {
+            loadImageSafely(url, false).then(resolve);
+          } else {
+            resolve(null);
+          }
+        };
+        img.src = url;
+      });
+    }
+
+    async function generateAndOpenSharePoster(index) {
+      const item = loadedNewsList[index];
+      if (!item) return;
+
+      const sharePreviewUrl = `${SCRIPT_URL}?action=shareNews&id=${encodeURIComponent(item.id || "")}`;
+      currentShareCaption = `*${item.headline}*\n📍 ${item.panchayat}, ${item.block}\nपूरा समाचार यहाँ पढ़ें:\n${sharePreviewUrl}`;
+
+      const width = 900;
+      const photoHeight = 520;
+      const stripHeight = 145;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = photoHeight + stripHeight;
+      const ctx = canvas.getContext("2d");
+
+      // बैकग्राउंड
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // मुख्य फ़ोटो ड्रा करना
+      const newsImg = await loadImageSafely(item.photoUrl, true);
+      if (newsImg) {
+        const imgRatio = newsImg.width / newsImg.height;
+        const targetRatio = width / photoHeight;
+        let sx = 0, sy = 0, sw = newsImg.width, sh = newsImg.height;
+        if (imgRatio > targetRatio) {
+          sw = newsImg.height * targetRatio;
+          sx = (newsImg.width - sw) / 2;
+        } else {
+          sh = newsImg.width / targetRatio;
+          sy = (newsImg.height - sh) / 2;
+        }
+        try {
+          ctx.drawImage(newsImg, sx, sy, sw, sh, 0, 0, width, photoHeight);
+        } catch (err) {
+          ctx.fillStyle = "#171717";
+          ctx.fillRect(0, 0, width, photoHeight);
+        }
+      } else {
+        ctx.fillStyle = "#171717";
+        ctx.fillRect(0, 0, width, photoHeight);
+      }
+
+      // लाल बॉर्डर पट्टी
+      ctx.fillStyle = "#DC2626";
+      ctx.fillRect(0, photoHeight, width, 8);
+
+      // ब्रांडेड फ़ुटर पट्टी
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, photoHeight + 8, width, stripHeight - 8);
+
+      // लोगो / फ़ेविकॉन
+      const logoImg = await loadImageSafely("skgb.png", true);
+      if (logoImg) {
+        try {
+          ctx.drawImage(logoImg, 28, photoHeight + 24, 96, 96);
+        } catch (e) {
+          drawFallbackBadge(ctx, 28, photoHeight + 28);
+        }
+      } else {
+        drawFallbackBadge(ctx, 28, photoHeight + 28);
+      }
+
+      // ब्रांड नाम व विवरण
+      ctx.fillStyle = "#111827";
+      ctx.font = "bold 30px 'Noto Sans Devanagari', sans-serif";
+      ctx.fillText("सब कुछ घर बैठे न्यूज़", 142, photoHeight + 66);
+
+      ctx.fillStyle = "#4B5563";
+      ctx.font = "20px 'Noto Sans Devanagari', sans-serif";
+      ctx.fillText("अतरौली तहसील डिजिटल संवाद नेटवर्क • 234 ग्राम पंचायतें", 142, photoHeight + 105);
+
+      // दाईं ओर पंचायत बैज
+      ctx.fillStyle = "#FEF2F2";
+      ctx.fillRect(width - 230, photoHeight + 34, 200, 74);
+      ctx.strokeStyle = "#FECACA";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(width - 230, photoHeight + 34, 200, 74);
+
+      ctx.fillStyle = "#B91C1C";
+      ctx.font = "bold 18px 'Noto Sans Devanagari', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(item.panchayat || "अतरौली").slice(0, 16), width - 130, photoHeight + 65);
+      ctx.fillStyle = "#525252";
+      ctx.font = "15px 'Noto Sans Devanagari', sans-serif";
+      ctx.fillText(String(item.block || "अतरौली").slice(0, 16), width - 130, photoHeight + 92);
+      ctx.textAlign = "left";
+
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        document.getElementById("generatedPosterPreview").src = dataUrl;
+        document.getElementById("downloadPosterLink").href = dataUrl;
+        canvas.toBlob((blob) => {
+          currentPosterBlob = blob;
+        }, "image/png");
+      } catch (err) {
+        // यदि बाहरी छवि CORS ब्लॉक करे तो बिना छवि के स्वच्छ ब्रांड कार्ड बनाएं
+        ctx.fillStyle = "#171717";
+        ctx.fillRect(0, 0, width, photoHeight);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 34px 'Noto Sans Devanagari', sans-serif";
+        ctx.fillText(String(item.headline || "").slice(0, 42), 40, photoHeight / 2);
+        const fallbackUrl = canvas.toDataURL("image/png");
+        document.getElementById("generatedPosterPreview").src = fallbackUrl;
+        document.getElementById("downloadPosterLink").href = fallbackUrl;
+        canvas.toBlob((blob) => {
+          currentPosterBlob = blob;
+        }, "image/png");
+      }
+
+      document.getElementById("nativeShareImageBtn").onclick = async function() {
+        if (currentPosterBlob && navigator.share && navigator.canShare) {
+          const file = new File([currentPosterBlob], "SKGB_News_Card.png", { type: "image/png" });
+          const shareData = {
+            files: [file],
+            title: item.headline || "सब कुछ घर बैठे न्यूज़",
+            text: currentShareCaption
+          };
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (e) {
+              // उपयोगकर्ता ने रद्द किया या ब्राउज़र ने फ़ाइल शेयर नहीं किया
+            }
+          }
+        }
+        window.open(`https://wa.me/?text=${encodeURIComponent(currentShareCaption)}`, "_blank");
+      };
+
+      document.getElementById("shareCardModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function drawFallbackBadge(ctx, x, y) {
+      ctx.fillStyle = "#DC2626";
+      ctx.fillRect(x, y, 86, 86);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 46px sans-serif";
+      ctx.fillText("S", x + 28, y + 60);
+    }
+
+    function closeShareCardModal(event) {
+      if (event && event.target !== document.getElementById("shareCardModal")) return;
+      document.getElementById("shareCardModal").classList.add("hidden");
+      if (document.getElementById("newsModal").classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    // 3. पूरी खबर पढ़ने का मॉडल
     function openNewsModal(index) {
       const item = loadedNewsList[index];
       if (!item) return;
@@ -475,11 +673,8 @@
         photoImg.src = "";
       }
 
-      const shareUrl = `${window.location.origin}${window.location.pathname}?news=${encodeURIComponent(item.id || "")}`;
-      const shareText = `*${item.headline}*\n\n📍 ${item.panchayat}, ${item.block}\nसब कुछ घर बैठे न्यूज़ पर पूरी खबर पढ़ें:\n${shareUrl}`;
-
       document.getElementById("modalShareBtn").onclick = function() {
-        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+        generateAndOpenSharePoster(index);
       };
 
       document.getElementById("newsModal").classList.remove("hidden");
@@ -489,14 +684,19 @@
     function closeNewsModal(event) {
       if (event && event.target !== document.getElementById("newsModal")) return;
       document.getElementById("newsModal").classList.add("hidden");
-      document.body.style.overflow = "";
+      if (document.getElementById("shareCardModal").classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeNewsModal();
+      if (e.key === "Escape") {
+        closeShareCardModal();
+        closeNewsModal();
+      }
     });
 
-    // 2. नया पंजीकरण सबमिट करना
+    // 4. नया पंजीकरण सबमिट करना
     function submitJoinApplication(e) {
       e.preventDefault();
       const name = document.getElementById("regName").value.trim();

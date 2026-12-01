@@ -27,8 +27,8 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- ================= 1. टॉप नेविगेशन (स्वच्छ, तेज़ और सीधा) ================= -->
-  <header class="sticky top-0 z-50 apple-glass border-b border-neutral-200/80 px-4 sm:px-8 py-3">
+  <!-- ================= 1. टॉप नेविगेशन ================= -->
+  <header class="sticky top-0 z-40 apple-glass border-b border-neutral-200/80 px-4 sm:px-8 py-3">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center space-x-3">
         <a href="index.html">
@@ -56,7 +56,7 @@
 
   <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 w-full space-y-12">
 
-    <!-- ================= 2. हीरो सेक्शन: पहली नज़र में भरोसा और स्पष्ट बुलावा ================= -->
+    <!-- ================= 2. हीरो सेक्शन ================= -->
     <section class="apple-glass rounded-3xl p-6 sm:p-10 border border-neutral-200 relative overflow-hidden">
       <div class="max-w-3xl">
         <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold mb-4">
@@ -72,7 +72,6 @@
           <strong>सब कुछ घर बैठे न्यूज़</strong> अतरौली परिक्षेत्र का एक विश्वसनीय, पारदर्शी और मर्यादित डिजिटल संवाद मंच है। बिना किसी शुल्क या दबाव के अपने गाँव की समस्या, विकास कार्य और जनहित की खबरों के माध्यम से समाज में सार्थक भूमिका निभाएँ।
         </p>
 
-        <!-- त्वरित एक्शन बटन -->
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a href="#join-section" class="px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-md transition active:scale-95">
             अपनी पंचायत से जुड़ें (निःशुल्क आवेदन) →
@@ -85,7 +84,6 @@
           </a>
         </div>
 
-        <!-- 3 मुख्य भरोसा स्तंभ (Trust Pillars) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-neutral-200/80 text-xs">
           <div class="flex items-start space-x-2.5">
             <span class="text-lg">🛡️</span>
@@ -112,7 +110,7 @@
       </div>
     </section>
 
-    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें (लाइव अप्रूव्ड न्यूज़ फ़ीड) ================= -->
+    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें (क्लिक करने पर पूरी खबर खुलेगी) ================= -->
     <section id="live-news-section" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <div>
@@ -120,7 +118,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
             <h2 class="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">ताज़ा क्षेत्रीय खबरें (अतरौली परिक्षेत्र)</h2>
           </div>
-          <p class="text-xs text-neutral-500 mt-0.5">संपादकीय डेस्क द्वारा सत्यापित (Approved) ग्राम पंचायत स्तर की प्रमुख रिपोर्ट्स</p>
+          <p class="text-xs text-neutral-500 mt-0.5">किसी भी खबर या फ़ोटो पर क्लिक करके पूरी खबर पढ़ें व WhatsApp पर शेयर करें</p>
         </div>
 
         <button onclick="loadPublicApprovedNews()" class="text-xs px-3 py-1.5 rounded-xl bg-white border border-neutral-300 text-neutral-700 font-semibold hover:bg-neutral-50 transition">
@@ -128,9 +126,7 @@
         </button>
       </div>
 
-      <!-- खबरें यहाँ लोड होंगी -->
       <div id="publicNewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- लोडिंग स्केलेटन -->
         <div class="apple-glass rounded-3xl p-5 border border-neutral-200 animate-pulse space-y-3">
           <div class="h-40 bg-neutral-200 rounded-2xl"></div>
           <div class="h-4 bg-neutral-200 rounded w-3/4"></div>
@@ -139,7 +135,7 @@
       </div>
     </section>
 
-    <!-- ================= 4. अपनी भूमिका चुनें (सम्मानजनक 3 रोल) ================= -->
+    <!-- ================= 4. अपनी भूमिका चुनें ================= -->
     <section class="space-y-4">
       <div class="px-1">
         <h2 class="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">आप किस भूमिका में योगदान दे सकते हैं?</h2>
@@ -147,7 +143,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- रोल 1 -->
         <div class="apple-glass rounded-3xl p-6 border border-neutral-200 flex flex-col justify-between hover:border-red-300 transition">
           <div>
             <div class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl font-bold mb-4 border border-red-100">
@@ -163,7 +158,6 @@
           </button>
         </div>
 
-        <!-- रोल 2 -->
         <div class="apple-glass rounded-3xl p-6 border border-neutral-200 flex flex-col justify-between hover:border-red-300 transition">
           <div>
             <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl font-bold mb-4 border border-amber-100">
@@ -179,7 +173,6 @@
           </button>
         </div>
 
-        <!-- रोल 3 -->
         <div class="apple-glass rounded-3xl p-6 border border-neutral-200 flex flex-col justify-between hover:border-red-300 transition">
           <div>
             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl font-bold mb-4 border border-emerald-100">
@@ -283,6 +276,50 @@
 
   </main>
 
+  <!-- ================= पूरी खबर पढ़ने का मॉडल (Full News Reader Modal) ================= -->
+  <div id="newsModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeNewsModal(event)">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-neutral-200 my-auto" onclick="event.stopPropagation()">
+      <!-- मॉडल हेडर -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 bg-neutral-50">
+        <div class="flex items-center gap-2">
+          <span id="modalCategory" class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold">श्रेणी</span>
+          <span id="modalDate" class="text-[11px] text-neutral-400">तारीख</span>
+        </div>
+        <button onclick="closeNewsModal()" class="w-8 h-8 rounded-full bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-bold flex items-center justify-center text-sm transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- पूरी खबर की बॉडी -->
+      <div class="max-h-[75vh] overflow-y-auto">
+        <div id="modalPhotoWrap" class="hidden w-full bg-neutral-100">
+          <img id="modalPhoto" src="" alt="News Photo" class="w-full max-h-96 object-cover" />
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-4">
+          <h2 id="modalHeadline" class="text-xl sm:text-2xl font-extrabold text-neutral-900 leading-snug"></h2>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-200 text-xs text-neutral-600">
+            <span>📍 ग्राम पंचायत: <strong id="modalLocation" class="text-neutral-900"></strong></span>
+            <span>✍️ संवाददाता: <strong id="modalReporter" class="text-neutral-900"></strong></span>
+          </div>
+
+          <div id="modalBody" class="text-sm sm:text-base text-neutral-800 leading-relaxed whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <!-- मॉडल फुटर -->
+      <div class="px-6 py-4 bg-neutral-50 border-t border-neutral-200 flex items-center justify-between gap-3">
+        <button onclick="closeNewsModal()" class="px-4 py-2 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-800 text-xs font-bold transition">
+          बंद करें
+        </button>
+        <button id="modalShareBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+          WhatsApp पर शेयर करें ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- फुटर -->
   <footer class="py-6 text-center text-xs text-neutral-400 border-t border-neutral-200/80 bg-white/60 mt-12">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
@@ -300,6 +337,7 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0J7GrsmXcCyAj8gQnSxAYg_PXMcmhN_r_gj-lXeYV55_GIlt9yrtzHxbUDT5xKQ7c/exec";
     const PANCHAYAT_DATA = {"Atrauli": ["Ahamadpura", "Alampur Kayasthan", "Bahadurpur Tabyu", "Baharabud", "Baija", "Baimbirpur", "Barhauli", "Bhavigavh", "Bhojpur Ta Lohgarh", "Bidhipur", "Birner", "Chakathal", "Chalaipur", "Chandaula Sujanpur", "Chandauli Buzurg", "Chapauta", "Chaumuhen", "Chaupur Hauj", "Dadar Alupura", "Daud Garhi", "Dhurra Khas Urf Premnagar", "Fazalpur", "Gahtauli Nirmal", "Ganeshpur Govindpur", "Ganiyavali", "Gaon Khera", "Gazipur", "Gijrauli", "Govali", "Haibatpur", "Harbanshpux", "Izzatpur", "Jakhaira", "Jamal Garhi", "Jamanpur", "Jamuna", "Jirauli Dhoom Singh", "Jujharka", "Kadauli", "Kakethal", "Kalyanpur Rani", "Kanakpur", "Kasimpur Gadaipur", "Kazimabad", "Khairabad", "Khanpur Khitauli", "Khedia Bahadur Garhi", "Khedia Rafaytpur", "Khedia Ta Lohgarh", "Kherha Kalyanpur Bhagirathpur", "Kirthala", "Korah Raghupura", "Kunjalpur", "Kunvarpur", "Lohgarh", "Madhupur", "Mahgavan", "Malahpur", "Meer Garhi", "Mohsanpur", "Muhamedpur Badhera", "Nagla Harji", "Nahal", "Narona Akapur", "Nathpur", "Nauari", "Oreni Dalpatpur", "Pahar Garhi", "Panhara Abdulapur", "Panihara", "Pendra", "Pilkhuni", "Raipur Dalpatpur", "Raipur Munzapta", "Rajatau Seupur", "Rajmargpur", "Sahnaul", "Salarpur", "Shekhupur", "Sherpur", "Simthala", "Sindhauli", "Surajpur", "Suratgarh", "Tehara", "Usmanpur"], "Bijauli": ["Alipur Sesai", "Ata", "Bahona Kotra", "Banupura", "Barhauli", "Barhepura", "Barhsara", "Beelpura", "Bhamauri Khurd", "Bhamsoli Hussainpur", "Bhikanpur", "Bijauli", "Bisanpur Bahanpur", "Bulapur", "Chadzulva Govardhanpur", "Chhaugawan", "Dado", "Dari Alawlpur", "Data Choli Buzurg", "Data Choli Khurd", "Dhurra Todarpur", "Dinapur", "Dudhma", "Ganeshpur Tanah", "Gopalpur", "Haivatpur Kotra", "Hamidpur", "Haranpur Kala", "Hardoi", "Harnot Bhojpur", "Hussainpur Shahjadpur", "Kakrali", "Kalyan Nagar", "Kanchanpur", "Kasimpur Khushipur", "Kasimpur Nagri", "Khadawa", "Khiriri Mastipur", "Lahasiki", "Lehra Salempur", "Mandpur", "Maupur Bhaipur", "Muzaffara", "Nagalyia Jahar", "Nagla Aliya", "Narupura Katka", "Palimukimpur", "Pidhaul Mahmodpur", "Pipli", "Pyavali", "Raipur Khas", "Rajgaon", "Ram Nagar", "Rampur Chandiyana", "Ranmochna", "Rasaini", "Saifpur", "Sankra", "Shamaspur", "Shekhupur Satkuna", "Sihani Faridpur", "Sindhauli Khurd", "Singhpur Himmatpur", "Sirsa", "Taraichi", "Tevathu", "Tochhi", "Todar Pur"], "Gangiri": ["Abhaypur Bahlolpur", "Ajmaindher", "Alampur Fatehpur", "Alampur Rani", "Allahdadpur", "Arni", "Bahadurpur Rachoi", "Baikala", "Baikhuvd", "Bajidpur", "Barauli", "Berla", "Bhamori Buzurg", "Bhay", "Bhonai", "Bhuria Majra Rampur", "Bilauna Chitrasi", "Bisora", "Bonal", "Budhari Buzurg", "Burhagaon", "Chhabilpur", "Chharra Rafatpur", "Chitkura", "Datavali", "Dhansari", "Dorai", "Galibpur", "Gangiri", "Habibpur", "Hasanpur", "Hidramai", "Hussainpur Dehmafi", "Ijjathal", "Jirauli", "Kaka Begpur", "Kanaubi", "Kaser", "Kasimpur", "Khersa", "Madzpur", "Majhaula", "Makhdum Nagar", "Malsai", "Manlana Ummedpur", "Maupur Bahadurpur", "Mohkampur Pithan", "Mudhall", "Muniya Mazra Kaser", "Nabivpur", "Nah", "Naugavan", "Nausha", "Ninamai Ojipur", "Paheripur", "Paindra Nawabpur", "Paraura", "Phusavali", "Piploi", "Puraini Ismailpur", "Rahmapur", "Rajmau", "Rampur Mazra Bhuriya", "Rukhala", "Salgavan", "Samena Tatarpur", "Satarapur", "Shadipur Kamrua", "Shahjahanbad", "Shahjahanpur Vaijana", "Sidhauli Kalan", "Sihavali", "Sikarna", "Sirauli", "Sunhara", "Sunpehar Edalpur", "Tandauli", "Tikari", "Tikta", "Uttra"]};
+    let loadedNewsList = [];
 
     window.addEventListener("DOMContentLoaded", () => {
       initBlockDropdown();
@@ -335,7 +373,16 @@
       document.getElementById("join-section").scrollIntoView({ behavior: "smooth" });
     }
 
-    // 1. लाइव अप्रूव्ड खबरें लोड करना (Point 3: जीवंत पोर्टल अनुभव)
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // 1. लाइव अप्रूव्ड खबरें लोड करना (हर खबर क्लिक करने पर खुलेगी)
     function loadPublicApprovedNews() {
       const grid = document.getElementById("publicNewsGrid");
       const cb = "publicNewsCb_" + Date.now();
@@ -346,6 +393,7 @@
         if (old) old.remove();
 
         if (!res || !res.news || res.news.length === 0) {
+          loadedNewsList = [];
           grid.innerHTML = `
             <div class="col-span-full apple-glass rounded-3xl p-8 text-center border border-neutral-200">
               <span class="text-3xl block mb-2">🗞️</span>
@@ -361,31 +409,42 @@
           return;
         }
 
-        grid.innerHTML = res.news.map(item => `
-          <article class="apple-glass rounded-3xl overflow-hidden border border-neutral-200 flex flex-col justify-between hover:shadow-md transition">
+        loadedNewsList = res.news;
+
+        grid.innerHTML = res.news.map((item, idx) => `
+          <article onclick="openNewsModal(${idx})" class="cursor-pointer apple-glass rounded-3xl overflow-hidden border border-neutral-200 flex flex-col justify-between hover:shadow-lg hover:border-red-300 transition group">
             <div>
               ${item.photoUrl
-                ? `<img src="${item.photoUrl}" alt="${item.headline}" class="w-full h-44 object-cover border-b border-neutral-200" />`
+                ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-44 object-cover border-b border-neutral-200 group-hover:scale-[1.02] transition-transform duration-300" />`
                 : `<div class="w-full h-32 bg-gradient-to-r from-red-700 to-neutral-900 flex items-center justify-center text-white font-bold text-xs px-4 text-center">सब कुछ घर बैठे न्यूज़ • अतरौली</div>`
               }
               <div class="p-5">
                 <div class="flex items-center justify-between gap-2 mb-2">
                   <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-100">
-                    ${item.category}
+                    ${escapeHtml(item.category)}
                   </span>
-                  <span class="text-[10px] text-neutral-400">${item.dateTime}</span>
+                  <span class="text-[10px] text-neutral-400">${escapeHtml(item.dateTime)}</span>
                 </div>
-                <h3 class="text-sm font-extrabold text-neutral-900 leading-snug mb-2">${item.headline}</h3>
-                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${item.body}</p>
+                <h3 class="text-sm font-extrabold text-neutral-900 leading-snug mb-2 group-hover:text-red-700 transition">${escapeHtml(item.headline)}</h3>
+                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${escapeHtml(item.body)}</p>
+                <span class="inline-block mt-2.5 text-[11px] font-bold text-red-600">पूरी खबर पढ़ें →</span>
               </div>
             </div>
 
             <div class="px-5 py-3 bg-neutral-50 border-t border-neutral-200/80 flex items-center justify-between text-[11px]">
-              <span class="font-bold text-neutral-800">📍 ${item.panchayat} (${item.block})</span>
-              <span class="text-neutral-500">रिपोर्ट: <strong>${item.reporterName}</strong></span>
+              <span class="font-bold text-neutral-800">📍 ${escapeHtml(item.panchayat)} (${escapeHtml(item.block)})</span>
+              <span class="text-neutral-500">रिपोर्ट: <strong>${escapeHtml(item.reporterName)}</strong></span>
             </div>
           </article>
         `).join("");
+
+        // यदि URL में ?news=ID दिया गया हो तो सीधे वही खबर खोलें
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get("news");
+        if (targetId) {
+          const foundIdx = loadedNewsList.findIndex(n => String(n.id) === String(targetId));
+          if (foundIdx !== -1) openNewsModal(foundIdx);
+        }
       };
 
       const s = document.createElement("script");
@@ -394,7 +453,50 @@
       document.body.appendChild(s);
     }
 
-    // 2. नया पंजीकरण सबमिट करना (CORS-Free JSONP)
+    // पूरी खबर खोलने का फ़ंक्शन
+    function openNewsModal(index) {
+      const item = loadedNewsList[index];
+      if (!item) return;
+
+      document.getElementById("modalCategory").textContent = item.category || "समाचार";
+      document.getElementById("modalDate").textContent = item.dateTime || "";
+      document.getElementById("modalHeadline").textContent = item.headline || "";
+      document.getElementById("modalLocation").textContent = `${item.panchayat || ""} (${item.block || ""})`;
+      document.getElementById("modalReporter").textContent = item.reporterName || "संवाददाता";
+      document.getElementById("modalBody").textContent = item.body || "";
+
+      const photoWrap = document.getElementById("modalPhotoWrap");
+      const photoImg = document.getElementById("modalPhoto");
+      if (item.photoUrl) {
+        photoImg.src = item.photoUrl;
+        photoWrap.classList.remove("hidden");
+      } else {
+        photoWrap.classList.add("hidden");
+        photoImg.src = "";
+      }
+
+      const shareUrl = `${window.location.origin}${window.location.pathname}?news=${encodeURIComponent(item.id || "")}`;
+      const shareText = `*${item.headline}*\n\n📍 ${item.panchayat}, ${item.block}\nसब कुछ घर बैठे न्यूज़ पर पूरी खबर पढ़ें:\n${shareUrl}`;
+
+      document.getElementById("modalShareBtn").onclick = function() {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+      };
+
+      document.getElementById("newsModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeNewsModal(event) {
+      if (event && event.target !== document.getElementById("newsModal")) return;
+      document.getElementById("newsModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNewsModal();
+    });
+
+    // 2. नया पंजीकरण सबमिट करना
     function submitJoinApplication(e) {
       e.preventDefault();
       const name = document.getElementById("regName").value.trim();

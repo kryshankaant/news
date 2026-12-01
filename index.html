@@ -3,468 +3,450 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सब कुछ घर बैठे न्यूज़ • अतरौली परिक्षेत्र</title>
-  <!-- Tailwind CSS -->
+  <title>सब कुछ घर बैठे न्यूज़ • अतरौली तहसील डिजिटल संवाद नेटवर्क</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Devanagari", sans-serif;
-      background-color: #F8F9FA;
+      background-color: #F4F5F7;
       color: #1D1D1F;
       -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
     }
     .apple-glass {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(230, 232, 236, 0.85);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
     }
-    .pill-tag {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(220, 224, 230, 0.9);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .pill-tag:hover {
-      transform: translateY(-2px);
-      border-color: #E31B23;
-      box-shadow: 0 4px 14px rgba(227, 27, 35, 0.12);
-    }
-    @keyframes float1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes float2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-    .anim-1 { animation: float1 6s ease-in-out infinite; }
-    .anim-2 { animation: float2 7.5s ease-in-out infinite; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- हेडर (मुख्य हिंदी लोगो skgb.png) -->
+  <!-- ================= 1. टॉप नेविगेशन (स्वच्छ, तेज़ और सीधा) ================= -->
   <header class="sticky top-0 z-50 apple-glass border-b border-neutral-200/80 px-4 sm:px-8 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center space-x-3">
         <a href="index.html">
-          <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-12 w-auto object-contain cursor-pointer" onerror="this.src='https://placehold.co/180x60/E31B23/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
+          <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-12 w-auto object-contain" onerror="this.src='https://placehold.co/180x60/E31B23/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
         </a>
-        <div class="hidden sm:block border-l border-neutral-300 pl-3">
-          <span class="text-xs font-semibold text-neutral-800 block leading-tight">तहसील एवं विकास खंड स्तरीय डिजिटल संवाद नेटवर्क</span>
-          <span class="text-[10px] text-neutral-500 font-medium">स्वतंत्र एवं निष्पक्ष ग्रामीण पत्रकारिता मंच</span>
+        <div class="hidden md:block border-l border-neutral-300 pl-3">
+          <span class="text-xs font-bold text-neutral-900 block leading-tight">अतरौली तहसील डिजिटल संवाद नेटवर्क</span>
+          <span class="text-[10px] text-neutral-500 font-medium">234 ग्राम पंचायतें • स्वतंत्र एवं निष्पक्ष ग्रामीण पत्रकारिता</span>
         </div>
       </div>
 
-      <div class="flex items-center space-x-2.5">
-        <!-- उसी विंडो में नए पेज पर जाने वाला लिंक -->
-        <a href="id.html" class="text-xs px-3.5 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-medium transition">
-          आई-कार्ड स्थिति
+      <div class="flex items-center space-x-2">
+        <a href="report.html" class="text-xs px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-black text-white font-bold shadow-sm transition flex items-center gap-1.5">
+          <span>✍️</span> <span>खबर भेजें</span>
         </a>
-        <a href="#join-section" class="text-xs px-3.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-medium shadow-sm transition">
-          नेटवर्क से जुड़ें
+        <a href="id.html" class="text-xs px-3.5 py-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold border border-neutral-300 transition">
+          आई-कार्ड
+        </a>
+        <a href="#join-section" class="hidden sm:inline-block text-xs px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold shadow-sm transition">
+          टीम से जुड़ें
         </a>
       </div>
     </div>
   </header>
 
-  <!-- मुख्य सामग्री -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 w-full flex-1">
-    
-    <!-- हीरो सेक्शन -->
-    <section class="text-center max-w-2xl mx-auto mb-10 pt-2">
-      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-700 text-xs font-semibold mb-4">
-        <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-        <span>सत्यापित ग्रामीण सूचना तंत्र</span>
-      </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 mb-3">
-        हर ग्राम पंचायत की आवाज़, निष्पक्ष संवाद
-      </h1>
-      <p class="text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
-        अतरौली तहसील के सभी 234 ग्राम पंचायतों तक विस्तृत, विश्वसनीय और जनहितकारी संवाद का स्वतंत्र डिजिटल मंच। अपने क्षेत्र का सशक्त नेतृत्व करें।
-      </p>
-    </section>
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 w-full space-y-12">
 
-    <!-- लाइव फ्लोटिंग पंचायत टैग्स (सीधे Google Sheet से लाइव लोड) -->
-    <section class="mb-12">
-      <div class="flex items-center justify-between mb-3 px-2">
-        <div class="flex items-center space-x-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="text-xs font-bold tracking-wider uppercase text-neutral-500">लाइव क्षेत्रीय पंचायतें (मास्टर डेटा)</span>
+    <!-- ================= 2. हीरो सेक्शन: पहली नज़र में भरोसा और स्पष्ट बुलावा ================= -->
+    <section class="apple-glass rounded-3xl p-6 sm:p-10 border border-neutral-200 relative overflow-hidden">
+      <div class="max-w-3xl">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold mb-4">
+          <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+          <span>अतरौली • बिजौली • गंगीरी परिक्षेत्र (234 ग्राम पंचायतें)</span>
         </div>
-        <span id="loadBadge" class="text-xs text-neutral-400 font-medium">Google Sheet से कनेक्ट हो रहा है...</span>
-      </div>
 
-      <div class="apple-glass rounded-3xl p-6 sm:p-8 min-h-[160px] flex flex-wrap gap-2.5 items-center justify-center content-center border border-neutral-200" id="tagsContainer">
-        <div class="text-xs text-neutral-400 flex items-center py-6">
-          <svg class="animate-spin -ml-1 mr-2.5 h-4 w-4 text-red-600" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg>
-          Google Sheet से पंचायतों की सूची लोड की जा रही है...
-        </div>
-      </div>
-    </section>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight leading-snug">
+          आपकी ग्राम पंचायत की सच्ची आवाज़ अब सीधे तहसील और ज़िले तक पहुंचेगी।
+        </h1>
 
-    <!-- सहभागिता के दो सशक्त स्तंभ -->
-    <section class="mb-14">
-      <div class="text-center max-w-xl mx-auto mb-8">
-        <h2 class="text-xl font-bold text-neutral-900">सहभागिता के दो सशक्त स्तंभ</h2>
-        <p class="text-xs text-neutral-500 mt-1">आप अपनी रुचि और भूमिका के अनुसार नेटवर्क का हिस्सा बन सकते हैं</p>
-      </div>
+        <p class="text-sm sm:text-base text-neutral-600 mt-3 leading-relaxed">
+          <strong>सब कुछ घर बैठे न्यूज़</strong> अतरौली परिक्षेत्र का एक विश्वसनीय, पारदर्शी और मर्यादित डिजिटल संवाद मंच है। बिना किसी शुल्क या दबाव के अपने गाँव की समस्या, विकास कार्य और जनहित की खबरों के माध्यम से समाज में सार्थक भूमिका निभाएँ।
+        </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        <!-- ट्रैक 1: ग्राम प्रतिनिधि (सिटिजन रिपोर्टर विंग) - 'S' लोगो युक्त -->
-        <div class="apple-glass rounded-3xl p-6 sm:p-7 border border-neutral-200 relative overflow-hidden flex flex-col justify-between hover:border-red-300 transition">
-          <div class="absolute top-0 right-0 w-28 h-28 bg-red-500/5 rounded-full -mr-8 -mt-8 pointer-events-none"></div>
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <img src="skgb news .jpg" alt="Reporter Wing Icon" class="w-12 h-12 rounded-2xl shadow-sm object-cover border border-neutral-200" onerror="this.src='https://placehold.co/80x80/E31B23/ffffff?text=S'" />
-              <span class="text-[11px] px-2.5 py-1 rounded-full bg-red-50 text-red-600 font-semibold border border-red-100">
-                फील्ड रिपोर्टर विंग
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-neutral-900 mb-1">ग्राम प्रतिनिधि (सिटिजन रिपोर्टर)</h3>
-            <p class="text-xs text-red-600 font-medium mb-3">गाँव की ज़मीनी खबरों का सशक्त माध्यम</p>
-            <ul class="text-xs text-neutral-600 space-y-2 mb-6">
-              <li class="flex items-start">
-                <span class="text-emerald-500 mr-2 font-bold">✓</span>
-                पंचायत स्तर की समस्याओं, विकास कार्यों व महत्वपूर्ण घटनाओं की सीधी रिपोर्टिंग।
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-500 mr-2 font-bold">✓</span>
-                संपादकीय सत्यापन के पश्चात डिजिटल रिपोर्टर पहचान-पत्र (Press / Reporter ID)।
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-500 mr-2 font-bold">✓</span>
-                क्षेत्रीय डिजिटल मंच पर खबरों का प्राथमिकता से प्रकाशन।
-              </li>
-            </ul>
-          </div>
-          <a href="#join-section" onclick="selectRole('Reporter')" class="inline-block text-center py-2.5 px-4 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-semibold transition">
-            रिपोर्टर के रूप में आवेदन करें
+        <!-- त्वरित एक्शन बटन -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="#join-section" class="px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-md transition active:scale-95">
+            अपनी पंचायत से जुड़ें (निःशुल्क आवेदन) →
+          </a>
+          <a href="report.html" class="px-5 py-3.5 rounded-2xl bg-neutral-900 hover:bg-black text-white text-sm font-bold shadow-sm transition active:scale-95">
+            ✍️ रिपोर्टर लॉगिन / खबर भेजें
+          </a>
+          <a href="id.html" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300 text-sm font-semibold transition">
+            🪪 आई-कार्ड सत्यापन
           </a>
         </div>
 
-        <!-- ट्रैक 2: जन-सहयोगी एवं मार्गदर्शक (गोपनीय सूत्र) -->
-        <div class="apple-glass rounded-3xl p-6 sm:p-7 border border-neutral-200 relative overflow-hidden flex flex-col justify-between hover:border-neutral-400 transition">
-          <div class="absolute top-0 right-0 w-28 h-28 bg-neutral-900/5 rounded-full -mr-8 -mt-8 pointer-events-none"></div>
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-neutral-100 text-neutral-800 flex items-center justify-center text-2xl border border-neutral-200">
-                🤝
-              </div>
-              <span class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600 font-semibold border border-neutral-200">
-                गोपनीय सहयोग
-              </span>
+        <!-- 3 मुख्य भरोसा स्तंभ (Trust Pillars) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-neutral-200/80 text-xs">
+          <div class="flex items-start space-x-2.5">
+            <span class="text-lg">🛡️</span>
+            <div>
+              <strong class="text-neutral-900 block">100% निःशुल्क व पारदर्शी</strong>
+              <span class="text-neutral-500 text-[11px]">जुड़ने के लिए कोई अग्रिम शुल्क नहीं; सत्यापन के बाद अधिकृत डिजिटल आई-कार्ड।</span>
             </div>
-            <h3 class="text-lg font-bold text-neutral-900 mb-1">जन-सहयोगी / मार्गदर्शक (गोपनीय सूत्र)</h3>
-            <p class="text-xs text-neutral-500 font-medium mb-3">परामर्श, तथ्य-जाँच एवं संवेदनशील सूचना</p>
-            <ul class="text-xs text-neutral-600 space-y-2 mb-6">
-              <li class="flex items-start">
-                <span class="text-emerald-500 mr-2 font-bold">✓</span>
-                गाँव के प्रतिष्ठित प्रबुद्ध जन, शिक्षक, पूर्व सैनिक व सामाजिक कार्यकर्ताओं के लिए।
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-500 mr-2 font-bold">✓</span>
-                खबरों की सत्यता की पुष्टि, सामयिक सलाह एवं प्रामाणिक सूचनाएं साझा करना।
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-500 mr-2 font-bold">✓</span>
-                <strong>पूर्ण गोपनीयता की गारंटी:</strong> व्यक्तिगत पहचान कभी सार्वजनिक नहीं की जाएगी।
-              </li>
-            </ul>
           </div>
-          <a href="#join-section" onclick="selectRole('Mentor')" class="inline-block text-center py-2.5 px-4 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-semibold transition">
-            सहयोगी के रूप में जुड़ें
-          </a>
+          <div class="flex items-start space-x-2.5">
+            <span class="text-lg">⚖️</span>
+            <div>
+              <strong class="text-neutral-900 block">IT Rules 2021 अनुपालित</strong>
+              <span class="text-neutral-500 text-[11px]">फर्जी खबरों व अनुचित दबाव पर सख्त रोक; संपादकीय जाँच के बाद प्रकाशन।</span>
+            </div>
+          </div>
+          <div class="flex items-start space-x-2.5">
+            <span class="text-lg">📍</span>
+            <div>
+              <strong class="text-neutral-900 block">234 ग्राम पंचायत कवरेज</strong>
+              <span class="text-neutral-500 text-[11px]">हर गाँव और कस्बे की बुनियादी समस्याओं को प्रमुखता से उठाने का संकल्प।</span>
+            </div>
+          </div>
         </div>
-
       </div>
     </section>
 
-    <!-- पंजीकरण फॉर्म (3-स्तरीय चयन: तहसील > ब्लॉक > ग्राम पंचायत) -->
-    <section id="join-section" class="max-w-xl mx-auto mb-14">
-      <div class="apple-glass rounded-3xl p-6 sm:p-9 border border-neutral-200 shadow-sm">
-        <div class="flex items-center space-x-3 mb-6">
-          <img src="skgb.png" alt="SKGB Main" class="h-10 w-auto object-contain" onerror="this.style.display='none'" />
-          <div>
-            <h2 class="text-xl font-bold text-neutral-900">नेटवर्क पंजीकरण फॉर्म</h2>
-            <p class="text-xs text-neutral-500">अपना सही विवरण दर्ज करें; संपादकीय सत्यापन के उपरांत संपर्क किया जाएगा।</p>
+    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें (लाइव अप्रूव्ड न्यूज़ फ़ीड) ================= -->
+    <section id="live-news-section" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">ताज़ा क्षेत्रीय खबरें (अतरौली परिक्षेत्र)</h2>
           </div>
+          <p class="text-xs text-neutral-500 mt-0.5">संपादकीय डेस्क द्वारा सत्यापित (Approved) ग्राम पंचायत स्तर की प्रमुख रिपोर्ट्स</p>
         </div>
 
-        <form id="regForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
-          <!-- नाम -->
-          <div>
-            <label class="block text-xs font-semibold text-neutral-700 mb-1">पूरा नाम</label>
-            <input type="text" id="userName" required placeholder="अपना पूरा नाम दर्ज करें"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition" />
-          </div>
+        <button onclick="loadPublicApprovedNews()" class="text-xs px-3 py-1.5 rounded-xl bg-white border border-neutral-300 text-neutral-700 font-semibold hover:bg-neutral-50 transition">
+          ↻ ताज़ा करें
+        </button>
+      </div>
 
-          <!-- मोबाइल नंबर -->
-          <div>
-            <label class="block text-xs font-semibold text-neutral-700 mb-1">मोबाइल नंबर (WhatsApp)</label>
-            <input type="tel" id="userMobile" required pattern="[0-9]{10}" placeholder="10 अंकों का व्हाट्सएप नंबर"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition" />
-          </div>
-
-          <!-- सहभागिता भूमिका -->
-          <div>
-            <label class="block text-xs font-semibold text-neutral-700 mb-1">सहभागिता का स्वरूप (भूमिका)</label>
-            <select id="userRole" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition">
-              <option value="Reporter">ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - 'S' विंग)</option>
-              <option value="Mentor">जन-सहयोगी / मार्गदर्शक</option>
-              <option value="Confidential Source">गोपनीय सूत्र (सूचना प्रदाता)</option>
-            </select>
-          </div>
-
-          <!-- 3-स्टेप चयन (तहसील > ब्लॉक > पंचायत) -->
-          <div class="pt-3 border-t border-neutral-200/70 space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-neutral-700 mb-1">तहसील</label>
-              <select id="tahsilSelect" disabled class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100 border border-neutral-300 text-sm text-neutral-700 font-medium">
-                <option value="Atrauli">अतरौली (Atrauli)</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-neutral-700 mb-1">विकास खंड (Block)</label>
-              <select id="blockSelect" required onchange="onBlockChange()"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition">
-                <option value="">— ब्लॉक का चयन करें —</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-neutral-700 mb-1">ग्राम पंचायत</label>
-              <select id="panchayatSelect" required disabled
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition disabled:bg-neutral-100 disabled:text-neutral-400">
-                <option value="">— पहले ब्लॉक का चयन करें —</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- आचार संहिता और डिस्क्लेमर चेक -->
-          <div class="pt-2">
-            <label class="flex items-start space-x-2 text-[11px] text-neutral-500 cursor-pointer">
-              <input type="checkbox" required class="mt-0.5 rounded border-neutral-300 text-red-600 focus:ring-red-500" />
-              <span>मैं प्रमाणित करता/करती हूँ कि दी गई जानकारी सत्य है और मैं डिजिटल मीडिया आचार संहिता व पत्रकारिता के नैतिक नियमों का पालन करूँगा/करूँगी।</span>
-            </label>
-          </div>
-
-          <!-- सबमिट बटन -->
-          <div class="pt-2">
-            <button type="submit" id="submitBtn"
-              class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold tracking-tight shadow-md transition active:scale-[0.99] flex items-center justify-center">
-              <span>आवेदन सुरक्षित दर्ज करें</span>
-            </button>
-          </div>
-
-          <div id="formMsg" class="hidden text-center text-xs py-2.5 px-3 rounded-xl mt-2 font-medium"></div>
-        </form>
+      <!-- खबरें यहाँ लोड होंगी -->
+      <div id="publicNewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- लोडिंग स्केलेटन -->
+        <div class="apple-glass rounded-3xl p-5 border border-neutral-200 animate-pulse space-y-3">
+          <div class="h-40 bg-neutral-200 rounded-2xl"></div>
+          <div class="h-4 bg-neutral-200 rounded w-3/4"></div>
+          <div class="h-3 bg-neutral-200 rounded w-full"></div>
+        </div>
       </div>
     </section>
 
-    <!-- डिजिटल आई-कार्ड / स्टेटस चेकर -->
-    <section id="track-status" class="max-w-xl mx-auto mb-14">
-      <div class="apple-glass rounded-3xl p-6 sm:p-8 border border-neutral-200">
-        <div class="text-center mb-5">
-          <div class="inline-block p-2 rounded-xl bg-neutral-100 text-neutral-800 mb-2">🔍</div>
-          <h3 class="text-base font-bold text-neutral-900">डिजिटल आई-कार्ड / आवेदन स्थिति</h3>
-          <p class="text-xs text-neutral-500">पंजीकरण के बाद अपने मोबाइल नंबर द्वारा लाइव स्थिति देखें एवं आई-कार्ड डाउनलोड करें</p>
+    <!-- ================= 4. अपनी भूमिका चुनें (सम्मानजनक 3 रोल) ================= -->
+    <section class="space-y-4">
+      <div class="px-1">
+        <h2 class="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">आप किस भूमिका में योगदान दे सकते हैं?</h2>
+        <p class="text-xs text-neutral-500 mt-0.5">अपनी सुविधा और समय के अनुसार सम्मानजनक भूमिका चुनें</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- रोल 1 -->
+        <div class="apple-glass rounded-3xl p-6 border border-neutral-200 flex flex-col justify-between hover:border-red-300 transition">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl font-bold mb-4 border border-red-100">
+              📰
+            </div>
+            <h3 class="text-base font-extrabold text-neutral-900">ग्राम प्रतिनिधि / सिटिजन रिपोर्टर</h3>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+              अपनी ग्राम पंचायत की सड़क, बिजली, पानी, स्कूल, राशन या विकास कार्यों की प्रामाणिक रिपोर्ट और फ़ोटो सीधे पोर्टल पर भेजें।
+            </p>
+          </div>
+          <button onclick="selectRoleAndScroll('Citizen Reporter')" class="mt-5 w-full py-2.5 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold transition">
+            इस भूमिका के लिए आवेदन करें →
+          </button>
         </div>
 
-        <div class="flex gap-2">
-          <input type="tel" id="trackMobile" placeholder="पंजीकृत 10 अंकों का मोबाइल नंबर"
-            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/80 border border-neutral-300 text-sm focus:outline-none focus:border-neutral-900" />
-          <button type="button" id="trackBtn" onclick="trackApplicationStatus()"
-            class="px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-semibold transition active:scale-95">
-            जाँचें
+        <!-- रोल 2 -->
+        <div class="apple-glass rounded-3xl p-6 border border-neutral-200 flex flex-col justify-between hover:border-red-300 transition">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl font-bold mb-4 border border-amber-100">
+              🤝
+            </div>
+            <h3 class="text-base font-extrabold text-neutral-900">जन-सहयोगी / मार्गदर्शक</h3>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+              शिक्षक, सेवानिवृत्त अधिकारी, समाजसेवी व जागरूक नागरिक जो क्षेत्र की सही दिशा, तथ्य-सत्यापन और जन-जागरूकता में सहयोग दें।
+            </p>
+          </div>
+          <button onclick="selectRoleAndScroll('Mentor')" class="mt-5 w-full py-2.5 rounded-xl bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 text-xs font-bold transition">
+            मार्गदर्शक के रूप में जुड़ें →
+          </button>
+        </div>
+
+        <!-- रोल 3 -->
+        <div class="apple-glass rounded-3xl p-6 border border-neutral-200 flex flex-col justify-between hover:border-red-300 transition">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl font-bold mb-4 border border-emerald-100">
+              🔒
+            </div>
+            <h3 class="text-base font-extrabold text-neutral-900">गोपनीय सूचना सूत्र</h3>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+              यदि आप सार्वजनिक रूप से सामने आए बिना जनहित या भ्रष्टाचार से जुड़ी प्रमाणिक सूचना देना चाहते हैं, तो आपकी पहचान 100% गुप्त रखी जाएगी।
+            </p>
+          </div>
+          <button onclick="selectRoleAndScroll('Confidential Source')" class="mt-5 w-full py-2.5 rounded-xl bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 text-xs font-bold transition">
+            गोपनीय सूत्र बनें →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- शिकायत निवारण तंत्र (Grievance Redressal - IT Rules 2021) -->
-    <section class="max-w-3xl mx-auto mb-10">
-      <div class="rounded-3xl p-6 bg-neutral-100/80 border border-neutral-200 text-xs text-neutral-700">
-        <div class="flex items-center space-x-2 mb-2">
-          <span class="text-base">⚖️</span>
-          <h4 class="font-bold text-sm text-neutral-900">शिकायत निवारण तंत्र (Grievance Redressal Mechanism)</h4>
-        </div>
-        <p class="text-[11px] text-neutral-600 mb-3 leading-relaxed">
-          सूचना प्रौद्योगिकी (मध्यवर्ती दिशानिर्देश और डिजिटल मीडिया आचार संहिता) नियम, 2021 के अनुपालन में, 'सब कुछ घर बैठे न्यूज़' पर प्रकाशित किसी भी सामग्री या रिपोर्टर आचरण के संबंध में शिकायत निवारण हेतु अधिकृत विवरण:
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] bg-white p-3.5 rounded-2xl border border-neutral-200/70">
+    <!-- ================= 5. 1-मिनट आसान पंजीकरण फॉर्म ================= -->
+    <section id="join-section" class="apple-glass rounded-3xl p-6 sm:p-9 border border-neutral-200 shadow-sm max-w-2xl mx-auto">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 mb-2">
+          ⏱️ केवल 1 मिनट में आवेदन पूरा करें
+        </span>
+        <h2 class="text-xl font-extrabold text-neutral-900 tracking-tight">संवाद नेटवर्क में शामिल होने हेतु आवेदन</h2>
+        <p class="text-xs text-neutral-500 mt-1">सत्यापन के तुरंत बाद आप अपना डिजिटल आई-कार्ड डाउनलोड कर सकेंगे और खबर भेज सकेंगे</p>
+      </div>
+
+      <form id="joinForm" onsubmit="submitJoinApplication(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <span class="text-neutral-400 block">अधिकारी का नाम एवं पद:</span>
-            <span class="font-semibold text-neutral-900">कृष्ण कांत भारद्वाज (Grievance Redressal Officer)</span>
+            <label class="block text-xs font-bold text-neutral-800 mb-1">पूरा नाम (हिंदी या अंग्रेज़ी में) *</label>
+            <input type="text" id="regName" required placeholder="अपना पूरा नाम लिखें"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600" />
           </div>
+
           <div>
-            <span class="text-neutral-400 block">आधिकारिक शिकायत निवारण ईमेल:</span>
-            <a href="mailto:sabkuchhgharbaithenews@gmail.com" class="font-semibold text-red-600 hover:underline">
-              sabkuchhgharbaithenews@gmail.com
-            </a>
-          </div>
-          <div class="sm:col-span-2">
-            <span class="text-neutral-400 block">कार्यालय पता:</span>
-            <span class="font-semibold text-neutral-900">सब कुछ घर बैठे न्यूज़, ग्राम: नहल, तहसील: अतरौली, जिला: अलीगढ़, उत्तर प्रदेश - 202280</span>
+            <label class="block text-xs font-bold text-neutral-800 mb-1">व्हाट्सएप / मोबाइल नंबर *</label>
+            <input type="tel" id="regMobile" required maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600" />
           </div>
         </div>
-        <p class="text-[10px] text-neutral-500 mt-2">
-          * किसी भी आपत्ति या सुधार हेतु 24 घंटे के भीतर पावती दी जाती है और नियमानुसार 15 कार्यदिवसों में उचित विधिक निस्तारण किया जाता है।
-        </p>
+
+        <div>
+          <label class="block text-xs font-bold text-neutral-800 mb-1">आप किस भूमिका में जुड़ना चाहते हैं? *</label>
+          <select id="regRole" required
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
+            <option value="Citizen Reporter">ग्राम प्रतिनिधि / सिटिजन रिपोर्टर</option>
+            <option value="Mentor">जन-सहयोगी / मार्गदर्शक</option>
+            <option value="Confidential Source">गोपनीय सूचना सूत्र</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1">विकास खंड (Block) चुनें *</label>
+            <select id="regBlock" required onchange="populatePanchayats()"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
+              <option value="">-- ब्लॉक चुनें --</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1">ग्राम पंचायत चुनें *</label>
+            <select id="regPanchayat" required
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
+              <option value="">-- पहले ब्लॉक चुनें --</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-neutral-800 mb-1">संक्षिप्त परिचय / जुड़ने का उद्देश्य (वैकल्पिक)</label>
+          <textarea id="regReason" rows="2" placeholder="जैसे: मैं अपनी ग्राम पंचायत की जनसमस्याओं और विकास कार्यों को निष्पक्ष रूप से सामने लाना चाहता हूँ।"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600"></textarea>
+        </div>
+
+        <button type="submit" id="regSubmitBtn"
+          class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-md transition active:scale-95">
+          आवेदन जमा करें →
+        </button>
+      </form>
+
+      <div id="regFeedback" class="hidden mt-4"></div>
+    </section>
+
+    <!-- ================= 6. शिकायत निवारण तंत्र (IT Rules 2021) ================= -->
+    <section class="rounded-3xl p-5 bg-neutral-100/90 border border-neutral-200 text-xs text-neutral-700 max-w-2xl mx-auto">
+      <div class="flex items-center space-x-2 mb-1.5">
+        <span class="text-base">⚖️</span>
+        <h4 class="font-bold text-xs text-neutral-900">शिकायत निवारण तंत्र (Grievance Redressal - IT Rules 2021)</h4>
+      </div>
+      <p class="text-[11px] text-neutral-600 mb-2 leading-relaxed">
+        किसी भी समाचार, तथ्य अथवा आई-कार्ड सत्यापन संबंधी आपत्ति के निस्तारण हेतु अधिकृत विवरण:
+      </p>
+      <div class="bg-white p-3 rounded-2xl border border-neutral-200 space-y-1 text-[11px]">
+        <div><span class="text-neutral-400">अधिकारी:</span> <strong class="text-neutral-900">कृष्ण कांत भारद्वाज (Chief Editor & Grievance Officer)</strong></div>
+        <div><span class="text-neutral-400">ईमेल:</span> <a href="mailto:sabkuchhgharbaithenews@gmail.com" class="text-red-600 font-semibold hover:underline">sabkuchhgharbaithenews@gmail.com</a></div>
+        <div><span class="text-neutral-400">कार्यालय:</span> <span class="text-neutral-800 font-medium">सब कुछ घर बैठे न्यूज़, नहल, अतरौली, अलीगढ़ (उ.प्र.) - 202280</span></div>
       </div>
     </section>
 
   </main>
 
   <!-- फुटर -->
-  <footer class="py-6 text-center text-xs text-neutral-400 border-t border-neutral-200/80 bg-white/60">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+  <footer class="py-6 text-center text-xs text-neutral-400 border-t border-neutral-200/80 bg-white/60 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center space-x-2">
         <img src="skgb.png" alt="Logo" class="h-5 w-auto object-contain opacity-70" onerror="this.style.display='none'" />
-        <span>© 2026 सब कुछ घर बैठे न्यूज़ • अतरौली परिक्षेत्र</span>
+        <span>© 2026 सब कुछ घर बैठे न्यूज़ • अतरौली तहसील संवाद नेटवर्क</span>
       </div>
-      <p class="text-[11px] text-neutral-400">पत्रकारिता की शुचिता, सत्यनिष्ठा एवं ग्रामीण सशक्तिकरण को समर्पित</p>
+      <div class="flex items-center space-x-4 text-[11px]">
+        <a href="report.html" class="hover:text-neutral-700">रिपोर्टर लॉगिन</a>
+        <a href="id.html" class="hover:text-neutral-700">आई-कार्ड सत्यापन</a>
+      </div>
     </div>
   </footer>
 
-  <!-- जावास्क्रिप्ट एकीकरण -->
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0J7GrsmXcCyAj8gQnSxAYg_PXMcmhN_r_gj-lXeYV55_GIlt9yrtzHxbUDT5xKQ7c/exec";
-
-    let masterData = [];
+    const PANCHAYAT_DATA = {"Atrauli": ["Ahamadpura", "Alampur Kayasthan", "Bahadurpur Tabyu", "Baharabud", "Baija", "Baimbirpur", "Barhauli", "Bhavigavh", "Bhojpur Ta Lohgarh", "Bidhipur", "Birner", "Chakathal", "Chalaipur", "Chandaula Sujanpur", "Chandauli Buzurg", "Chapauta", "Chaumuhen", "Chaupur Hauj", "Dadar Alupura", "Daud Garhi", "Dhurra Khas Urf Premnagar", "Fazalpur", "Gahtauli Nirmal", "Ganeshpur Govindpur", "Ganiyavali", "Gaon Khera", "Gazipur", "Gijrauli", "Govali", "Haibatpur", "Harbanshpux", "Izzatpur", "Jakhaira", "Jamal Garhi", "Jamanpur", "Jamuna", "Jirauli Dhoom Singh", "Jujharka", "Kadauli", "Kakethal", "Kalyanpur Rani", "Kanakpur", "Kasimpur Gadaipur", "Kazimabad", "Khairabad", "Khanpur Khitauli", "Khedia Bahadur Garhi", "Khedia Rafaytpur", "Khedia Ta Lohgarh", "Kherha Kalyanpur Bhagirathpur", "Kirthala", "Korah Raghupura", "Kunjalpur", "Kunvarpur", "Lohgarh", "Madhupur", "Mahgavan", "Malahpur", "Meer Garhi", "Mohsanpur", "Muhamedpur Badhera", "Nagla Harji", "Nahal", "Narona Akapur", "Nathpur", "Nauari", "Oreni Dalpatpur", "Pahar Garhi", "Panhara Abdulapur", "Panihara", "Pendra", "Pilkhuni", "Raipur Dalpatpur", "Raipur Munzapta", "Rajatau Seupur", "Rajmargpur", "Sahnaul", "Salarpur", "Shekhupur", "Sherpur", "Simthala", "Sindhauli", "Surajpur", "Suratgarh", "Tehara", "Usmanpur"], "Bijauli": ["Alipur Sesai", "Ata", "Bahona Kotra", "Banupura", "Barhauli", "Barhepura", "Barhsara", "Beelpura", "Bhamauri Khurd", "Bhamsoli Hussainpur", "Bhikanpur", "Bijauli", "Bisanpur Bahanpur", "Bulapur", "Chadzulva Govardhanpur", "Chhaugawan", "Dado", "Dari Alawlpur", "Data Choli Buzurg", "Data Choli Khurd", "Dhurra Todarpur", "Dinapur", "Dudhma", "Ganeshpur Tanah", "Gopalpur", "Haivatpur Kotra", "Hamidpur", "Haranpur Kala", "Hardoi", "Harnot Bhojpur", "Hussainpur Shahjadpur", "Kakrali", "Kalyan Nagar", "Kanchanpur", "Kasimpur Khushipur", "Kasimpur Nagri", "Khadawa", "Khiriri Mastipur", "Lahasiki", "Lehra Salempur", "Mandpur", "Maupur Bhaipur", "Muzaffara", "Nagalyia Jahar", "Nagla Aliya", "Narupura Katka", "Palimukimpur", "Pidhaul Mahmodpur", "Pipli", "Pyavali", "Raipur Khas", "Rajgaon", "Ram Nagar", "Rampur Chandiyana", "Ranmochna", "Rasaini", "Saifpur", "Sankra", "Shamaspur", "Shekhupur Satkuna", "Sihani Faridpur", "Sindhauli Khurd", "Singhpur Himmatpur", "Sirsa", "Taraichi", "Tevathu", "Tochhi", "Todar Pur"], "Gangiri": ["Abhaypur Bahlolpur", "Ajmaindher", "Alampur Fatehpur", "Alampur Rani", "Allahdadpur", "Arni", "Bahadurpur Rachoi", "Baikala", "Baikhuvd", "Bajidpur", "Barauli", "Berla", "Bhamori Buzurg", "Bhay", "Bhonai", "Bhuria Majra Rampur", "Bilauna Chitrasi", "Bisora", "Bonal", "Budhari Buzurg", "Burhagaon", "Chhabilpur", "Chharra Rafatpur", "Chitkura", "Datavali", "Dhansari", "Dorai", "Galibpur", "Gangiri", "Habibpur", "Hasanpur", "Hidramai", "Hussainpur Dehmafi", "Ijjathal", "Jirauli", "Kaka Begpur", "Kanaubi", "Kaser", "Kasimpur", "Khersa", "Madzpur", "Majhaula", "Makhdum Nagar", "Malsai", "Manlana Ummedpur", "Maupur Bahadurpur", "Mohkampur Pithan", "Mudhall", "Muniya Mazra Kaser", "Nabivpur", "Nah", "Naugavan", "Nausha", "Ninamai Ojipur", "Paheripur", "Paindra Nawabpur", "Paraura", "Phusavali", "Piploi", "Puraini Ismailpur", "Rahmapur", "Rajmau", "Rampur Mazra Bhuriya", "Rukhala", "Salgavan", "Samena Tatarpur", "Satarapur", "Shadipur Kamrua", "Shahjahanbad", "Shahjahanpur Vaijana", "Sidhauli Kalan", "Sihavali", "Sikarna", "Sirauli", "Sunhara", "Sunpehar Edalpur", "Tandauli", "Tikari", "Tikta", "Uttra"]};
 
     window.addEventListener("DOMContentLoaded", () => {
-      fetchPanchayats();
+      initBlockDropdown();
+      loadPublicApprovedNews();
     });
 
-    async function fetchPanchayats() {
-      try {
-        const res = await fetch(SCRIPT_URL);
-        const data = await res.json();
-        masterData = data;
+    function initBlockDropdown() {
+      const blockSel = document.getElementById("regBlock");
+      Object.keys(PANCHAYAT_DATA).forEach(blk => {
+        const opt = document.createElement("option");
+        opt.value = blk;
+        opt.textContent = blk;
+        blockSel.appendChild(opt);
+      });
+    }
 
-        renderFloatingPills(data);
-        populateBlocks(data);
-
-        document.getElementById("loadBadge").textContent = `${data.length} पंचायतें ऑनलाइन`;
-      } catch (err) {
-        console.error("Fetch error:", err);
-        document.getElementById("loadBadge").textContent = "डेटा लोड में समस्या";
-        document.getElementById("tagsContainer").innerHTML = 
-          `<p class="text-xs text-red-500 py-3">Google Sheet से डेटा कनेक्ट नहीं हो सका। कृपया पुनः प्रयास करें।</p>`;
+    function populatePanchayats() {
+      const blk = document.getElementById("regBlock").value;
+      const panchSel = document.getElementById("regPanchayat");
+      panchSel.innerHTML = `<option value="">-- ग्राम पंचायत चुनें --</option>`;
+      if (blk && PANCHAYAT_DATA[blk]) {
+        PANCHAYAT_DATA[blk].forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p;
+          panchSel.appendChild(opt);
+        });
       }
     }
 
-    function renderFloatingPills(list) {
-      const container = document.getElementById("tagsContainer");
-      container.innerHTML = "";
-
-      const sample = list.slice(0, 32);
-      sample.forEach((item, i) => {
-        const pill = document.createElement("div");
-        const anim = (i % 2 === 0) ? 'anim-1' : 'anim-2';
-        pill.className = `pill-tag px-3 py-1.5 rounded-full text-xs font-medium text-neutral-700 cursor-default select-none ${anim}`;
-        pill.innerHTML = `<span class="text-red-500 mr-1 text-[10px]">📍</span>${item.panchayat}`;
-        container.appendChild(pill);
-      });
+    function selectRoleAndScroll(roleVal) {
+      document.getElementById("regRole").value = roleVal;
+      document.getElementById("join-section").scrollIntoView({ behavior: "smooth" });
     }
 
-    function populateBlocks(list) {
-      const blockSelect = document.getElementById("blockSelect");
-      const blocks = [...new Set(list.map(item => item.block))].filter(Boolean);
+    // 1. लाइव अप्रूव्ड खबरें लोड करना (Point 3: जीवंत पोर्टल अनुभव)
+    function loadPublicApprovedNews() {
+      const grid = document.getElementById("publicNewsGrid");
+      const cb = "publicNewsCb_" + Date.now();
 
-      blocks.forEach(b => {
-        const opt = document.createElement("option");
-        opt.value = b;
-        opt.textContent = `${b} ब्लॉक`;
-        blockSelect.appendChild(opt);
-      });
-    }
+      window[cb] = function(res) {
+        delete window[cb];
+        const old = document.getElementById("jsonp_pubnews");
+        if (old) old.remove();
 
-    function onBlockChange() {
-      const block = document.getElementById("blockSelect").value;
-      const panchayatSelect = document.getElementById("panchayatSelect");
-      panchayatSelect.innerHTML = '<option value="">— ग्राम पंचायत का चयन करें —</option>';
+        if (!res || !res.news || res.news.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full apple-glass rounded-3xl p-8 text-center border border-neutral-200">
+              <span class="text-3xl block mb-2">🗞️</span>
+              <h3 class="text-sm font-bold text-neutral-900">आपकी ग्राम पंचायत की पहली खबर का इंतज़ार है!</h3>
+              <p class="text-xs text-neutral-500 mt-1 max-w-md mx-auto">
+                जैसे ही हमारे सत्यापित संवाददाता अपनी पंचायत की रिपोर्ट भेजेंगे और डेस्क से अप्रूव होगी, वह यहाँ प्रमुखता से प्रकाशित होगी।
+              </p>
+              <a href="report.html" class="inline-block mt-4 px-4 py-2 rounded-xl bg-neutral-900 text-white text-xs font-bold">
+                रिपोर्टर लॉगिन करके खबर भेजें →
+              </a>
+            </div>
+          `;
+          return;
+        }
 
-      if (!block) {
-        panchayatSelect.disabled = true;
-        return;
-      }
+        grid.innerHTML = res.news.map(item => `
+          <article class="apple-glass rounded-3xl overflow-hidden border border-neutral-200 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              ${item.photoUrl
+                ? `<img src="${item.photoUrl}" alt="${item.headline}" class="w-full h-44 object-cover border-b border-neutral-200" />`
+                : `<div class="w-full h-32 bg-gradient-to-r from-red-700 to-neutral-900 flex items-center justify-center text-white font-bold text-xs px-4 text-center">सब कुछ घर बैठे न्यूज़ • अतरौली</div>`
+              }
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-100">
+                    ${item.category}
+                  </span>
+                  <span class="text-[10px] text-neutral-400">${item.dateTime}</span>
+                </div>
+                <h3 class="text-sm font-extrabold text-neutral-900 leading-snug mb-2">${item.headline}</h3>
+                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${item.body}</p>
+              </div>
+            </div>
 
-      const filtered = masterData.filter(item => item.block === block);
-      filtered.sort((a, b) => a.panchayat.localeCompare(b.panchayat));
-
-      filtered.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.panchayat;
-        opt.textContent = item.panchayat;
-        panchayatSelect.appendChild(opt);
-      });
-
-      panchayatSelect.disabled = false;
-    }
-
-    function selectRole(roleVal) {
-      document.getElementById("userRole").value = roleVal;
-    }
-
-    async function handleFormSubmit(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn");
-      const msg = document.getElementById("formMsg");
-
-      const payload = {
-        name: document.getElementById("userName").value.trim(),
-        mobile: document.getElementById("userMobile").value.trim(),
-        role: document.getElementById("userRole").value,
-        tahsil: "Atrauli",
-        block: document.getElementById("blockSelect").value,
-        panchayat: document.getElementById("panchayatSelect").value
+            <div class="px-5 py-3 bg-neutral-50 border-t border-neutral-200/80 flex items-center justify-between text-[11px]">
+              <span class="font-bold text-neutral-800">📍 ${item.panchayat} (${item.block})</span>
+              <span class="text-neutral-500">रिपोर्ट: <strong>${item.reporterName}</strong></span>
+            </div>
+          </article>
+        `).join("");
       };
 
-      btn.disabled = true;
-      btn.innerHTML = `<span>कृपया प्रतीक्षा करें...</span>`;
-      msg.className = "hidden text-center text-xs py-2.5 px-3 rounded-xl mt-2 font-medium";
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        msg.textContent = "आपका आवेदन सफलतापूर्वक दर्ज कर लिया गया है! संपादकीय सत्यापन के बाद संपर्क किया जाएगा।";
-        msg.className = "block text-center text-xs py-2.5 px-3 rounded-xl mt-2 font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
-        document.getElementById("regForm").reset();
-        document.getElementById("panchayatSelect").disabled = true;
-      } catch (err) {
-        console.error("Submission failed:", err);
-        msg.textContent = "डेटा भेजने में समस्या आई, कृपया पुनः प्रयास करें।";
-        msg.className = "block text-center text-xs py-2.5 px-3 rounded-xl mt-2 font-medium bg-red-50 text-red-800 border border-red-200";
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span>आवेदन सुरक्षित दर्ज करें</span>`;
-      }
+      const s = document.createElement("script");
+      s.id = "jsonp_pubnews";
+      s.src = `${SCRIPT_URL}?action=getApprovedNews&callback=${cb}`;
+      document.body.appendChild(s);
     }
 
-    // डिजिटल आई-कार्ड / स्टेटस ट्रैकर (उसी विंडो में अलग पेज 'id.html' पर नेविगेट करना)
-    function trackApplicationStatus() {
-      const mobileInput = document.getElementById("trackMobile");
-      const mobile = mobileInput.value.trim().replace(/\D/g, "");
+    // 2. नया पंजीकरण सबमिट करना (CORS-Free JSONP)
+    function submitJoinApplication(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const mobile = document.getElementById("regMobile").value.trim().replace(/\D/g, "");
+      const role = document.getElementById("regRole").value;
+      const block = document.getElementById("regBlock").value;
+      const panchayat = document.getElementById("regPanchayat").value;
+      const reason = document.getElementById("regReason").value.trim();
 
-      if (!mobile || mobile.length < 10) {
-        alert("कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें");
+      if (mobile.length !== 10) {
+        alert("कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें।");
         return;
       }
 
-      window.location.href = `id.html?mobile=${encodeURIComponent(mobile)}`;
+      const btn = document.getElementById("regSubmitBtn");
+      const fb = document.getElementById("regFeedback");
+      btn.disabled = true;
+      btn.innerText = "आवेदन दर्ज हो रहा है...";
+
+      const cb = "regCb_" + Date.now();
+      window[cb] = function(res) {
+        delete window[cb];
+        const old = document.getElementById("jsonp_reg");
+        if (old) old.remove();
+
+        btn.disabled = false;
+        btn.innerText = "आवेदन जमा करें →";
+        fb.classList.remove("hidden");
+
+        if (res && res.success) {
+          fb.innerHTML = `
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>✅ आवेदन सफलतापूर्वक प्राप्त हुआ!</strong>
+              <p class="mt-1">आपका विवरण संपादकीय डेस्क को भेज दिया गया है। स्थिति जाँचने के लिए <a href="id.html?mobile=${mobile}" class="underline font-bold text-red-700">यहाँ क्लिक करें</a>।</p>
+            </div>`;
+          document.getElementById("joinForm").reset();
+        } else {
+          fb.innerHTML = `
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900">
+              <strong>⚠️ सूचना:</strong> ${res.message || "पंजीकरण पूरा नहीं हो सका।"}
+              <div class="mt-2">
+                <a href="id.html?mobile=${mobile}" class="underline font-bold text-red-700">अपनी वर्तमान स्थिति जाँचें →</a>
+              </div>
+            </div>`;
+        }
+      };
+
+      const url = `${SCRIPT_URL}?action=register&name=${encodeURIComponent(name)}&mobile=${encodeURIComponent(mobile)}&role=${encodeURIComponent(role)}&block=${encodeURIComponent(block)}&panchayat=${encodeURIComponent(panchayat)}&reason=${encodeURIComponent(reason)}&callback=${cb}`;
+      const s = document.createElement("script");
+      s.id = "jsonp_reg";
+      s.src = url;
+      document.body.appendChild(s);
     }
   </script>
 </body>

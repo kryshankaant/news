@@ -2,16 +2,9 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>सब कुछ घर बैठे न्यूज़ • डिजिटल संवाद नेटवर्क (Lead India Group संबद्ध)</title>
   <link rel="icon" href="skgb.png" />
-  <meta name="theme-color" content="#C8102E" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="सब कुछ घर बैठे न्यूज़" />
-  <link rel="apple-touch-icon" href="skgb.png" />
-  <link rel="manifest" href="manifest.json" />
   <meta property="og:title" content="सब कुछ घर बैठे न्यूज़ • डिजिटल संवाद नेटवर्क" />
   <meta property="og:description" content="ग्रामीण एवं क्षेत्रीय समाचार, 3 सहभागिता स्तंभ, पंजीकरण व प्रेस आई-कार्ड सत्यापन। RNI: DELHIN/2015/64915" />
   <meta property="og:image" content="https://kryshankaant.github.io/news/skgb.png" />
@@ -36,6 +29,7 @@
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
+    /* तिरछा लाल नेविगेशन बार (रेफ़रेंस जैसा Angled Red Header) */
     .angled-red-nav {
       background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 24%, var(--ref-red) 24.1%, var(--ref-red) 100%);
     }
@@ -44,11 +38,13 @@
         background: var(--ref-red);
       }
     }
+    /* लाल टिकर में बाएँ सफ़ेद बॉक्स का तिरछा कट */
     .ticker-badge-slant {
       background: #FFFFFF;
       color: var(--ref-red);
       clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
     }
+    /* सेक्शन टाइटल के बाएँ पतली लाल खड़ी लकीर */
     .section-pipe-title {
       border-left: 3.5px solid var(--ref-red);
       padding-left: 10px;
@@ -68,71 +64,117 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- ================= 1. टॉप डार्क बार + तिरछा लाल नेविगेशन ================= -->
-  <div class="bg-neutral-950 text-neutral-300 text-[11px] px-4 sm:px-8 py-1.5 border-b border-neutral-800">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3 truncate">
-        <span class="px-2 py-0.5 bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider shrink-0">RNI संबद्ध</span>
-        <span class="truncate">Lead India National Newspaper & News Agency • RNI: DELHIN/2015/64915</span>
+  <!-- ================= 1. हेडर (बाईं ओर 3-लाइन मेनू • बीच में सफ़ेद लोगो) ================= -->
+  <header class="sticky top-0 z-40 bg-[#C8102E] border-b border-red-950/30 shadow-sm">
+    <div class="max-w-7xl mx-auto grid grid-cols-3 items-center px-4 sm:px-8 py-2">
+      <div class="flex items-center">
+        <button type="button" onclick="openMobileDrawer()" aria-label="मेनू" class="w-9 h-9 bg-black/20 hover:bg-black/35 text-white flex items-center justify-center transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
       </div>
-      <div class="flex items-center gap-4 shrink-0 text-[11px]">
-        <a href="#legal-credentials" class="hover:text-white transition">वैधानिक प्रमाण</a>
-        <a href="id.html" class="hover:text-white transition">आई-कार्ड सत्यापन</a>
+
+      <div class="flex items-center justify-center">
+        <a href="index.html" class="inline-flex items-center justify-center">
+          <img id="brandLogoImg" src="skgbnewswhite logo.png" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-11 w-auto object-contain block" onerror="this.src='skgb.png'" />
+        </a>
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <a href="report.html" class="hidden sm:inline-flex items-center gap-1 text-xs px-3 py-1.5 bg-neutral-950 hover:bg-black text-white font-semibold transition">
+          <span>खबर भेजें</span>
+        </a>
+        <a href="id.html" class="hidden sm:inline-flex items-center gap-1 text-xs px-3 py-1.5 bg-white text-neutral-900 hover:bg-neutral-100 font-bold transition">
+          <span>आई-कार्ड</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- हेडर के ठीक नीचे RNI व संबद्धता पट्टी -->
+  <div class="bg-white border-b border-neutral-200 px-4 sm:px-8 py-1.5 text-[11px] text-neutral-700">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <img src="leadindia.png" alt="Lead India" class="h-4 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
+        <span class="truncate">Lead India National Newspaper & News Agency • <strong>RNI: DELHIN/2015/64915</strong></span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 text-[10px] text-neutral-500 font-semibold">
+        <span>अतरौली • अलीगढ़ • आगरा व अन्य क्षेत्र</span>
       </div>
     </div>
   </div>
 
-  <header class="sticky top-0 z-40 angled-red-nav border-b border-red-900/20 shadow-sm">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-8 py-2">
-      <a href="index.html" class="flex items-center gap-2.5 bg-white/95 md:bg-transparent px-2.5 py-1 md:p-0 shrink-0">
-        <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-11 w-auto object-contain" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/C8102E/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
-        <img src="leadindia.png" alt="Lead India Group" class="h-7 w-auto object-contain hidden sm:block" onerror="this.style.display='none'" />
-      </a>
+  <!-- ================= हल्की ट्रांसपेरेंसी वाला डार्क साइडबार मेनू (3 लाइन क्लिक करने पर) ================= -->
+  <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px]" onclick="closeMobileDrawer(event)">
+    <aside class="w-72 max-w-[82vw] h-full bg-neutral-950/88 backdrop-blur-md text-white border-r border-white/10 p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <img src="skgbnewswhite logo.png" alt="सब कुछ घर बैठे न्यूज़" class="h-9 w-auto object-contain" onerror="this.style.display='none'" />
+            <div>
+              <span class="text-xs font-extrabold block">सब कुछ घर बैठे न्यूज़</span>
+              <span class="text-[10px] text-neutral-400">मेनू व क्षेत्र</span>
+            </div>
+          </div>
+          <button type="button" onclick="closeMobileDrawer()" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center">✕</button>
+        </div>
 
-      <nav class="flex items-center gap-1 sm:gap-2 text-white">
-        <a href="#hero-grid" class="hidden xl:inline-block text-xs px-3 py-1.5 text-white/95 hover:text-white hover:bg-black/15 font-semibold transition">
-          मुख्य समाचार
-        </a>
-        <a href="#news-desk-section" class="hidden lg:inline-block text-xs px-3 py-1.5 text-white/95 hover:text-white hover:bg-black/15 font-semibold transition">
-          खबरें
-        </a>
-        <a href="#pillars-section" class="hidden lg:inline-block text-xs px-3 py-1.5 text-white/95 hover:text-white hover:bg-black/15 font-semibold transition">
-          3 स्तंभ
-        </a>
-        <a href="#legal-credentials" class="hidden lg:inline-block text-xs px-3 py-1.5 text-white/95 hover:text-white hover:bg-black/15 font-semibold transition">
-          मान्यता
-        </a>
-        <a href="report.html" class="text-xs px-3 py-1.5 bg-neutral-950 hover:bg-black text-white font-semibold transition inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-          </svg>
-          <span>खबर भेजें</span>
-        </a>
-        <a href="id.html" class="text-xs px-3 py-1.5 bg-white text-neutral-900 hover:bg-neutral-100 font-bold transition inline-flex items-center gap-1">
-          <span>आई-कार्ड</span>
-        </a>
-      </nav>
-    </div>
-  </header>
+        <div class="space-y-1.5 text-xs font-semibold">
+          <a href="report.html" onclick="closeMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold transition">
+            <span>खबर भेजें</span>
+            <span>→</span>
+          </a>
+          <a href="id.html" onclick="closeMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 bg-white/10 hover:bg-white/15 text-white transition">
+            <span>आई-कार्ड</span>
+            <span>→</span>
+          </a>
+        </div>
 
-  <main class="max-w-7xl mx-auto px-4 py-4 sm:py-6 w-full space-y-7">
+        <div class="space-y-1 pt-2 border-t border-white/10 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-neutral-400 px-2 pb-1">क्षेत्र अनुसार खबरें</div>
+          <button type="button" onclick="setAreaFilter('ALL'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">सभी खबरें</button>
+          <button type="button" onclick="setAreaFilter('Atrauli'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">अतरौली (अलीगढ़)</button>
+          <button type="button" onclick="setAreaFilter('Bijauli'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">बिजौली</button>
+          <button type="button" onclick="setAreaFilter('Gangiri'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">गंगीरी</button>
+          <button type="button" onclick="setAreaFilter('Agra'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">आगरा</button>
+          <button type="button" onclick="setAreaFilter('Other'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">अन्य क्षेत्र</button>
+        </div>
 
-    <!-- ================= 2. हीरो ग्रिड (फ़ोन पर कॉम्पैक्ट ताकि खबरें तुरंत दिखें) ================= -->
+        <div class="space-y-1 pt-2 border-t border-white/10 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-neutral-400 px-2 pb-1">अन्य सेक्शन</div>
+          <a href="#news-desk-section" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">ताज़ा ख़बरें</a>
+          <a href="#pillars-section" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">सहभागिता के 3 स्तंभ</a>
+          <a href="#legal-credentials" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">वैधानिक मान्यता</a>
+          <a href="#join-section" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">निःशुल्क जुड़ें</a>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 text-[10px] text-neutral-400">
+        RNI: DELHIN/2015/64915 • IT Rules 2021
+      </div>
+    </aside>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-5 sm:py-6 w-full space-y-8">
+
+    <!-- ================= 2. हीरो ग्रिड (बाईं ओर बड़ा फ़ीचर स्लाइडर + दाईं ओर 2 सटे हुए फ़ीचर कार्ड) ================= -->
     <section id="hero-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-0 border border-neutral-300 bg-neutral-900">
-      <div class="lg:col-span-7 relative h-52 sm:h-96 overflow-hidden select-none border-b lg:border-b-0 lg:border-r border-white/15">
+      <!-- बायाँ मुख्य स्लाइडर (7 cols) -->
+      <div class="lg:col-span-7 relative h-72 sm:h-96 overflow-hidden select-none border-b lg:border-b-0 lg:border-r border-white/15">
         <div id="heroSlidesTrack" class="flex h-full w-full transition-transform duration-300 ease-out">
           <div class="min-w-full h-full relative">
             <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80" alt="डिजिटल न्यूज़ डेस्क" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-            <div class="absolute bottom-3.5 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 text-white space-y-1">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
               <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
                 <span class="px-2 py-0.5 bg-red-600 text-white">सब कुछ घर बैठे न्यूज़</span>
                 <span class="text-neutral-300">अतरौली • अलीगढ़ • आगरा</span>
               </div>
-              <h1 class="text-base sm:text-2xl lg:text-[1.65rem] font-extrabold leading-snug">
+              <h1 class="text-xl sm:text-2xl lg:text-[1.65rem] font-extrabold leading-snug">
                 गाँव से लेकर ब्लॉक, तहसील और ज़िले तक — हर सच्ची और ज़मीनी आवाज़ अब एक मंच पर।
               </h1>
-              <p class="hidden sm:block text-xs text-neutral-200 line-clamp-2">
+              <p class="text-xs text-neutral-200 line-clamp-2">
                 केवल किसी एक क्षेत्र तक सीमित नहीं—वर्तमान में अतरौली (ज़िला अलीगढ़) पर विशेष ध्यान के साथ आगरा व अन्य क्षेत्रों में भी संवाददाता सक्रिय हैं।
               </p>
             </div>
@@ -140,10 +182,10 @@
 
           <div class="min-w-full h-full relative">
             <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1400&q=80" alt="क्षेत्रीय रिपोर्टिंग" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-            <div class="absolute bottom-3.5 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 text-white space-y-1">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
               <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">100% निःशुल्क सहभागिता</span>
-              <h2 class="text-base sm:text-2xl font-extrabold leading-snug">
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
                 बिना किसी शुल्क या दबाव के जनहित व ज़मीनी समस्याओं की सीधी रिपोर्टिंग।
               </h2>
             </div>
@@ -151,10 +193,10 @@
 
           <div class="min-w-full h-full relative">
             <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=80" alt="संपादकीय डेस्क" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-            <div class="absolute bottom-3.5 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 text-white space-y-1">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
               <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">RNI: DELHIN/2015/64915</span>
-              <h2 class="text-base sm:text-2xl font-extrabold leading-snug">
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
                 Lead India Group संबद्ध • उ.प्र. e-Stamp नोटरीकृत शपथ-पत्र व IT Rules 2021 अनुपालन।
               </h2>
             </div>
@@ -162,10 +204,10 @@
 
           <div class="min-w-full h-full relative">
             <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" alt="ग्रामीण व कृषि संवाद" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-            <div class="absolute bottom-3.5 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 text-white space-y-1">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
               <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">ग्राम व क्षेत्र</span>
-              <h2 class="text-base sm:text-2xl font-extrabold leading-snug">
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
                 विकास कार्यों, कृषि, शिक्षा और प्रशासनिक जनहित की खबरों का विश्वसनीय मंच।
               </h2>
             </div>
@@ -173,54 +215,54 @@
 
           <div class="min-w-full h-full relative">
             <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=80" alt="क्षेत्रीय विस्तार" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-            <div class="absolute bottom-3.5 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 text-white space-y-1">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
               <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">विस्तारशील नेटवर्क</span>
-              <h2 class="text-base sm:text-2xl font-extrabold leading-snug">
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
                 अतरौली (ज़िला अलीगढ़) से आगरा व अन्य क्षेत्रों तक निरंतर विस्तार।
               </h2>
             </div>
           </div>
         </div>
 
-        <button type="button" onclick="prevHeroSlide()" aria-label="पिछली इमेज" class="w-7 h-7 sm:w-8 sm:h-8 bg-black/55 hover:bg-black/80 text-white flex items-center justify-center absolute top-1/2 -translate-y-1/2 left-2 transition">
+        <button type="button" onclick="prevHeroSlide()" aria-label="पिछली इमेज" class="w-8 h-8 bg-black/55 hover:bg-black/80 text-white flex items-center justify-center absolute top-1/2 -translate-y-1/2 left-2.5 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <button type="button" onclick="nextHeroSlide()" aria-label="अगली इमेज" class="w-7 h-7 sm:w-8 sm:h-8 bg-black/55 hover:bg-black/80 text-white flex items-center justify-center absolute top-1/2 -translate-y-1/2 right-2 transition">
+        <button type="button" onclick="nextHeroSlide()" aria-label="अगली इमेज" class="w-8 h-8 bg-black/55 hover:bg-black/80 text-white flex items-center justify-center absolute top-1/2 -translate-y-1/2 right-2.5 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
 
-      <!-- दायाँ कॉलम: 2 फ़ीचर कार्ड (फ़ोन पर कॉम्पैक्ट 2-कॉलम या पतले पैनल) -->
-      <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 divide-x lg:divide-x-0 lg:divide-y divide-white/15">
-        <a href="#join-section" class="relative h-24 sm:h-48 overflow-hidden group block bg-neutral-900">
+      <!-- दायाँ कॉलम: 2 सटे हुए फ़ीचर कार्ड (5 cols) -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 divide-y sm:divide-y-0 lg:divide-y divide-white/15">
+        <a href="#join-section" class="relative h-40 sm:h-48 overflow-hidden group block bg-neutral-900">
           <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="नेटवर्क पंजीकरण" class="w-full h-full object-cover opacity-65 group-hover:scale-[1.02] transition-transform duration-300 rounded-none" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-2.5 sm:p-4 flex flex-col justify-between text-white">
-            <span class="inline-block w-fit px-1.5 py-0.5 bg-red-600 text-[9px] sm:text-[10px] font-bold uppercase">निःशुल्क जुड़ें</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-4 flex flex-col justify-between text-white">
+            <span class="inline-block w-fit px-2 py-0.5 bg-red-600 text-[10px] font-bold uppercase">नेटवर्क पंजीकरण</span>
             <div>
-              <h3 class="text-xs sm:text-lg font-extrabold leading-tight">अपनी पंचायत व क्षेत्र से जुड़ें</h3>
-              <p class="hidden sm:block text-[11px] text-neutral-200 mt-0.5">ग्राम प्रतिनिधि • जन-सहयोगी / मार्गदर्शक • गोपनीय सूचना सूत्र →</p>
+              <h3 class="text-base sm:text-lg font-extrabold leading-snug">अपनी पंचायत व क्षेत्र से निःशुल्क जुड़ें</h3>
+              <p class="text-[11px] text-neutral-200 mt-0.5">ग्राम प्रतिनिधि • जन-सहयोगी / मार्गदर्शक • गोपनीय सूचना सूत्र →</p>
             </div>
           </div>
         </a>
 
-        <a href="#legal-credentials" class="relative h-24 sm:h-48 overflow-hidden group block bg-neutral-900">
+        <a href="#legal-credentials" class="relative h-40 sm:h-48 overflow-hidden group block bg-neutral-900">
           <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="वैधानिक मान्यता" class="w-full h-full object-cover opacity-65 group-hover:scale-[1.02] transition-transform duration-300 rounded-none" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-2.5 sm:p-4 flex flex-col justify-between text-white">
-            <span class="inline-block w-fit px-1.5 py-0.5 bg-red-600 text-[9px] sm:text-[10px] font-bold font-mono">RNI: DELHIN/2015/64915</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-4 flex flex-col justify-between text-white">
+            <span class="inline-block w-fit px-2 py-0.5 bg-red-600 text-[10px] font-bold font-mono">RNI: DELHIN/2015/64915</span>
             <div>
-              <h3 class="text-xs sm:text-lg font-extrabold leading-tight">वैधानिक मान्यता व शपथ-पत्र</h3>
-              <p class="hidden sm:block text-[11px] text-neutral-200 mt-0.5">Ref: Fre/LI/BI/UP/15/05/522/26 • वैध: 01/02/2027 तक →</p>
+              <h3 class="text-base sm:text-lg font-extrabold leading-snug">वैधानिक मान्यता व e-Stamp शपथ-पत्र</h3>
+              <p class="text-[11px] text-neutral-200 mt-0.5">Ref: Fre/LI/BI/UP/15/05/522/26 • वैध: 01/02/2027 तक →</p>
             </div>
           </div>
         </a>
       </div>
     </section>
 
-    <!-- ================= 3. लाल अपडेट टिकर पट्टी ================= -->
+    <!-- ================= 3. लाल अपडेट टिकर पट्टी (रेफ़रेंस जैसी Slanted Badge + Ticker) ================= -->
     <div class="bg-[#C8102E] text-white flex items-center justify-between overflow-hidden border border-red-900/20">
       <div class="flex items-center min-w-0 flex-1">
-        <span class="ticker-badge-slant px-3.5 py-2 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5">
+        <span class="ticker-badge-slant px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/><path d="M10 6h8v4h-8V6Z"/></svg>
           <span>ताज़ा अपडेट</span>
         </span>
@@ -228,14 +270,14 @@
           सब कुछ घर बैठे न्यूज़ • अतरौली (ज़िला अलीगढ़) • आगरा व अन्य क्षेत्रों की सत्यापित खबरों व जनसंवाद का मंच
         </div>
       </div>
-      <a href="#join-section" class="px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider hover:bg-black/15 transition shrink-0">
+      <a href="#join-section" class="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider hover:bg-black/15 transition shrink-0">
         जुड़ें →
       </a>
     </div>
 
-    <!-- ================= 4. सेकेंडरी नेविगेशन व दिनांक पट्टी ================= -->
-    <div class="bg-white border border-neutral-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+    <!-- ================= 4. सेकेंडरी नेविगेशन व दिनांक पट्टी (रेफ़रेंस लेआउट की तरह) ================= -->
+    <div class="bg-white border border-neutral-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button onclick="setAreaFilter('ALL')" data-area="ALL" class="area-pill px-3 py-1 text-xs font-bold bg-neutral-900 text-white shrink-0">सभी खबरें</button>
         <button onclick="setAreaFilter('Atrauli')" data-area="Atrauli" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">अतरौली</button>
         <button onclick="setAreaFilter('Bijauli')" data-area="Bijauli" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">बिजौली</button>
@@ -244,7 +286,7 @@
         <button onclick="setAreaFilter('Other')" data-area="Other" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">अन्य क्षेत्र</button>
       </div>
 
-      <div class="flex items-center gap-2.5 text-[11px] text-neutral-500 font-semibold shrink-0">
+      <div class="flex items-center gap-3 text-[11px] text-neutral-500 font-semibold shrink-0">
         <span id="todayPortalDate">02/12/2026</span>
         <button onclick="loadPublicApprovedNews()" class="px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold transition">
           ↻ रिफ्रेश
@@ -252,10 +294,11 @@
       </div>
     </div>
 
-    <!-- ================= 5. मुख्य समाचार ग्रिड + दायाँ फ़ीचर्ड कॉलम ================= -->
+    <!-- ================= 5. मुख्य समाचार ग्रिड + दायाँ फ़ीचर्ड कॉलम (रेफ़रेंस लेआउट के अनुसार) ================= -->
     <section id="news-desk-section" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-      <div class="lg:col-span-9 space-y-4">
+      <!-- बायाँ व मध्य मुख्य भाग (9 cols): | ताज़ा ख़बरें हेडिंग + 3-कॉलम कार्ड ग्रिड -->
+      <div class="lg:col-span-9 space-y-5">
         <div class="flex items-center justify-between border-b border-neutral-300 pb-2">
           <h2 class="section-pipe-title text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">
             ताज़ा ख़बरें
@@ -263,6 +306,7 @@
           <span class="text-xs text-neutral-500 font-medium">सब कुछ घर बैठे न्यूज़</span>
         </div>
 
+        <!-- श्रेणी फ़िल्टर पट्टी -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <button onclick="setTopicFilter('ALL')" data-topic="ALL" class="topic-nav-btn px-3 py-1 text-xs font-bold bg-neutral-900 text-white shrink-0">सभी विषय</button>
           <button onclick="setTopicFilter('ग्रामीण समस्या एवं जनहित')" data-topic="ग्रामीण समस्या एवं जनहित" class="topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0">ग्रामीण समस्या एवं जनहित</button>
@@ -272,6 +316,7 @@
           <button onclick="setTopicFilter('प्रशासन एवं कानून व्यवस्था')" data-topic="प्रशासन एवं कानून व्यवस्था" class="topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0">प्रशासन एवं कानून व्यवस्था</button>
         </div>
 
+        <!-- 3-कॉलम न्यूज़ कार्ड्स (रेफ़रेंस में Episodes/Recent Videos की तरह) -->
         <div id="publicNewsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           <div class="ref-card rounded-none p-4 animate-pulse space-y-3">
             <div class="h-36 bg-neutral-200 rounded-none"></div>
@@ -281,6 +326,7 @@
         </div>
       </div>
 
+      <!-- दायाँ विशेष कॉलम (3 cols): रेफ़रेंस में "Seven Mountains" वाले दाएँ कॉलम की तरह -->
       <aside class="lg:col-span-3 space-y-5">
         <div class="flex items-center justify-between border-b border-neutral-300 pb-2">
           <h3 class="section-pipe-title text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">
@@ -293,6 +339,7 @@
           <div class="ref-card rounded-none p-4 text-xs text-neutral-400">सुर्खियाँ लोड हो रही हैं...</div>
         </div>
 
+        <!-- Lead India व वैधानिक प्रमाण कार्ड्स -->
         <div class="ref-card rounded-none p-4 space-y-3">
           <div class="flex items-center gap-2.5 pb-2 border-b border-neutral-200">
             <img src="leadindia.png" alt="Lead India" class="h-8 w-auto object-contain" onerror="this.style.display='none'" />
@@ -316,7 +363,7 @@
 
     </section>
 
-    <!-- ================= 6. सहभागिता के तीन सशक्त स्तंभ ================= -->
+    <!-- ================= 6. सहभागिता के तीन सशक्त स्तंभ (3 Pillars) ================= -->
     <section id="pillars-section" class="space-y-5 pt-2">
       <div class="flex items-center justify-between border-b border-neutral-300 pb-2">
         <h2 class="section-pipe-title text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">
@@ -583,6 +630,7 @@
       <div id="regFeedback" class="hidden mt-4"></div>
     </section>
 
+    <!-- शिकायत निवारण तंत्र (IT Rules 2021) -->
     <section class="ref-card rounded-none p-6 sm:p-8 text-xs text-neutral-700 max-w-5xl mx-auto space-y-4">
       <div class="flex items-center space-x-2.5">
         <svg class="w-5 h-5 text-neutral-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
@@ -612,6 +660,7 @@
 
   </main>
 
+  <!-- ================= YouTube वीडियो प्लेयर मॉडल ================= -->
   <div id="videoPlayerModal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4" onclick="closeVideoModal(event)">
     <div class="bg-neutral-950 max-w-2xl w-full overflow-hidden border border-neutral-800" onclick="event.stopPropagation()">
       <div class="px-4 py-3 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between gap-3">
@@ -624,6 +673,7 @@
     </div>
   </div>
 
+  <!-- ================= शेयर कार्ड प्रीव्यू व शेयर पॉप-अप ================= -->
   <div id="shareCardModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4 overflow-y-auto" onclick="closeShareCardModal(event)">
     <div class="bg-white max-w-lg w-full overflow-hidden shadow-2xl border border-neutral-200 my-auto p-5 space-y-4" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
@@ -647,6 +697,7 @@
     </div>
   </div>
 
+  <!-- ================= 9. फुटर ================= -->
   <footer class="py-8 text-xs text-neutral-500 border-t border-neutral-200 bg-white mt-12">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center space-x-3">
@@ -693,10 +744,33 @@
       loadPublicApprovedNews();
     });
 
+
+    function openMobileDrawer() {
+      const d = document.getElementById("mobileNavDrawer");
+      if (d) {
+        d.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function closeMobileDrawer(event) {
+      if (event && event.target !== document.getElementById("mobileNavDrawer")) return;
+      const d = document.getElementById("mobileNavDrawer");
+      if (d) {
+        d.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    }
+
     function goToHeroSlide(idx) {
       heroIndex = ((idx % HERO_TOTAL) + HERO_TOTAL) % HERO_TOTAL;
       const track = document.getElementById("heroSlidesTrack");
       if (track) track.style.transform = `translateX(-${heroIndex * 100}%)`;
+      document.querySelectorAll(".hero-dot").forEach((dot, i) => {
+        dot.className = i === heroIndex
+          ? "hero-dot w-2 h-2 bg-white"
+          : "hero-dot w-2 h-2 bg-white/45";
+      });
     }
 
     function nextHeroSlide() { goToHeroSlide(heroIndex + 1); }
@@ -737,7 +811,7 @@
         const mm = dmy[2].padStart(2, "0");
         const yyyy = dmy[3];
         if (dmy[4] !== undefined && dmy[5] !== undefined) {
-          return `${dd}/${mm}/${yyyy} ${dmy[4].padStart(2, "0")}:${dmy[5]}`;
+          return `${dd}/${mm}/${yyyy} ${dmy[4].padStart(2, "0')}:${dmy[5]}`;
         }
         return `${dd}/${mm}/${yyyy}`;
       }
@@ -748,7 +822,7 @@
         const mm = ymd[2].padStart(2, "0");
         const dd = ymd[3].padStart(2, "0");
         if (ymd[4] !== undefined && ymd[5] !== undefined) {
-          return `${dd}/${mm}/${yyyy} ${ymd[4].padStart(2, "0")}:${ymd[5]}`;
+          return `${dd}/${mm}/${yyyy} ${ymd[4].padStart(2, "0')}:${ymd[5]}`;
         }
         return `${dd}/${mm}/${yyyy}`;
       }
@@ -850,6 +924,12 @@
 
     function setAreaFilter(areaKey) {
       currentAreaFilter = areaKey;
+      document.querySelectorAll(".area-nav-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-area") === areaKey;
+        btn.className = isActive
+          ? "area-nav-btn w-full text-left px-3 py-2 text-xs font-semibold bg-neutral-900 text-white flex items-center justify-between transition"
+          : "area-nav-btn w-full text-left px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition";
+      });
       document.querySelectorAll(".area-pill").forEach(btn => {
         const isActive = btn.getAttribute("data-area") === areaKey;
         btn.className = isActive
@@ -906,6 +986,9 @@
 
     function renderFilteredNewsCards() {
       const grid = document.getElementById("publicNewsGrid");
+      const badge = document.getElementById("countAllBadge");
+      if (badge) badge.textContent = String(loadedNewsList.length);
+
       const filtered = loadedNewsList
         .map((item, originalIdx) => ({ item, originalIdx }))
         .filter(({ item }) => {
@@ -956,6 +1039,7 @@
         return `
           <article class="ref-card rounded-none overflow-hidden bg-white flex flex-col justify-between">
             <div>
+              <!-- चैनल / पब्लिशर हेडर व दिनांक -->
               <div class="px-3.5 py-2 bg-neutral-50 border-b border-neutral-200/80 flex items-center justify-between gap-2 text-[10px]">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-4 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
@@ -964,38 +1048,44 @@
                 <span class="text-neutral-500 font-medium shrink-0">${escapeHtml(dtClean)}</span>
               </div>
 
-              ${item.photoUrl
-                ? (vidId
-                    ? `<button type="button" onclick="openYouTubeModal(${originalIdx})" class="w-full h-40 overflow-hidden border-b border-neutral-200 bg-neutral-100 rounded-none relative group block">
-                         <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                         <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/25 transition">
-                           <span class="w-10 h-10 rounded-full bg-black/65 border border-white/85 flex items-center justify-center text-white">
-                             <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                           </span>
-                         </span>
-                       </button>`
-                    : `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-full h-40 overflow-hidden border-b border-neutral-200 bg-neutral-100 rounded-none block">
-                         <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                       </a>`)
-                : ``
-              }
+              <!-- रेक्टेंगुलर इमेज (वीडियो होने पर सर्कल प्ले बटन) -->
 
-              <div class="p-4 space-y-2">
-                <span class="inline-block text-[10px] font-bold text-red-700 uppercase">${escapeHtml(item.category || 'समाचार')}</span>
-                <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block group">
-                  <h3 class="text-sm sm:text-base font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition">
-                    ${escapeHtml(item.headline)}
-                  </h3>
-                </a>
-                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2">
-                  ${escapeHtml(item.body)}
-                </p>
-                <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="inline-block pt-1 text-xs font-bold text-red-600 hover:underline">
-                  आगे पढ़ें →
-                </a>
+
+              <div class="p-3.5 flex items-start justify-between gap-3">
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <span class="inline-block text-[10px] font-bold text-red-700 uppercase">${escapeHtml(item.category || 'समाचार')}</span>
+                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block group">
+                    <h3 class="text-sm sm:text-base font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition">
+                      ${escapeHtml(item.headline)}
+                    </h3>
+                  </a>
+                  <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2">
+                    ${escapeHtml(item.body)}
+                  </p>
+                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="inline-block pt-0.5 text-xs font-bold text-red-600 hover:underline">
+                    आगे पढ़ें →
+                  </a>
+                </div>
+
+                ${item.photoUrl
+                  ? (vidId
+                      ? `<button type="button" onclick="openYouTubeModal(${originalIdx})" class="w-28 sm:w-32 h-20 sm:h-24 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none relative group block">
+                           <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
+                           <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/25 transition">
+                             <span class="w-9 h-9 rounded-full bg-black/65 border border-white/85 flex items-center justify-center text-white">
+                               <svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                             </span>
+                           </span>
+                         </button>`
+                      : `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-28 sm:w-32 h-20 sm:h-24 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none block">
+                           <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
+                         </a>`)
+                  : ``
+                }
               </div>
             </div>
 
+            <!-- नीचे क्षेत्र व शेयर बटन -->
             <div class="px-3.5 py-2.5 bg-neutral-50 border-t border-neutral-200/70 flex items-center justify-between gap-2 text-[10px]">
               <span class="font-semibold text-neutral-700 truncate">${escapeHtml(areaTxt)} • ${escapeHtml(item.reporterName || 'संवाददाता')}</span>
               <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" class="shrink-0 px-3 py-1 bg-neutral-900 hover:bg-black text-white text-[10px] font-semibold transition">
@@ -1227,31 +1317,5 @@
       document.body.appendChild(s);
     }
   </script>
-
-  <!-- ================= मोबाइल ऐप बॉटम नेविगेशन बार ================= -->
-  <div class="md:hidden h-14"></div>
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 flex items-center justify-around py-1.5 text-[10px] font-bold text-neutral-700 select-none">
-    <a href="#hero-grid" class="flex flex-col items-center gap-0.5 px-2 py-1 text-red-700">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>होम</span>
-    </a>
-    <a href="#news-desk-section" class="flex flex-col items-center gap-0.5 px-2 py-1 hover:text-red-700">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/><path d="M10 6h8v4h-8V6Z"/></svg>
-      <span>खबरें</span>
-    </a>
-    <a href="report.html" class="flex flex-col items-center gap-0.5 px-2.5 py-1 bg-red-600 text-white rounded-sm">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      <span>खबर भेजें</span>
-    </a>
-    <a href="id.html" class="flex flex-col items-center gap-0.5 px-2 py-1 hover:text-red-700">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3"/><path d="M15 13h3"/></svg>
-      <span>आई-कार्ड</span>
-    </a>
-    <a href="#join-section" class="flex flex-col items-center gap-0.5 px-2 py-1 hover:text-red-700">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
-      <span>जुड़ें</span>
-    </a>
-  </nav>
-
 </body>
 </html>

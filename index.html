@@ -118,7 +118,7 @@
 
   <!-- ================= हल्की ट्रांसपेरेंसी वाला डार्क साइडबार मेनू (3 लाइन क्लिक करने पर) ================= -->
   <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px]" onclick="closeMobileDrawer(event)">
-    <aside class="w-72 max-w-[82vw] h-full bg-neutral-950/88 backdrop-blur-md text-white border-r border-white/10 p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+    <aside class="w-64 max-w-[78vw] h-[52vh] sm:h-full bg-neutral-950/88 backdrop-blur-md text-white border-r border-b sm:border-b-0 border-white/10 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
       <div class="space-y-5">
         <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
           <div class="flex items-center gap-2.5">
@@ -239,26 +239,26 @@
 
       </div>
 
-      <!-- दायाँ कॉलम: 2 सटे हुए फ़ीचर कार्ड (5 cols) -->
-      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 divide-y sm:divide-y-0 lg:divide-y divide-white/15">
-        <a href="#join-section" class="relative h-28 sm:h-40 overflow-hidden group block bg-neutral-900">
+      <!-- दायाँ कॉलम: फ़ोन पर 50-50% साइड-बाय-साइड, कंप्यूटर पर दाईं ओर (5 cols) -->
+      <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 divide-x lg:divide-x-0 lg:divide-y divide-white/15">
+        <a href="#join-section" class="relative h-24 sm:h-40 overflow-hidden group block bg-neutral-900">
           <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="नेटवर्क पंजीकरण" class="w-full h-full object-cover opacity-65 group-hover:scale-[1.02] transition-transform duration-300 rounded-none" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-4 flex flex-col justify-between text-white">
-            <span class="inline-block w-fit px-2 py-0.5 bg-red-600 text-[10px] font-bold uppercase">नेटवर्क पंजीकरण</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-2.5 sm:p-4 flex flex-col justify-between text-white">
+            <span class="inline-block w-fit px-1.5 py-0.5 bg-red-600 text-[9px] sm:text-[10px] font-semibold uppercase">निःशुल्क जुड़ें</span>
             <div>
-              <h3 class="text-sm sm:text-base font-medium leading-snug">अपनी पंचायत व क्षेत्र से निःशुल्क जुड़ें</h3>
-              <p class="text-[11px] text-neutral-200 mt-0.5">ग्राम प्रतिनिधि • जन-सहयोगी / मार्गदर्शक • गोपनीय सूचना सूत्र →</p>
+              <h3 class="text-xs sm:text-base font-medium leading-tight">अपनी पंचायत व क्षेत्र से निःशुल्क जुड़ें</h3>
+              <p class="hidden sm:block text-[11px] text-neutral-200 mt-0.5">ग्राम प्रतिनिधि • जन-सहयोगी / मार्गदर्शक • गोपनीय सूचना सूत्र →</p>
             </div>
           </div>
         </a>
 
-        <a href="#legal-credentials" class="relative h-28 sm:h-40 overflow-hidden group block bg-neutral-900">
+        <a href="#legal-credentials" class="relative h-24 sm:h-40 overflow-hidden group block bg-neutral-900">
           <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="वैधानिक मान्यता" class="w-full h-full object-cover opacity-65 group-hover:scale-[1.02] transition-transform duration-300 rounded-none" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-4 flex flex-col justify-between text-white">
-            <span class="inline-block w-fit px-2 py-0.5 bg-red-600 text-[10px] font-bold font-mono">RNI: DELHIN/2015/64915</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-2.5 sm:p-4 flex flex-col justify-between text-white">
+            <span class="inline-block w-fit px-1.5 py-0.5 bg-red-600 text-[9px] sm:text-[10px] font-semibold font-mono">RNI: DELHIN/2015/64915</span>
             <div>
-              <h3 class="text-sm sm:text-base font-medium leading-snug">वैधानिक मान्यता व e-Stamp शपथ-पत्र</h3>
-              <p class="text-[11px] text-neutral-200 mt-0.5">Ref: Fre/LI/BI/UP/15/05/522/26 • वैध: 01/02/2027 तक →</p>
+              <h3 class="text-xs sm:text-base font-medium leading-tight">वैधानिक मान्यता व e-Stamp शपथ-पत्र</h3>
+              <p class="hidden sm:block text-[11px] text-neutral-200 mt-0.5">Ref: Fre/LI/BI/UP/15/05/522/26 • वैध: 01/02/2027 तक →</p>
             </div>
           </div>
         </a>
@@ -925,6 +925,16 @@
       document.getElementById("join-section").scrollIntoView({ behavior: "smooth" });
     }
 
+    function formatCleanLocation(panchayat, block) {
+      const p = String(panchayat || "").trim();
+      const b = String(block || "").trim();
+      if (/^atrauli$/i.test(b) || b === "अतरौली") {
+        return p ? `${p}, अतरौली, Aligarh` : "अतरौली, Aligarh";
+      }
+      if (p && b) return `${p}, ${b}`;
+      return p || b || "";
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1047,7 +1057,7 @@
       grid.innerHTML = filtered.map(({ item, originalIdx }) => {
         const dtClean = formatCleanDateTime(item.dateTime);
         const vidId = extractYouTubeId(item.youtubeUrl || item.videoUrl || item.ytUrl || "");
-        const areaTxt = `${item.panchayat || ''}${item.block ? " (" + String(item.block).replace(/^Atrauli$/i, "अतरौली, अलीगढ़") + ")" : ""}`;
+
         return `
           <article class="ref-card rounded-none overflow-hidden bg-white flex flex-col justify-between">
             <div>
@@ -1065,13 +1075,19 @@
 
               <div class="p-3.5 flex items-start justify-between gap-3">
                 <div class="flex-1 min-w-0 space-y-1.5">
-                  <span class="inline-block text-[10px] font-bold text-red-700 uppercase">${escapeHtml(item.category || 'समाचार')}</span>
-                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block group">
-                    <h3 class="text-sm sm:text-base font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition">
-                      ${escapeHtml(item.headline)}
+                  <div class="flex items-center gap-1.5 text-[10px] font-bold text-red-700">
+                    <span>${escapeHtml(item.category || 'समाचार')}</span>
+                    <span class="text-neutral-300">•</span>
+                    <span class="text-neutral-500 font-semibold truncate">${escapeHtml(formatCleanLocation(item.panchayat, item.block))}</span>
+                  </div>
+
+                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block group border-b border-neutral-200 pb-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                      ${escapeHtml(item.headline)}...
                     </h3>
                   </a>
-                  <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2">
+
+                  <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2 pt-0.5">
                     ${escapeHtml(item.body)}
                   </p>
                   <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="inline-block pt-0.5 text-xs font-bold text-red-600 hover:underline">
@@ -1080,28 +1096,43 @@
                 </div>
 
                 ${item.photoUrl
-                  ? (vidId
-                      ? `<button type="button" onclick="openYouTubeModal(${originalIdx})" class="w-28 sm:w-32 h-20 sm:h-24 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none relative group block">
-                           <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                           <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/25 transition">
-                             <span class="w-9 h-9 rounded-full bg-black/65 border border-white/85 flex items-center justify-center text-white">
-                               <svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                             </span>
-                           </span>
-                         </button>`
-                      : `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-28 sm:w-32 h-20 sm:h-24 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none block">
-                           <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                         </a>`)
+                  ? `<div class="flex flex-col items-end gap-2 shrink-0">
+                       ${vidId
+                         ? `<button type="button" onclick="openYouTubeModal(${originalIdx})" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none relative group block">
+                              <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
+                              <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/25 transition">
+                                <span class="w-9 h-9 rounded-full bg-black/65 border border-white/85 flex items-center justify-center text-white">
+                                  <svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                                </span>
+                              </span>
+                            </button>`
+                         : `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none block">
+                              <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
+                            </a>`
+                       }
+                       <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="p-1.5 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
+                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                           <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+                         </svg>
+                       </button>
+                     </div>`
                   : ``
                 }
               </div>
             </div>
 
-            <!-- नीचे क्षेत्र व शेयर बटन -->
-            <div class="px-3.5 py-2.5 bg-neutral-50 border-t border-neutral-200/70 flex items-center justify-between gap-2 text-[10px]">
-              <span class="font-semibold text-neutral-700 truncate">${escapeHtml(areaTxt)} • ${escapeHtml(item.reporterName || 'संवाददाता')}</span>
-              <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" class="shrink-0 px-3 py-1 bg-neutral-900 hover:bg-black text-white text-[10px] font-semibold transition">
-                शेयर
+            <!-- नीचे रिपोर्टर नाम (ह्यूमन सिंबल के साथ) व शेयर आइकन -->
+            <div class="px-3.5 py-2 bg-neutral-50 border-t border-neutral-200/70 flex items-center justify-between gap-2 text-[10px]">
+              <span class="font-semibold text-neutral-700 truncate inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>${escapeHtml(item.reporterName || 'संवाददाता')}</span>
+              </span>
+              <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="shrink-0 p-1 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+                </svg>
               </button>
             </div>
           </article>

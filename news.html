@@ -199,7 +199,7 @@
         const mm = dmy[2].padStart(2, "0");
         const yyyy = dmy[3];
         if (dmy[4] !== undefined && dmy[5] !== undefined) {
-          return `${dd}/${mm}/${yyyy} ${dmy[4].padStart(2, "0')}:${dmy[5]}`;
+          return `${dd}/${mm}/${yyyy} ${dmy[4].padStart(2, "0")}:${dmy[5]}`;
         }
         return `${dd}/${mm}/${yyyy}`;
       }
@@ -211,7 +211,7 @@
         const mm = ymd[2].padStart(2, "0");
         const dd = ymd[3].padStart(2, "0");
         if (ymd[4] !== undefined && ymd[5] !== undefined) {
-          return `${dd}/${mm}/${yyyy} ${ymd[4].padStart(2, "0')}:${ymd[5]}`;
+          return `${dd}/${mm}/${yyyy} ${ymd[4].padStart(2, "0")}:${ymd[5]}`;
         }
         return `${dd}/${mm}/${yyyy}`;
       }

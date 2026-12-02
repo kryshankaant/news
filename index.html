@@ -3,43 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सब कुछ घर बैठे न्यूज़ • अतरौली तहसील डिजिटल संवाद नेटवर्क (Lead India Group संबद्ध)</title>
+  <title>सब कुछ घर बैठे न्यूज़ • डिजिटल संवाद नेटवर्क (Lead India Group संबद्ध)</title>
   <link rel="icon" href="skgb.png" />
-  <meta property="og:title" content="सब कुछ घर बैठे न्यूज़ • अतरौली तहसील (Lead India Group संबद्ध)" />
-  <meta property="og:description" content="अतरौली परिक्षेत्र की ताज़ा और सत्यापित ग्रामीण खबरें पढ़ें। RNI Regd: DELHIN/2015/64915" />
+  <meta property="og:title" content="सब कुछ घर बैठे न्यूज़ • डिजिटल संवाद नेटवर्क" />
+  <meta property="og:description" content="ग्रामीण एवं क्षेत्रीय समाचार, 3 सहभागिता स्तंभ, पंजीकरण व प्रेस आई-कार्ड सत्यापन। RNI: DELHIN/2015/64915" />
   <meta property="og:image" content="https://kryshankaant.github.io/news/skgb.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --skgb-red: #DC2626;
-      --skgb-ink: #111827;
-      --skgb-bg: #F5F5F7;
+      --apple-bg: #F5F5F7;
+      --apple-surface: #FFFFFF;
+      --apple-ink: #1D1D1F;
+      --apple-muted: #6E6E73;
+      --apple-border: #E5E5EA;
+      --skgb-red: #D91E2A;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Devanagari", sans-serif;
-      background-color: var(--skgb-bg);
-      color: var(--skgb-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Noto Sans Devanagari", sans-serif;
+      background-color: var(--apple-bg);
+      color: var(--apple-ink);
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+    .apple-nav {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
-    .bento-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(229, 231, 235, 0.95);
-      box-shadow: 0 4px 20px -2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.02);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    .apple-card {
+      background: var(--apple-surface);
+      border: 1px solid var(--apple-border);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .bento-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px -8px rgba(17, 24, 39, 0.08);
+    .apple-card:hover {
+      border-color: #D1D1D6;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -52,309 +55,522 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- ================= 1. मॉडर्न स्टिकी नेविगेशन (SKGB + Lead India Co-Branding) ================= -->
-  <header class="sticky top-0 z-40 glass-nav px-4 sm:px-8 py-2.5">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+  <!-- ================= 1. एप्पल-स्टाइल नेविगेशन ================= -->
+  <header class="sticky top-0 z-40 apple-nav px-4 sm:px-8 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <div class="flex items-center space-x-3">
-        <a href="index.html" class="flex items-center gap-2.5 group">
-          <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/E31B23/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
+        <a href="index.html" class="flex items-center gap-2.5">
+          <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-11 w-auto object-contain" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/D91E2A/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
         </a>
 
-        <!-- Lead India Co-Brand Pill -->
         <div class="hidden sm:flex items-center gap-2.5 border-l border-neutral-200 pl-3">
           <img src="leadindia.png" alt="Lead India Group" class="h-8 w-auto object-contain" onerror="this.style.display='none'" />
           <div>
-            <span class="text-[11px] font-extrabold text-neutral-900 block leading-tight">In Association with Lead India Group</span>
-            <span class="text-[10px] text-neutral-500 font-semibold block">RNI No. DELHIN/2015/64915 • अतरौली तहसील नेटवर्क</span>
+            <span class="text-[11px] font-bold text-neutral-900 block leading-tight">In Association with Lead India Group</span>
+            <span class="text-[10px] text-neutral-500 font-medium block">RNI No. DELHIN/2015/64915 • अतरौली • आगरा व अन्य क्षेत्र</span>
           </div>
         </div>
       </div>
 
       <nav class="flex items-center space-x-2">
-        <a href="#live-news-section" class="hidden lg:inline-block text-xs px-3 py-2 rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-semibold transition">
+        <a href="#news-desk-section" class="hidden lg:inline-block text-xs px-3 py-2 rounded-full text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 font-semibold transition">
           ताज़ा खबरें
         </a>
-        <a href="#legal-credentials" class="hidden lg:inline-block text-xs px-3 py-2 rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-semibold transition">
+        <a href="#pillars-section" class="hidden lg:inline-block text-xs px-3 py-2 rounded-full text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 font-semibold transition">
+          3 स्तंभ
+        </a>
+        <a href="#legal-credentials" class="hidden lg:inline-block text-xs px-3 py-2 rounded-full text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 font-semibold transition">
           वैधानिक मान्यता
         </a>
-        <a href="report.html" class="text-xs px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-black text-white font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
-          <span>✍️</span> <span>खबर भेजें</span>
+        <a href="report.html" class="text-xs px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-black text-white font-semibold transition inline-flex items-center gap-1.5">
+          <!-- Line-art Pen Icon -->
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span>खबर भेजें</span>
         </a>
-        <a href="id.html" class="text-xs px-3.5 py-2 rounded-full bg-white hover:bg-neutral-100 text-neutral-800 font-semibold border border-neutral-200 transition">
-          आई-कार्ड
+        <a href="id.html" class="text-xs px-3.5 py-2 rounded-full bg-white hover:bg-neutral-100 text-neutral-800 font-semibold border border-neutral-200 transition inline-flex items-center gap-1.5">
+          <!-- Line-art Badge/ID Icon -->
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <circle cx="9" cy="11" r="2" />
+            <path d="M15 9h3" />
+            <path d="M15 13h3" />
+            <path d="M7 16c.6-1 1.4-1.5 2-1.5s1.4.5 2 1.5" />
+          </svg>
+          <span>आई-कार्ड</span>
         </a>
-        <a href="#join-section" class="hidden sm:inline-block text-xs px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold shadow-sm shadow-red-600/20 transition active:scale-95">
+        <a href="#join-section" class="hidden sm:inline-block text-xs px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-semibold transition">
           टीम से जुड़ें
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 w-full space-y-14">
+  <main class="max-w-7xl mx-auto px-4 py-6 sm:py-8 w-full space-y-10">
 
-    <!-- ================= 2. मॉडर्न बेंटो हीरो सेक्शन + अधिकृत संबद्धता ================= -->
+    <!-- ================= 2. हीरो सेक्शन (स्वाइप करने योग्य न्यूज़/रिपोर्टिंग इमेज स्लाइडर + 4 वैधानिक कार्ड्स) ================= -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-      <!-- बायाँ मुख्य कार्ड -->
-      <div class="lg:col-span-8 bento-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between">
-        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gradient-to-br from-red-500/10 to-amber-500/5 blur-2xl pointer-events-none"></div>
-
-        <div class="relative z-10">
-          <!-- Co-Branded Affiliation Strip inside Hero -->
-          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-2xl bg-red-50/90 border border-red-200/80 text-red-800 text-[11px] font-bold mb-5">
-            <img src="leadindia.png" alt="Lead India" class="h-5 w-auto object-contain" onerror="this.style.display='none'" />
-            <span>A Venture of Lead India Group (New Delhi) • RNI: DELHIN/2015/64915</span>
+      <!-- बायाँ मुख्य हीरो कार्ड -->
+      <div class="lg:col-span-8 apple-card rounded-3xl overflow-hidden flex flex-col justify-between">
+        <!-- स्वाइप करने योग्य हीरो इमेज कैरोसेल -->
+        <div id="heroSliderContainer" class="relative w-full h-56 sm:h-72 bg-neutral-900 border-b border-neutral-200 overflow-hidden select-none">
+          <div id="heroSlidesTrack" class="flex h-full w-full transition-transform duration-300 ease-out">
+            <!-- Slide 1 -->
+            <div class="min-w-full h-full relative">
+              <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80" alt="डिजिटल न्यूज़ डेस्क एवं पत्रकारिता" class="w-full h-full object-cover block" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+              <span class="absolute bottom-3 left-4 text-[11px] font-semibold text-white/95">डिजिटल न्यूज़ डेस्क व तथ्यपरक रिपोर्टिंग</span>
+            </div>
+            <!-- Slide 2 -->
+            <div class="min-w-full h-full relative">
+              <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1400&q=80" alt="जनसंवाद एवं क्षेत्र कवरेज" class="w-full h-full object-cover block" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+              <span class="absolute bottom-3 left-4 text-[11px] font-semibold text-white/95">ग्रामीण, कस्बाई व शहरी जनसंवाद कवरेज</span>
+            </div>
+            <!-- Slide 3 -->
+            <div class="min-w-full h-full relative">
+              <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=80" alt="समाचार संकलन एवं संपादकीय सत्यापन" class="w-full h-full object-cover block" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+              <span class="absolute bottom-3 left-4 text-[11px] font-semibold text-white/95">संपादकीय जाँच एवं विश्वसनीय प्रकाशन</span>
+            </div>
+            <!-- Slide 4 -->
+            <div class="min-w-full h-full relative">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" alt="ग्रामीण विकास एवं कृषि संवाद" class="w-full h-full object-cover block" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+              <span class="absolute bottom-3 left-4 text-[11px] font-semibold text-white/95">गाँव, खेत-खलिहान व विकास कार्यों की सीधी बात</span>
+            </div>
+            <!-- Slide 5 -->
+            <div class="min-w-full h-full relative">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=80" alt="शहरी व क्षेत्रीय विस्तार" class="w-full h-full object-cover block" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+              <span class="absolute bottom-3 left-4 text-[11px] font-semibold text-white/95">अतरौली • आगरा व अन्य क्षेत्रों में विस्तारशील नेटवर्क</span>
+            </div>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black text-neutral-900 tracking-tight leading-[1.18]">
-            आपकी ग्राम पंचायत की <span class="text-red-600">सच्ची आवाज़</span> अब सीधे तहसील और ज़िले तक पहुंचेगी।
-          </h1>
-
-          <p class="text-sm sm:text-base text-neutral-600 mt-4 leading-relaxed max-w-2xl">
-            <strong>सब कुछ घर बैठे न्यूज़</strong> (अधिकृत क्षेत्रीय इकाई: <em>Lead India National Newspaper & News Agency</em>) अतरौली परिक्षेत्र की 234 ग्राम पंचायतों का पारदर्शी, निष्पक्ष एवं कानून-सम्मत डिजिटल संवाद मंच है।
-          </p>
-        </div>
-
-        <div class="mt-8 pt-6 border-t border-neutral-100 flex flex-wrap items-center gap-3 relative z-10">
-          <a href="#join-section" class="px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-lg shadow-red-600/20 transition active:scale-95">
-            अपनी पंचायत से जुड़ें (निःशुल्क) →
-          </a>
-          <a href="report.html" class="px-5 py-3.5 rounded-2xl bg-neutral-900 hover:bg-black text-white text-sm font-bold transition active:scale-95">
-            ✍️ रिपोर्टर लॉगिन / खबर भेजें
-          </a>
-          <a href="id.html" class="px-5 py-3.5 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-sm font-semibold transition">
-            🪪 प्रेस आई-कार्ड सत्यापन
-          </a>
-        </div>
-      </div>
-
-      <!-- दायाँ बेंटो वैधानिक प्रमाण कार्ड्स (4 Trust Pillars) -->
-      <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
-        <div class="bento-card rounded-3xl p-4 sm:p-5 flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 border border-red-100 p-1.5">
-            <img src="leadindia.png" alt="Lead India" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class='text-xl font-black'>RNI</span>';" />
-          </div>
-          <div>
-            <div class="text-xs font-extrabold text-red-700 uppercase tracking-wide">RNI पंजीकृत संबद्धता</div>
-            <div class="text-sm font-black text-neutral-900 mt-0.5">DELHIN/2015/64915</div>
-            <p class="text-[11px] text-neutral-500 mt-0.5">Lead India National Newspaper & News Agency</p>
-          </div>
-        </div>
-
-        <div class="bento-card rounded-3xl p-4 sm:p-5 flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0 font-bold border border-emerald-100">
-            📜
-          </div>
-          <div>
-            <div class="text-xs font-extrabold text-emerald-800 uppercase tracking-wide">अधिकृत फ्रैंचाइज़ी पत्र</div>
-            <div class="text-xs font-black text-neutral-900 mt-0.5">Ref: Fre/LI/BI/UP/15/05/522/26</div>
-            <p class="text-[11px] text-neutral-500 mt-0.5">वैधता: 01/02/2026 से 01/02/2027 तक</p>
-          </div>
-        </div>
-
-        <div class="bento-card rounded-3xl p-4 sm:p-5 flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl shrink-0 font-bold border border-blue-100">
-            🏛️
-          </div>
-          <div>
-            <div class="text-xs font-extrabold text-blue-800 uppercase tracking-wide">शपथ-पत्र एवं आचार संहिता</div>
-            <div class="text-xs font-black text-neutral-900 mt-0.5">उ.प्र. e-Stamp नोटरीकृत अनुपालन</div>
-            <p class="text-[11px] text-neutral-500 mt-0.5">100% निःशुल्क एवं तथ्यपरक पत्रकारिता</p>
-          </div>
-        </div>
-
-        <div class="bento-card rounded-3xl p-4 sm:p-5 flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl shrink-0 font-bold border border-amber-100">
-            ⚖️
-          </div>
-          <div>
-            <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wide">IT Rules 2021 अनुपालित</div>
-            <div class="text-xs font-black text-neutral-900 mt-0.5">24 घंटे पावती • 15 दिन निस्तारण</div>
-            <p class="text-[11px] text-neutral-500 mt-0.5">234 ग्राम पंचायतें • अतरौली तहसील</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 3. ताज़ा क्षेत्रीय खबरें (ब्लॉक फ़िल्टर टैब्स के साथ) ================= -->
-    <section id="live-news-section" class="space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
-        <div>
-          <div class="inline-flex items-center gap-2 text-xs font-bold text-red-600 uppercase tracking-wider mb-1">
-            <span class="w-2 h-2 rounded-full bg-red-600"></span>
-            <span>LIVE REGIONAL DESK • LEAD INDIA NETWORK</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">ताज़ा क्षेत्रीय खबरें (अतरौली परिक्षेत्र)</h2>
-          <p class="text-xs text-neutral-500 mt-0.5">किसी भी खबर पर क्लिक करके पूरा लेख पढ़ें या अपनी कस्टम ब्रांड पट्टी के साथ शेयर कार्ड बनाएँ</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button onclick="loadPublicApprovedNews()" class="text-xs px-3.5 py-2 rounded-full bg-white border border-neutral-200 text-neutral-700 font-bold hover:bg-neutral-50 shadow-sm transition">
-            ↻ ताज़ा करें
+          <!-- बाएँ-दाएँ स्लाइड बटन (Line-art arrows) -->
+          <button type="button" onclick="prevHeroSlide()" aria-label="पिछली इमेज" class="w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center absolute top-1/2 -translate-y-1/2 left-3 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
+          <button type="button" onclick="nextHeroSlide()" aria-label="अगली इमेज" class="w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center absolute top-1/2 -translate-y-1/2 right-3 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <!-- हीरो इमेज बदलने का बटन + स्लाइड इंडिकेटर -->
+          <div class="absolute bottom-3 right-3 z-10 flex items-center gap-2">
+            <div class="hidden sm:flex items-center gap-1 mr-1" id="heroDots">
+              <button type="button" onclick="goToHeroSlide(0)" class="hero-dot w-2 h-2 rounded-full bg-white"></button>
+              <button type="button" onclick="goToHeroSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-white/45"></button>
+              <button type="button" onclick="goToHeroSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-white/45"></button>
+              <button type="button" onclick="goToHeroSlide(3)" class="hero-dot w-2 h-2 rounded-full bg-white/45"></button>
+              <button type="button" onclick="goToHeroSlide(4)" class="hero-dot w-2 h-2 rounded-full bg-white/45"></button>
+            </div>
+            <input type="file" id="heroImageFileInput" accept="image/*" onchange="handleHeroFileUpload(event)" class="hidden" />
+            <label for="heroImageFileInput" class="cursor-pointer px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-neutral-900 text-[11px] font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>हीरो इमेज बदलें</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-800 text-[11px] font-semibold mb-3">
+              <img src="leadindia.png" alt="Lead India" class="h-4 w-auto object-contain" onerror="this.style.display='none'" />
+              <span>Lead India National Newspaper & News Agency संबद्ध • RNI: DELHIN/2015/64915</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold text-neutral-900 tracking-tight leading-snug">
+              गाँव से लेकर ब्लॉक, तहसील और ज़िले तक — हर सच्ची और ज़मीनी आवाज़ अब एक मंच पर।
+            </h1>
+
+            <p class="text-xs sm:text-sm text-neutral-600 mt-3 leading-relaxed">
+              <strong>सब कुछ घर बैठे न्यूज़</strong> केवल किसी एक पंचायत या एक क्षेत्र तक सीमित नहीं है—वर्तमान में हमारा विशेष ध्यान अतरौली परिक्षेत्र पर है, जबकि आगरा सहित अन्य क्षेत्रों से भी हमारे संवाददाता सक्रिय हैं और क्षेत्र के अनुसार यह नेटवर्क लगातार आगे बढ़ रहा है।
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-neutral-100 flex flex-wrap items-center gap-2.5">
+            <a href="#join-section" class="px-5 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold transition">
+              नेटवर्क से जुड़ें (निःशुल्क) →
+            </a>
+            <a href="report.html" class="px-4 py-3 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs sm:text-sm font-semibold transition">
+              रिपोर्टर लॉगिन / खबर भेजें
+            </a>
+            <a href="id.html" class="px-4 py-3 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs sm:text-sm font-semibold transition">
+              प्रेस आई-कार्ड सत्यापन
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- ब्लॉक फ़िल्टर बार -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="blockFilterBar">
-        <button onclick="filterNewsByBlock('ALL')" data-filter="ALL" class="filter-pill px-4 py-2 rounded-full text-xs font-bold bg-neutral-900 text-white shadow-sm transition shrink-0">
-          सभी खबरें
-        </button>
-        <button onclick="filterNewsByBlock('Atrauli')" data-filter="Atrauli" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0">
-          अतरौली ब्लॉक
-        </button>
-        <button onclick="filterNewsByBlock('Bijauli')" data-filter="Bijauli" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0">
-          बिजौली ब्लॉक
-        </button>
-        <button onclick="filterNewsByBlock('Gangiri')" data-filter="Gangiri" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0">
-          गंगीरी ब्लॉक
-        </button>
-      </div>
+      <!-- दायाँ कॉलम: आपके स्क्रीनशॉट वाले 4 वैधानिक प्रमाण कार्ड्स (Line-art Icons) -->
+      <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+        <div class="apple-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-neutral-50 flex items-center justify-center shrink-0 border border-neutral-200 p-1.5">
+            <img src="leadindia.png" alt="Lead India" class="w-full h-full object-contain" onerror="this.style.display='none'" />
+          </div>
+          <div>
+            <div class="text-xs font-bold text-neutral-900">RNI पंजीकृत संबद्धता</div>
+            <div class="text-sm font-extrabold text-red-700 font-mono">DELHIN/2015/64915</div>
+            <p class="text-[11px] text-neutral-500">Lead India National Newspaper & News Agency</p>
+          </div>
+        </div>
 
-      <div id="publicNewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="bento-card rounded-3xl p-5 animate-pulse space-y-3">
-          <div class="h-44 bg-neutral-200 rounded-2xl"></div>
-          <div class="h-4 bg-neutral-200 rounded w-3/4"></div>
-          <div class="h-3 bg-neutral-200 rounded w-full"></div>
+        <div class="apple-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-neutral-50 flex items-center justify-center shrink-0 border border-neutral-200 text-neutral-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 13h8"/>
+              <path d="M8 17h5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-neutral-900">अधिकृत फ्रैंचाइज़ी पत्र</div>
+            <div class="text-xs font-extrabold text-neutral-800 font-mono">Ref: Fre/LI/BI/UP/15/05/522/26</div>
+            <p class="text-[11px] text-neutral-500">वैधता: 01/02/2026 से 01/02/2027 तक</p>
+          </div>
+        </div>
+
+        <div class="apple-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-neutral-50 flex items-center justify-center shrink-0 border border-neutral-200 text-neutral-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10h18"/>
+              <path d="M5 10v8"/>
+              <path d="M9 10v8"/>
+              <path d="M15 10v8"/>
+              <path d="M19 10v8"/>
+              <path d="M2 20h20"/>
+              <path d="m12 3 10 5H2l10-5Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-neutral-900">शपथ-पत्र एवं आचार संहिता</div>
+            <div class="text-xs font-extrabold text-neutral-800">उ.प्र. e-Stamp नोटरीकृत अनुपालन</div>
+            <p class="text-[11px] text-neutral-500">100% निःशुल्क एवं तथ्यपरक पत्रकारिता</p>
+          </div>
+        </div>
+
+        <div class="apple-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-neutral-50 flex items-center justify-center shrink-0 border border-neutral-200 text-neutral-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3 8 4.5v5c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11v-5L12 3Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-neutral-900">IT Rules 2021 अनुपालित</div>
+            <div class="text-xs font-extrabold text-neutral-800">24 घंटे पावती • 15 दिन निस्तारण</div>
+            <p class="text-[11px] text-neutral-500">अतरौली • आगरा व अन्य क्षेत्रों में सक्रिय</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 4. सहभागिता के तीन सशक्त स्तंभ (3 Pillars) ================= -->
-    <section id="pillars-section" class="space-y-6">
+    <!-- ================= 3. समाचार डेस्क (क्लीन एप्पल बॉर्डर — बिना बाएँ साइड लाइन के) ================= -->
+    <section id="news-desk-section" class="space-y-4">
+      <!-- बिना साइड-लाइन वाला साफ़ डेस्क हेडर -->
+      <div class="apple-card rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-8 w-auto object-contain" onerror="this.style.display='none'" />
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight leading-none">
+              ताज़ा ख़बरें • सब कुछ घर बैठे न्यूज़
+            </h2>
+            <p class="text-[11px] text-neutral-500 mt-1">
+              खबर के सामने साफ़ हेडलाइन, संक्षिप्त विवरण व "आगे पढ़ें" • हर कार्ड पर चैनल की पहचान
+            </p>
+          </div>
+        </div>
+        <button onclick="loadPublicApprovedNews()" class="text-xs px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-black text-white font-semibold transition inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>ताज़ा करें</span>
+        </button>
+      </div>
+
+      <!-- मोबाइल क्षेत्र फ़िल्टर -->
+      <div class="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setAreaFilter('ALL')" data-area="ALL" class="area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-neutral-900 text-white shrink-0">सभी खबरें</button>
+        <button onclick="setAreaFilter('Atrauli')" data-area="Atrauli" class="area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 shrink-0">अतरौली</button>
+        <button onclick="setAreaFilter('Bijauli')" data-area="Bijauli" class="area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 shrink-0">बिजौली</button>
+        <button onclick="setAreaFilter('Gangiri')" data-area="Gangiri" class="area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 shrink-0">गंगीरी</button>
+        <button onclick="setAreaFilter('Agra')" data-area="Agra" class="area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 shrink-0">आगरा</button>
+        <button onclick="setAreaFilter('Other')" data-area="Other" class="area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 shrink-0">अन्य क्षेत्र</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT SIDEBAR (3 cols): लाइन-आर्ट आइकन के साथ क्षेत्र, विषय व डेस्क बुलेटिन -->
+        <aside class="hidden lg:block lg:col-span-3 space-y-4 sticky top-20">
+          <div class="sidebar-panel rounded-2xl p-3.5 space-y-1">
+            <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 border-b border-neutral-100 mb-1">
+              क्षेत्र अनुसार फ़िल्टर
+            </div>
+            <button onclick="setAreaFilter('ALL')" data-area="ALL" class="area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-neutral-900 text-white flex items-center justify-between transition">
+              <span class="inline-flex items-center gap-2">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span>सभी प्रकाशित खबरें</span>
+              </span>
+              <span id="countAllBadge" class="text-[10px] bg-white/15 px-1.5 py-0.5 rounded">0</span>
+            </button>
+            <button onclick="setAreaFilter('Atrauli')" data-area="Atrauli" class="area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition">
+              <svg class="w-3.5 h-3.5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>अतरौली क्षेत्र</span>
+            </button>
+            <button onclick="setAreaFilter('Bijauli')" data-area="Bijauli" class="area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition">
+              <svg class="w-3.5 h-3.5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>बिजौली क्षेत्र</span>
+            </button>
+            <button onclick="setAreaFilter('Gangiri')" data-area="Gangiri" class="area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition">
+              <svg class="w-3.5 h-3.5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>गंगीरी क्षेत्र</span>
+            </button>
+            <button onclick="setAreaFilter('Agra')" data-area="Agra" class="area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition">
+              <svg class="w-3.5 h-3.5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>आगरा क्षेत्र</span>
+            </button>
+            <button onclick="setAreaFilter('Other')" data-area="Other" class="area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition">
+              <svg class="w-3.5 h-3.5 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+              <span>अन्य क्षेत्र</span>
+            </button>
+          </div>
+
+          <div class="sidebar-panel rounded-2xl p-3.5 space-y-1">
+            <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 border-b border-neutral-100 mb-1">
+              समाचार श्रेणियाँ
+            </div>
+            <button onclick="setTopicFilter('ALL')" data-topic="ALL" class="topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-neutral-100 text-neutral-900 transition">
+              सभी श्रेणियाँ
+            </button>
+            <button onclick="setTopicFilter('ग्रामीण समस्या एवं जनहित')" data-topic="ग्रामीण समस्या एवं जनहित" class="topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition">
+              ग्रामीण समस्या एवं जनहित
+            </button>
+            <button onclick="setTopicFilter('विकास कार्य एवं योजनाएं')" data-topic="विकास कार्य एवं योजनाएं" class="topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition">
+              विकास कार्य एवं योजनाएं
+            </button>
+            <button onclick="setTopicFilter('शिक्षा एवं स्वास्थ्य')" data-topic="शिक्षा एवं स्वास्थ्य" class="topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition">
+              शिक्षा एवं स्वास्थ्य
+            </button>
+            <button onclick="setTopicFilter('कृषि एवं किसान')" data-topic="कृषि एवं किसान" class="topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition">
+              कृषि एवं किसान
+            </button>
+            <button onclick="setTopicFilter('प्रशासन एवं कानून व्यवस्था')" data-topic="प्रशासन एवं कानून व्यवस्था" class="topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition">
+              प्रशासन एवं कानून व्यवस्था
+            </button>
+          </div>
+
+          <!-- लेफ्ट साइडबार अतिरिक्त कार्ड: नेटवर्क बुलेटिन -->
+          <div class="sidebar-panel rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-neutral-900 inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span>नेटवर्क बुलेटिन</span>
+              </span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700">सक्रिय</span>
+            </div>
+            <p class="text-[11px] text-neutral-600 leading-relaxed">
+              गाँव, ब्लॉक, तहसील और ज़िले की जनहित की खबरें यहाँ सत्यापन के बाद प्रकाशित होती हैं।
+            </p>
+            <a href="#join-section" class="block text-center py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold transition">
+              निःशुल्क जुड़ने हेतु आवेदन →
+            </a>
+          </div>
+        </aside>
+
+        <!-- CENTER FEED (6 cols): कॉम्पैक्ट साइड-बाय-साइड रेक्टेंगुलर न्यूज़ कार्ड्स -->
+        <div id="publicNewsGrid" class="lg:col-span-6 space-y-3.5">
+          <div class="apple-card rounded-2xl p-5 animate-pulse flex gap-4">
+            <div class="flex-1 space-y-2.5">
+              <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
+              <div class="h-5 bg-neutral-200 rounded w-4/5"></div>
+              <div class="h-3 bg-neutral-200 rounded w-full"></div>
+            </div>
+            <div class="w-36 h-24 bg-neutral-200 shrink-0 rounded-none"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR (3 cols): ताज़ा सुर्खियाँ + वैधानिक डेस्क -->
+        <aside class="lg:col-span-3 space-y-4 sticky top-20">
+          <div class="sidebar-panel rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-neutral-100 pb-2">
+              <span class="text-xs font-bold text-neutral-900 inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-neutral-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                <span>ताज़ा सुर्खियाँ</span>
+              </span>
+              <span class="text-[10px] text-neutral-400 font-medium">क्षेत्रीय डेस्क</span>
+            </div>
+            <div id="sidebarTopHeadlines" class="space-y-2.5 text-xs">
+              <p class="text-[11px] text-neutral-400">सुर्खियाँ लोड हो रही हैं...</p>
+            </div>
+          </div>
+
+          <div class="sidebar-panel rounded-2xl p-4 space-y-3">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-neutral-100">
+              <img src="skgb.png" alt="SKGB" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
+              <img src="leadindia.png" alt="Lead India" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
+            </div>
+            <div class="text-xs font-bold text-neutral-900">Lead India Group संबद्ध</div>
+            <div class="text-[11px] text-neutral-600 space-y-1 bg-neutral-50 p-2.5 rounded-xl border border-neutral-200/70">
+              <div><strong>RNI:</strong> <span class="font-mono">DELHIN/2015/64915</span></div>
+              <div><strong>Ref:</strong> <span class="font-mono text-[10px]">Fre/LI/BI/UP/15/05/522/26</span></div>
+              <div><strong>वैधता:</strong> <span class="text-emerald-700 font-bold">01-02-2027 तक</span></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <a href="report.html" class="py-2 px-2.5 rounded-xl bg-neutral-900 hover:bg-black text-white text-[11px] font-semibold text-center transition">
+                खबर भेजें
+              </a>
+              <a href="id.html" class="py-2 px-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-[11px] font-semibold text-center transition">
+                आई-कार्ड
+              </a>
+            </div>
+          </div>
+
+          <div class="sidebar-panel rounded-2xl p-4 space-y-2 text-[11px] text-neutral-600">
+            <div class="font-bold text-neutral-900 text-xs inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-neutral-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v5c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11v-5L12 3Z"/></svg>
+              <span>विश्वसनीयता व सुरक्षा</span>
+            </div>
+            <p class="leading-relaxed">
+              • जुड़ने या आई-कार्ड हेतु <strong>कोई शुल्क नहीं</strong>।<br/>
+              • प्रत्येक खबर संपादकीय जाँच के बाद ही प्रकाशित।<br/>
+              • गोपनीय सूचना सूत्र की पहचान 100% गुप्त।
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ================= 4. सहभागिता के तीन सशक्त स्तंभ (3 Pillars - Line-art Icons) ================= -->
+    <section id="pillars-section" class="space-y-6 pt-2">
       <div class="text-center max-w-2xl mx-auto px-1">
-        <span class="inline-block px-3 py-1 rounded-full bg-neutral-200/70 text-neutral-700 text-[11px] font-bold mb-2">
-          सबका साथ • सशक्त संवाद
+        <span class="inline-block px-3 py-1 rounded-full bg-neutral-200/70 text-neutral-700 text-[11px] font-semibold mb-2">
+          सहभागिता का स्वरूप
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-neutral-900 tracking-tight">सहभागिता के तीन सशक्त स्तंभ</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">सहभागिता के तीन सशक्त स्तंभ</h2>
         <p class="text-xs sm:text-sm text-neutral-500 mt-1.5">आप अपनी रुचि, समय और भूमिका के अनुसार हमारे संवाद नेटवर्क का सम्मानित हिस्सा बन सकते हैं</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- स्तंभ 1: ग्राम प्रतिनिधि (सिटिजन रिपोर्टर) -->
-        <div class="bento-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden hover:border-red-300">
-          <div class="w-28 h-28 rounded-full bg-red-50 absolute -top-8 -right-8 pointer-events-none"></div>
+        <div class="apple-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-5 relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-sm overflow-hidden p-1.5">
-                <img src="skgb.png" alt="SKGB" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class='font-extrabold text-xl'>S</span>';" />
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-red-50 border border-red-200/80 text-red-700 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
               </div>
-              <span class="px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 text-[11px] font-bold">
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-[11px] font-semibold">
                 फील्ड रिपोर्टर विंग
               </span>
             </div>
 
             <h3 class="text-lg font-extrabold text-neutral-900">1. ग्राम प्रतिनिधि (सिटिजन रिपोर्टर)</h3>
-            <p class="text-xs font-bold text-red-600 mt-1">गाँव की ज़मीनी खबरों का सशक्त माध्यम</p>
+            <p class="text-xs font-semibold text-red-600 mt-1">गाँव व क्षेत्र की ज़मीनी खबरों का सशक्त माध्यम</p>
 
             <ul class="mt-5 space-y-2.5 text-xs text-neutral-700 leading-relaxed">
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span>पंचायत स्तर की समस्याओं, विकास कार्यों व महत्वपूर्ण घटनाओं की सीधी रिपोर्टिंग।</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>स्थानीय समस्याओं, विकास कार्यों व महत्वपूर्ण घटनाओं की सीधी रिपोर्टिंग।</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>संपादकीय एवं मुख्य कार्यालय स्वीकृति के पश्चात अधिकृत प्रेस पहचान-पत्र (Press I-Card)।</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span>क्षेत्रीय डिजिटल मंच व संबद्ध नेटवर्क पर खबरों का प्राथमिकता से प्रकाशन।</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>डिजिटल मंच व संबद्ध नेटवर्क पर खबरों का प्राथमिकता से प्रकाशन।</span>
               </li>
             </ul>
           </div>
 
           <button type="button" onclick="selectRoleAndScroll('ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - S विंग)')"
-            class="mt-7 w-full py-3.5 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs font-bold shadow-sm transition active:scale-95">
+            class="mt-7 w-full py-3 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs font-semibold transition">
             रिपोर्टर के रूप में आवेदन करें →
           </button>
         </div>
 
-        <!-- स्तंभ 2: जन-सहयोगी / मार्गदर्शक -->
-        <div class="bento-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden hover:border-amber-300">
-          <div class="w-28 h-28 rounded-full bg-amber-50 absolute -top-8 -right-8 pointer-events-none"></div>
+        <div class="apple-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-5 relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-2xl">
-                🤝
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-neutral-800 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
-              <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-[11px] font-semibold">
                 प्रबुद्ध मार्गदर्शन विंग
               </span>
             </div>
 
             <h3 class="text-lg font-extrabold text-neutral-900">2. जन-सहयोगी / मार्गदर्शक</h3>
-            <p class="text-xs font-bold text-amber-700 mt-1">परामर्श, तथ्य-जाँच एवं जन-जागरूकता</p>
+            <p class="text-xs font-semibold text-neutral-600 mt-1">परामर्श, तथ्य-जाँच एवं जन-जागरूकता</p>
 
             <ul class="mt-5 space-y-2.5 text-xs text-neutral-700 leading-relaxed">
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                <span>गाँव के प्रतिष्ठित प्रबुद्ध जन, शिक्षक, पूर्व सैनिक व सामाजिक कार्यकर्ताओं के लिए।</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>प्रतिष्ठित प्रबुद्ध जन, शिक्षक, पूर्व सैनिक व सामाजिक कार्यकर्ताओं के लिए।</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>खबरों की सत्यता की पुष्टि, सामयिक सलाह एवं रचनात्मक संवाद में सहयोग।</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>बिना दैनिक भागदौड़ के अपने अनुभव से क्षेत्र को सही दिशा प्रदान करना।</span>
               </li>
             </ul>
           </div>
 
           <button type="button" onclick="selectRoleAndScroll('जन-सहयोगी / मार्गदर्शक')"
-            class="mt-7 w-full py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs font-bold transition active:scale-95">
+            class="mt-7 w-full py-3 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs font-semibold transition">
             मार्गदर्शक के रूप में जुड़ें →
           </button>
         </div>
 
-        <!-- स्तंभ 3: गोपनीय सूचना सूत्र -->
-        <div class="bento-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden hover:border-emerald-300">
-          <div class="w-28 h-28 rounded-full bg-emerald-50 absolute -top-8 -right-8 pointer-events-none"></div>
+        <div class="apple-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-5 relative z-10">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-2xl">
-                🔒
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-neutral-100 border border-neutral-200 text-neutral-800 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+              <span class="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-[11px] font-semibold">
                 100% गोपनीय सुरक्षा
               </span>
             </div>
 
             <h3 class="text-lg font-extrabold text-neutral-900">3. गोपनीय सूचना सूत्र</h3>
-            <p class="text-xs font-bold text-emerald-700 mt-1">संवेदनशील एवं जनहित की प्रमाणिक सूचना</p>
+            <p class="text-xs font-semibold text-neutral-600 mt-1">संवेदनशील एवं जनहित की प्रमाणिक सूचना</p>
 
             <ul class="mt-5 space-y-2.5 text-xs text-neutral-700 leading-relaxed">
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>सार्वजनिक रूप से सामने आए बिना जनहित व भ्रष्टाचार से जुड़ी प्रमाणिक सूचना देना।</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                 <span><strong class="text-neutral-900">पूर्ण गोपनीयता की गारंटी:</strong> आपकी पहचान व विवरण कभी सार्वजनिक नहीं होंगे।</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                 <span>डेस्क द्वारा स्वतंत्र पुष्टि के बाद जनहित में प्रमुखता से प्रकाशन।</span>
               </li>
             </ul>
           </div>
 
           <button type="button" onclick="selectRoleAndScroll('गोपनीय सूचना सूत्र (Confidential Source)')"
-            class="mt-7 w-full py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 text-xs font-bold transition active:scale-95">
+            class="mt-7 w-full py-3 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs font-semibold transition">
             गोपनीय सूत्र बनें →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ================= 5. वैधानिक मान्यता, संबद्धता एवं आचार संहिता (Full Legal Transparency) ================= -->
-    <section id="legal-credentials" class="bento-card rounded-[2rem] p-6 sm:p-10 space-y-8 border border-neutral-200">
-      <!-- हेडर: दोनों ब्रांड लोगो के साथ -->
+    <!-- ================= 5. वैधानिक मान्यता, संबद्धता एवं आचार संहिता ================= -->
+    <section id="legal-credentials" class="apple-card rounded-3xl p-6 sm:p-10 space-y-8">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-neutral-200/80">
         <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-red-700 text-[11px] font-bold border border-red-200 mb-2">
-            OFFICIAL LEGAL CREDENTIALS & CODE OF ETHICS
+          <span class="inline-block px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-[11px] font-semibold border border-neutral-200 mb-2">
+            वैधानिक प्रमाण एवं आचार संहिता
           </span>
-          <h2 class="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">
             वैधानिक मान्यता, RNI संबद्धता एवं पारदर्शी कार्यनीति
           </h2>
           <p class="text-xs sm:text-sm text-neutral-500 mt-1">
@@ -369,20 +585,18 @@
         </div>
       </div>
 
-      <!-- 2 कॉलम कानूनी दस्तावेज़ विवरण -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- बॉक्स A: Lead India Group आधिकारिक ऑथराइज़ेशन व RNI विवरण -->
-        <div class="rounded-3xl p-6 bg-neutral-50/90 border border-neutral-200/90 space-y-4">
+        <div class="rounded-2xl p-6 bg-neutral-50/80 border border-neutral-200/80 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-red-700 uppercase tracking-wider">1. आधिकारिक मीडिया संबद्धता (RNI Regd.)</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">ACTIVE & VERIFIED</span>
+            <span class="text-xs font-bold text-red-700">1. आधिकारिक मीडिया संबद्धता (RNI Regd.)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-neutral-200/80 text-neutral-800 text-[10px] font-semibold">सक्रिय व सत्यापित</span>
           </div>
 
           <h3 class="text-base font-extrabold text-neutral-900">
             Lead India National Newspaper & Lead India News Agency
           </h3>
           <p class="text-xs text-neutral-600 leading-relaxed">
-            <strong>सब कुछ घर बैठे न्यूज़</strong> (कार्यालय: ग्राम व पोस्ट नहल, तहसील अतरौली, जिला अलीगढ़ - 202131 / 202280) को <strong>Lead India Group (New Delhi)</strong> द्वारा अतरौली परिक्षेत्र में समाचार संकलन, प्रेस कॉन्फ्रेंस सहभागिता एवं अनुमोदित संवाददाताओं को प्रेस आई-कार्ड जारी करने हेतु मानद (Honorary) फ्रैंचाइज़ी के रूप में अधिकृत किया गया है।
+            <strong>सब कुछ घर बैठे न्यूज़</strong> (कार्यालय: ग्राम व पोस्ट नहल, तहसील अतरौली, जिला अलीगढ़ - 202131 / 202280) को <strong>Lead India Group (New Delhi)</strong> द्वारा समाचार संकलन, प्रेस कॉन्फ्रेंस सहभागिता एवं अनुमोदित संवाददाताओं को प्रेस आई-कार्ड जारी करने हेतु मानद (Honorary) फ्रैंचाइज़ी के रूप में अधिकृत किया गया है।
           </p>
 
           <div class="bg-white rounded-2xl p-4 border border-neutral-200/80 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -409,11 +623,10 @@
           </div>
         </div>
 
-        <!-- बॉक्स B: उ.प्र. सरकार नोटरीकृत शपथ-पत्र एवं 4 प्रमुख सुरक्षा नियम -->
-        <div class="rounded-3xl p-6 bg-neutral-50/90 border border-neutral-200/90 space-y-4">
+        <div class="rounded-2xl p-6 bg-neutral-50/80 border border-neutral-200/80 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-blue-800 uppercase tracking-wider">2. नोटरीकृत शपथ-पत्र एवं आचार संहिता</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">U.P. e-STAMP VERIFIED</span>
+            <span class="text-xs font-bold text-neutral-900">2. नोटरीकृत शपथ-पत्र एवं आचार संहिता</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-neutral-200/80 text-neutral-800 text-[10px] font-semibold">U.P. e-STAMP</span>
           </div>
 
           <h3 class="text-base font-extrabold text-neutral-900">
@@ -425,19 +638,19 @@
 
           <ul class="space-y-2.5 text-xs text-neutral-700 bg-white p-4 rounded-2xl border border-neutral-200/80">
             <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
+              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
               <span><strong>100% निःशुल्क व मानद व्यवस्था:</strong> किसी भी रिपोर्टर या सहयोगी से जुड़ने अथवा आई-कार्ड के नाम पर कोई धनराशि नहीं ली जाती।</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
+              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
               <span><strong>स्वच्छ छवि अनिवार्य:</strong> आपराधिक पृष्ठभूमि वाले किसी भी व्यक्ति को नेटवर्क में शामिल नहीं किया जाता।</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
+              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
               <span><strong>केवल तथ्यपरक समाचार:</strong> केवल प्रमाणिक व सत्यापित सूचना ही प्रकाशित होती है; भ्रामक या मानहानिकारक सामग्री की व्यक्तिगत जिम्मेदारी प्रेषक की होगी।</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
+              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
               <span><strong>अधिकृत प्रेस आई-कार्ड नियम:</strong> मुख्य कार्यालय के अनुमोदन के पश्चात केवल सक्रिय व सत्यापित सदस्य को ही प्रेस कार्ड जारी होता है; दुरुपयोग पर तत्काल निरस्तीकरण।</span>
             </li>
           </ul>
@@ -446,13 +659,13 @@
     </section>
 
     <!-- ================= 6. नेटवर्क पंजीकरण फॉर्म ================= -->
-    <section id="join-section" class="bento-card rounded-[2rem] p-6 sm:p-10 max-w-2xl mx-auto">
+    <section id="join-section" class="apple-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto">
       <div class="flex items-center justify-between gap-3 mb-6 pb-5 border-b border-neutral-100">
         <div class="flex items-center gap-3.5">
-          <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="w-12 h-12 rounded-2xl object-contain shrink-0 shadow-sm border border-neutral-100 p-1" onerror="this.style.display='none'" />
+          <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="w-12 h-12 rounded-2xl object-contain shrink-0 border border-neutral-200 p-1" onerror="this.style.display='none'" />
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-600 block">1-MINUTE VERIFIED ONBOARDING</span>
-            <h2 class="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">नेटवर्क पंजीकरण फॉर्म</h2>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600 block">त्वरित पंजीकरण</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">नेटवर्क पंजीकरण फॉर्म</h2>
             <p class="text-xs text-neutral-500 mt-0.5">स्वच्छ छवि व सत्यनिष्ठा रखने वाले नागरिक निःशुल्क जुड़ें</p>
           </div>
         </div>
@@ -464,20 +677,20 @@
           <div>
             <label class="block text-xs font-bold text-neutral-800 mb-1.5">पूरा नाम *</label>
             <input type="text" id="regName" required placeholder="अपना पूरा नाम दर्ज करें"
-              class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition" />
+              class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:border-neutral-900 transition" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-neutral-800 mb-1.5">मोबाइल नंबर (WhatsApp) *</label>
             <input type="tel" id="regMobile" required maxlength="10" placeholder="10 अंकों का व्हाट्सएप नंबर"
-              class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition" />
+              class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:border-neutral-900 transition" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold text-neutral-800 mb-1.5">सहभागिता का स्वरूप (भूमिका) *</label>
           <select id="regRole" required
-            class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600 transition">
+            class="w-full px-4 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-semibold focus:outline-none focus:border-neutral-900 transition">
             <option value="ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - S विंग)">1. ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - 'S' विंग)</option>
             <option value="जन-सहयोगी / मार्गदर्शक">2. जन-सहयोगी / मार्गदर्शक</option>
             <option value="गोपनीय सूचना सूत्र (Confidential Source)">3. गोपनीय सूचना सूत्र (Confidential Source)</option>
@@ -486,39 +699,37 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
           <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">तहसील</label>
-            <select id="regTehsil"
-              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 border border-neutral-300 text-sm font-medium text-neutral-700 focus:outline-none focus:border-red-600">
-              <option value="अतरौली (Atrauli)" selected>अतरौली (Atrauli)</option>
-            </select>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">तहसील / ज़िला क्षेत्र</label>
+            <input type="text" id="regTehsil" value="अतरौली (Atrauli)" placeholder="जैसे: अतरौली, आगरा, अलीगढ़..."
+              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-800 focus:outline-none focus:border-neutral-900" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">विकास खंड (Block) *</label>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">विकास खंड / क्षेत्र (Block) *</label>
             <select id="regBlock" required onchange="populatePanchayats()"
-              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
-              <option value="">— ब्लॉक चुनें —</option>
+              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:border-neutral-900">
+              <option value="">— ब्लॉक / क्षेत्र चुनें —</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">ग्राम पंचायत *</label>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">ग्राम पंचायत / इकाई *</label>
             <select id="regPanchayat" required
-              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600">
-              <option value="">— पहले ब्लॉक चुनें —</option>
+              class="w-full px-3.5 py-3 rounded-xl bg-neutral-50/70 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:border-neutral-900">
+              <option value="">— पहले ब्लॉक / क्षेत्र चुनें —</option>
             </select>
           </div>
         </div>
 
         <label class="flex items-start gap-2.5 pt-2 cursor-pointer select-none">
-          <input type="checkbox" id="regDeclaration" required class="mt-1 w-4 h-4 rounded border-neutral-300 text-red-600 focus:ring-red-500" />
+          <input type="checkbox" id="regDeclaration" required class="mt-1 w-4 h-4 rounded border-neutral-300 text-neutral-900 focus:ring-neutral-900" />
           <span class="text-xs text-neutral-600 leading-relaxed">
             मैं घोषणा करता/करती हूँ कि मेरे विरुद्ध कोई आपराधिक प्रकरण दर्ज नहीं है, दी गई जानकारी पूर्णतः सत्य है, और मैं भारतीय संविधान, IT Rules 2021 तथा Lead India Group की पत्रकारिता आचार संहिता का पालन करूँगा/करूँगी।
           </span>
         </label>
 
         <button type="submit" id="regSubmitBtn"
-          class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-lg shadow-red-600/20 transition active:scale-95">
+          class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
           आवेदन सुरक्षित दर्ज करें →
         </button>
       </form>
@@ -527,13 +738,13 @@
     </section>
 
     <!-- ================= 7. शिकायत निवारण तंत्र (IT Rules 2021) ================= -->
-    <section class="rounded-[2rem] p-6 sm:p-8 bg-white border border-neutral-200/90 text-xs text-neutral-700 max-w-5xl mx-auto space-y-4 shadow-sm">
+    <section class="apple-card rounded-3xl p-6 sm:p-8 text-xs text-neutral-700 max-w-5xl mx-auto space-y-4">
       <div class="flex items-center space-x-2.5">
-        <span class="text-xl">⚖️</span>
+        <svg class="w-5 h-5 text-neutral-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
         <h4 class="font-extrabold text-base sm:text-lg text-neutral-900">शिकायत निवारण तंत्र (Grievance Redressal Mechanism - IT Rules 2021)</h4>
       </div>
       <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-        सूचना प्रौद्योगिकी (मध्यवर्ती दिशानिर्देश और डिजिटल मीडिया आचार संहिता) नियम, 2021 के अनुपालन में, 'सब कुछ घर बैठे न्यूज़' (Lead India Group संबद्ध क्षेत्रीय इकाई) पर प्रकाशित किसी भी सामग्री या रिपोर्टर आचरण के संबंध में शिकायत निवारण हेतु अधिकृत विवरण:
+        सूचना प्रौद्योगिकी (मध्यवर्ती दिशानिर्देश और डिजिटल मीडिया आचार संहिता) नियम, 2021 के अनुपालन में, 'सब कुछ घर बैठे न्यूज़' (Lead India Group संबद्ध इकाई) पर प्रकाशित किसी भी सामग्री या रिपोर्टर आचरण के संबंध में शिकायत निवारण हेतु अधिकृत विवरण:
       </p>
       <div class="bg-neutral-50 p-5 rounded-2xl border border-neutral-200/80 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
         <div>
@@ -545,7 +756,7 @@
           <a href="mailto:sabkuchhgharbaithenews@gmail.com" class="text-red-600 font-bold hover:underline">sabkuchhgharbaithenews@gmail.com</a>
         </div>
         <div class="md:col-span-2">
-          <span class="text-neutral-400 text-xs block mb-0.5">क्षेत्रीय कार्यालय पता:</span>
+          <span class="text-neutral-400 text-xs block mb-0.5">कार्यालय पता:</span>
           <strong class="text-neutral-900">सब कुछ घर बैठे न्यूज़, ग्राम व पोस्ट: नहल, तहसील: अतरौली, जिला: अलीगढ़, उत्तर प्रदेश - 202280 (202131)</strong>
         </div>
       </div>
@@ -556,42 +767,42 @@
 
   </main>
 
-  <!-- ================= ब्रांडेड शेयर कार्ड प्रीव्यू व शेयर पॉप-अप ================= -->
+  <!-- ================= शेयर कार्ड प्रीव्यू व शेयर पॉप-अप ================= -->
   <div id="shareCardModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeShareCardModal(event)">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-neutral-200 my-auto p-5 space-y-4" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-extrabold text-neutral-900">ब्रांडेड न्यूज़ शेयर कार्ड</h3>
+          <h3 class="text-sm font-extrabold text-neutral-900">न्यूज़ शेयर कार्ड</h3>
           <p class="text-[11px] text-neutral-500">फ़ोटो के बिल्कुल नीचे आपकी ब्रांड पट्टी जुड़ गई है</p>
         </div>
         <button onclick="closeShareCardModal()" class="w-8 h-8 rounded-full bg-neutral-200 text-neutral-800 font-bold text-xs">✕</button>
       </div>
 
-      <div class="rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100">
-        <img id="generatedPosterPreview" src="" alt="Branded Share Poster" class="w-full h-auto block" />
+      <div class="border border-neutral-200 bg-neutral-100 rounded-none overflow-hidden">
+        <img id="generatedPosterPreview" src="" alt="News Share Poster" class="w-full h-auto block rounded-none" />
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="nativeShareImageBtn" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
-          📲 WhatsApp / फ़ोन में शेयर करें
+        <button id="nativeShareImageBtn" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+          WhatsApp / फ़ोन में शेयर करें
         </button>
-        <a id="downloadPosterLink" download="SKGB_News_Card.png" class="py-3 px-4 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs font-bold transition">
-          ⬇ डाउनलोड
+        <a id="downloadPosterLink" download="SKGB_News_Card.png" class="py-3 px-4 rounded-2xl bg-neutral-900 hover:bg-black text-white text-xs font-semibold transition">
+          डाउनलोड
         </a>
       </div>
     </div>
   </div>
 
-  <!-- ================= 8. फुटर (Co-Branded Legal Footer) ================= -->
+  <!-- ================= 8. फुटर ================= -->
   <footer class="py-8 text-xs text-neutral-500 border-t border-neutral-200 bg-white mt-14">
-    <div class="max-w-6xl mx-auto px-4 space-y-4">
+    <div class="max-w-7xl mx-auto px-4 space-y-4">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center space-x-3">
           <img src="skgb.png" alt="SKGB Logo" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
           <span class="text-neutral-300">|</span>
           <img src="leadindia.png" alt="Lead India Group" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
           <div class="text-left">
-            <span class="font-bold text-neutral-800 block">© 2026 सब कुछ घर बैठे न्यूज़ • अतरौली तहसील संवाद नेटवर्क</span>
+            <span class="font-bold text-neutral-800 block">© 2026 सब कुछ घर बैठे न्यूज़ • डिजिटल संवाद नेटवर्क</span>
             <span class="text-[10px] text-neutral-500 block">In Association with Lead India Group (RNI No. DELHIN/2015/64915)</span>
           </div>
         </div>
@@ -609,15 +820,115 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0J7GrsmXcCyAj8gQnSxAYg_PXMcmhN_r_gj-lXeYV55_GIlt9yrtzHxbUDT5xKQ7c/exec";
     const PANCHAYAT_DATA = {"Atrauli": ["Ahamadpura", "Alampur Kayasthan", "Bahadurpur Tabyu", "Baharabud", "Baija", "Baimbirpur", "Barhauli", "Bhavigavh", "Bhojpur Ta Lohgarh", "Bidhipur", "Birner", "Chakathal", "Chalaipur", "Chandaula Sujanpur", "Chandauli Buzurg", "Chapauta", "Chaumuhen", "Chaupur Hauj", "Dadar Alupura", "Daud Garhi", "Dhurra Khas Urf Premnagar", "Fazalpur", "Gahtauli Nirmal", "Ganeshpur Govindpur", "Ganiyavali", "Gaon Khera", "Gazipur", "Gijrauli", "Govali", "Haibatpur", "Harbanshpux", "Izzatpur", "Jakhaira", "Jamal Garhi", "Jamanpur", "Jamuna", "Jirauli Dhoom Singh", "Jujharka", "Kadauli", "Kakethal", "Kalyanpur Rani", "Kanakpur", "Kasimpur Gadaipur", "Kazimabad", "Khairabad", "Khanpur Khitauli", "Khedia Bahadur Garhi", "Khedia Rafaytpur", "Khedia Ta Lohgarh", "Kherha Kalyanpur Bhagirathpur", "Kirthala", "Korah Raghupura", "Kunjalpur", "Kunvarpur", "Lohgarh", "Madhupur", "Mahgavan", "Malahpur", "Meer Garhi", "Mohsanpur", "Muhamedpur Badhera", "Nagla Harji", "Nahal", "Narona Akapur", "Nathpur", "Nauari", "Oreni Dalpatpur", "Pahar Garhi", "Panhara Abdulapur", "Panihara", "Pendra", "Pilkhuni", "Raipur Dalpatpur", "Raipur Munzapta", "Rajatau Seupur", "Rajmargpur", "Sahnaul", "Salarpur", "Shekhupur", "Sherpur", "Simthala", "Sindhauli", "Surajpur", "Suratgarh", "Tehara", "Usmanpur"], "Bijauli": ["Alipur Sesai", "Ata", "Bahona Kotra", "Banupura", "Barhauli", "Barhepura", "Barhsara", "Beelpura", "Bhamauri Khurd", "Bhamsoli Hussainpur", "Bhikanpur", "Bijauli", "Bisanpur Bahanpur", "Bulapur", "Chadzulva Govardhanpur", "Chhaugawan", "Dado", "Dari Alawlpur", "Data Choli Buzurg", "Data Choli Khurd", "Dhurra Todarpur", "Dinapur", "Dudhma", "Ganeshpur Tanah", "Gopalpur", "Haivatpur Kotra", "Hamidpur", "Haranpur Kala", "Hardoi", "Harnot Bhojpur", "Hussainpur Shahjadpur", "Kakrali", "Kalyan Nagar", "Kanchanpur", "Kasimpur Khushipur", "Kasimpur Nagri", "Khadawa", "Khiriri Mastipur", "Lahasiki", "Lehra Salempur", "Mandpur", "Maupur Bhaipur", "Muzaffara", "Nagalyia Jahar", "Nagla Aliya", "Narupura Katka", "Palimukimpur", "Pidhaul Mahmodpur", "Pipli", "Pyavali", "Raipur Khas", "Rajgaon", "Ram Nagar", "Rampur Chandiyana", "Ranmochna", "Rasaini", "Saifpur", "Sankra", "Shamaspur", "Shekhupur Satkuna", "Sihani Faridpur", "Sindhauli Khurd", "Singhpur Himmatpur", "Sirsa", "Taraichi", "Tevathu", "Tochhi", "Todar Pur"], "Gangiri": ["Abhaypur Bahlolpur", "Ajmaindher", "Alampur Fatehpur", "Alampur Rani", "Allahdadpur", "Arni", "Bahadurpur Rachoi", "Baikala", "Baikhuvd", "Bajidpur", "Barauli", "Berla", "Bhamori Buzurg", "Bhay", "Bhonai", "Bhuria Majra Rampur", "Bilauna Chitrasi", "Bisora", "Bonal", "Budhari Buzurg", "Burhagaon", "Chhabilpur", "Chharra Rafatpur", "Chitkura", "Datavali", "Dhansari", "Dorai", "Galibpur", "Gangiri", "Habibpur", "Hasanpur", "Hidramai", "Hussainpur Dehmafi", "Ijjathal", "Jirauli", "Kaka Begpur", "Kanaubi", "Kaser", "Kasimpur", "Khersa", "Madzpur", "Majhaula", "Makhdum Nagar", "Malsai", "Manlana Ummedpur", "Maupur Bahadurpur", "Mohkampur Pithan", "Mudhall", "Muniya Mazra Kaser", "Nabivpur", "Nah", "Naugavan", "Nausha", "Ninamai Ojipur", "Paheripur", "Paindra Nawabpur", "Paraura", "Phusavali", "Piploi", "Puraini Ismailpur", "Rahmapur", "Rajmau", "Rampur Mazra Bhuriya", "Rukhala", "Salgavan", "Samena Tatarpur", "Satarapur", "Shadipur Kamrua", "Shahjahanbad", "Shahjahanpur Vaijana", "Sidhauli Kalan", "Sihavali", "Sikarna", "Sirauli", "Sunhara", "Sunpehar Edalpur", "Tandauli", "Tikari", "Tikta", "Uttra"]};
     const CUSTOM_BRAND_STRIP_URI = "data:image/jpeg;base64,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";
+
     let loadedNewsList = [];
-    let currentFilterBlock = "ALL";
+    let currentAreaFilter = "ALL";
+    let currentTopicFilter = "ALL";
     let currentPosterBlob = null;
     let currentShareCaption = "";
 
+    // Hero Carousel State
+    let heroIndex = 0;
+    const HERO_TOTAL = 5;
+    let touchStartX = 0;
+
     window.addEventListener("DOMContentLoaded", () => {
+      initHeroSwipe();
       initBlockDropdown();
       loadPublicApprovedNews();
     });
+
+    function goToHeroSlide(idx) {
+      heroIndex = ((idx % HERO_TOTAL) + HERO_TOTAL) % HERO_TOTAL;
+      const track = document.getElementById("heroSlidesTrack");
+      if (track) track.style.transform = `translateX(-${heroIndex * 100}%)`;
+      document.querySelectorAll(".hero-dot").forEach((dot, i) => {
+        dot.className = i === heroIndex
+          ? "hero-dot w-2 h-2 rounded-full bg-white"
+          : "hero-dot w-2 h-2 rounded-full bg-white/45";
+      });
+    }
+
+    function nextHeroSlide() { goToHeroSlide(heroIndex + 1); }
+    function prevHeroSlide() { goToHeroSlide(heroIndex - 1); }
+
+    function initHeroSwipe() {
+      const slider = document.getElementById("heroSliderContainer");
+      if (!slider) return;
+      slider.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      slider.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) nextHeroSlide();
+          else prevHeroSlide();
+        }
+      }, { passive: true });
+    }
+
+    function handleHeroFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const firstSlideImg = document.querySelector("#heroSlidesTrack img");
+        if (firstSlideImg) {
+          firstSlideImg.src = e.target.result;
+          goToHeroSlide(0);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Clean Date + Time formatter: outputs DD/MM/YYYY HH:MM without trailing 000 or GMT strings
+    function formatCleanDateTime(rawVal) {
+      if (!rawVal) return "";
+      let s = String(rawVal).trim();
+
+      // If numeric timestamp string (e.g. 1764600000000 or 1764600000000000)
+      if (/^\d{10,16}$/.test(s)) {
+        let num = Number(s);
+        if (s.length > 13) num = Math.floor(num / 1000);
+        if (s.length === 10) num = num * 1000;
+        const d = new Date(num);
+        if (!isNaN(d.getTime())) return formatDateObj(d);
+      }
+
+      // Remove trailing ".000" if attached to a date/time string
+      s = s.replace(/\.000+$/, "").trim();
+
+      // Match DD/MM/YYYY or DD-MM-YYYY with optional HH:MM(:SS)
+      const m = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (m) {
+        const dd = m[1].padStart(2, "0");
+        const mm = m[2].padStart(2, "0");
+        const yyyy = m[3];
+        if (m[4] !== undefined && m[5] !== undefined) {
+          const hh = m[4].padStart(2, "0");
+          const min = m[5];
+          return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+        }
+        return `${dd}/${mm}/${yyyy}`;
+      }
+
+      // Fallback ISO or JS date string
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        return formatDateObj(parsed);
+      }
+
+      return s;
+    }
+
+    function formatDateObj(d) {
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const min = String(d.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
 
     function initBlockDropdown() {
       const blockSel = document.getElementById("regBlock");
@@ -627,12 +938,21 @@
         opt.textContent = blk;
         blockSel.appendChild(opt);
       });
+      const agraOpt = document.createElement("option");
+      agraOpt.value = "Agra";
+      agraOpt.textContent = "आगरा (Agra)";
+      blockSel.appendChild(agraOpt);
+
+      const otherOpt = document.createElement("option");
+      otherOpt.value = "Other";
+      otherOpt.textContent = "अन्य क्षेत्र / ज़िला (Other)";
+      blockSel.appendChild(otherOpt);
     }
 
     function populatePanchayats() {
       const blk = document.getElementById("regBlock").value;
       const panchSel = document.getElementById("regPanchayat");
-      panchSel.innerHTML = `<option value="">— ग्राम पंचायत का चयन करें —</option>`;
+      panchSel.innerHTML = `<option value="">— ग्राम पंचायत / इकाई चुनें —</option>`;
       if (blk && PANCHAYAT_DATA[blk]) {
         PANCHAYAT_DATA[blk].forEach(p => {
           const opt = document.createElement("option");
@@ -640,6 +960,18 @@
           opt.textContent = p;
           panchSel.appendChild(opt);
         });
+      } else if (blk === "Agra") {
+        ["Agra City / सदर", "Achnera / अछनेरा", "Agra Rural / अन्य क्षेत्र"].forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p;
+          panchSel.appendChild(opt);
+        });
+      } else if (blk === "Other") {
+        const opt = document.createElement("option");
+        opt.value = "अन्य क्षेत्रीय इकाई";
+        opt.textContent = "अन्य क्षेत्रीय इकाई";
+        panchSel.appendChild(opt);
       }
     }
 
@@ -657,36 +989,96 @@
         .replace(/'/g, "&#39;");
     }
 
-    function filterNewsByBlock(blockKey) {
-      currentFilterBlock = blockKey;
-      document.querySelectorAll(".filter-pill").forEach(btn => {
-        if (btn.getAttribute("data-filter") === blockKey) {
-          btn.className = "filter-pill px-4 py-2 rounded-full text-xs font-bold bg-neutral-900 text-white shadow-sm transition shrink-0";
-        } else {
-          btn.className = "filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 transition shrink-0";
-        }
+    function setAreaFilter(areaKey) {
+      currentAreaFilter = areaKey;
+      document.querySelectorAll(".area-nav-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-area") === areaKey;
+        btn.className = isActive
+          ? "area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-neutral-900 text-white flex items-center justify-between transition"
+          : "area-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition";
+      });
+      document.querySelectorAll(".area-pill").forEach(btn => {
+        const isActive = btn.getAttribute("data-area") === areaKey;
+        btn.className = isActive
+          ? "area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-neutral-900 text-white shrink-0"
+          : "area-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 shrink-0";
       });
       renderFilteredNewsCards();
     }
 
+    function setTopicFilter(topicKey) {
+      currentTopicFilter = topicKey;
+      document.querySelectorAll(".topic-nav-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-topic") === topicKey;
+        btn.className = isActive
+          ? "topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-neutral-100 text-neutral-900 transition"
+          : "topic-nav-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:bg-neutral-100 transition";
+      });
+      renderFilteredNewsCards();
+    }
+
+    function renderSidebarHeadlines(newsArr) {
+      const box = document.getElementById("sidebarTopHeadlines");
+      if (!box) return;
+      if (!newsArr || newsArr.length === 0) {
+        box.innerHTML = `<p class="text-[11px] text-neutral-400">अभी कोई सुर्खी प्रकाशित नहीं है।</p>`;
+        return;
+      }
+      box.innerHTML = newsArr.slice(0, 5).map((item, idx) => {
+        const dtClean = formatCleanDateTime(item.dateTime);
+        return `
+          <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block pb-2 border-b border-neutral-100 last:border-b-0 last:pb-0 group">
+            <div class="flex items-start gap-2">
+              <span class="text-[11px] font-bold text-red-600 mt-0.5">${idx + 1}.</span>
+              <span class="text-xs font-semibold text-neutral-800 group-hover:text-red-600 leading-snug line-clamp-2">${escapeHtml(item.headline)}</span>
+            </div>
+            <span class="text-[10px] text-neutral-400 block pl-4 mt-0.5">${escapeHtml(item.panchayat || '')}${dtClean ? " • " + escapeHtml(dtClean) : ""}</span>
+          </a>
+        `;
+      }).join("");
+    }
+
     function renderFilteredNewsCards() {
       const grid = document.getElementById("publicNewsGrid");
+      const badge = document.getElementById("countAllBadge");
+      if (badge) badge.textContent = String(loadedNewsList.length);
+
       const filtered = loadedNewsList
         .map((item, originalIdx) => ({ item, originalIdx }))
         .filter(({ item }) => {
-          if (currentFilterBlock === "ALL") return true;
-          return String(item.block || "").toLowerCase().includes(currentFilterBlock.toLowerCase());
+          const b = String(item.block || "").toLowerCase();
+          let areaMatch = true;
+          if (currentAreaFilter === "Other") {
+            areaMatch = !b.includes("atrauli") && !b.includes("अतरौली") &&
+                        !b.includes("bijauli") && !b.includes("बिजौली") &&
+                        !b.includes("gangiri") && !b.includes("गंगीरी") &&
+                        !b.includes("agra") && !b.includes("आगरा");
+          } else if (currentAreaFilter === "Atrauli") {
+            areaMatch = b.includes("atrauli") || b.includes("अतरौली");
+          } else if (currentAreaFilter === "Bijauli") {
+            areaMatch = b.includes("bijauli") || b.includes("बिजौली");
+          } else if (currentAreaFilter === "Gangiri") {
+            areaMatch = b.includes("gangiri") || b.includes("गंगीरी");
+          } else if (currentAreaFilter === "Agra") {
+            areaMatch = b.includes("agra") || b.includes("आगरा");
+          }
+
+          let topicMatch = true;
+          if (currentTopicFilter !== "ALL") {
+            topicMatch = String(item.category || "").includes(currentTopicFilter);
+          }
+
+          return areaMatch && topicMatch;
         });
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bento-card rounded-3xl p-8 text-center">
-            <span class="text-3xl block mb-2">🗞️</span>
-            <h3 class="text-sm font-bold text-neutral-900">इस श्रेणी में अभी कोई प्रकाशित खबर उपलब्ध नहीं है</h3>
+          <div class="apple-card rounded-2xl p-8 text-center">
+            <h3 class="text-sm font-bold text-neutral-900">इस फ़िल्टर में अभी कोई प्रकाशित खबर उपलब्ध नहीं है</h3>
             <p class="text-xs text-neutral-500 mt-1 max-w-md mx-auto">
-              जैसे ही सत्यापित संवाददाता इस क्षेत्र की रिपोर्ट भेजेंगे और डेस्क से अप्रूव होगी, वह यहाँ तुरंत दिखेगी।
+              जैसे ही सत्यापित संवाददाता इस क्षेत्र या विषय की रिपोर्ट भेजेंगे और डेस्क से अप्रूव होगी, वह यहाँ तुरंत दिखेगी।
             </p>
-            <a href="report.html" class="inline-block mt-4 px-4 py-2 rounded-xl bg-neutral-900 text-white text-xs font-bold">
+            <a href="report.html" class="inline-block mt-4 px-4 py-2 rounded-xl bg-neutral-900 text-white text-xs font-semibold">
               रिपोर्टर लॉगिन करके खबर भेजें →
             </a>
           </div>
@@ -694,46 +1086,64 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(({ item, originalIdx }) => `
-        <article class="bento-card rounded-3xl overflow-hidden flex flex-col justify-between">
-          <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block cursor-pointer group">
-            ${item.photoUrl
-              ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-48 object-cover border-b border-neutral-100 group-hover:scale-[1.02] transition-transform duration-300" />`
-              : `<div class="w-full h-36 bg-gradient-to-r from-red-700 to-neutral-900 flex items-center justify-center text-white font-bold text-xs px-4 text-center">सब कुछ घर बैठे न्यूज़ • अतरौली</div>`
-            }
-            <div class="p-5 pb-3">
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold border border-red-100">
-                  ${escapeHtml(item.category)}
+      grid.innerHTML = filtered.map(({ item, originalIdx }) => {
+        const dtClean = formatCleanDateTime(item.dateTime);
+        return `
+          <article class="apple-card rounded-2xl overflow-hidden bg-white">
+            <!-- कार्ड के अंदर हर खबर पर चैनल / पब्लिशर ब्रांडिंग -->
+            <div class="px-4 py-2 bg-neutral-50/90 border-b border-neutral-100 flex items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-2 min-w-0">
+                <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-4 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
+                <span class="font-bold text-neutral-900 truncate">सब कुछ घर बैठे न्यूज़</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-neutral-200/70 text-neutral-800 font-semibold shrink-0">
+                  ${escapeHtml(item.category || 'समाचार')}
                 </span>
-                <span class="text-[10px] text-neutral-400 font-medium">${escapeHtml(item.dateTime)}</span>
               </div>
-              <h3 class="text-base font-extrabold text-neutral-900 leading-snug mb-2 group-hover:text-red-600 transition">${escapeHtml(item.headline)}</h3>
-              <p class="text-xs text-neutral-600 leading-relaxed line-clamp-3">${escapeHtml(item.body)}</p>
-              <span class="inline-block mt-2.5 text-[11px] font-bold text-red-600">पूरी खबर पढ़ें →</span>
+              <span class="text-[10px] text-neutral-500 font-medium shrink-0">${escapeHtml(dtClean)}</span>
             </div>
-          </a>
 
-          <div class="px-5 py-3 bg-neutral-50/90 border-t border-neutral-100 flex items-center justify-between gap-2 text-[11px]">
-            <span class="font-bold text-neutral-800 truncate">📍 ${escapeHtml(item.panchayat)} (${escapeHtml(item.block)})</span>
-            <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" class="shrink-0 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold shadow-sm transition">
-              शेयर कार्ड
-            </button>
-          </div>
-        </article>
-      `).join("");
+            <!-- साइड-बाय-साइड न्यूज़ रो: बाईं तरफ़ हेडलाइन + संक्षिप्त खबर + आगे पढ़ें, दाईं तरफ़ रेक्टेंगुलर इमेज -->
+            <div class="p-4 flex flex-col sm:flex-row items-start justify-between gap-4">
+              <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="flex-1 min-w-0 space-y-1.5 group">
+                <h3 class="text-base sm:text-lg font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition">
+                  ${escapeHtml(item.headline)}
+                </h3>
+                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2">
+                  ${escapeHtml(item.body)}
+                </p>
+                <span class="inline-block pt-1 text-xs font-bold text-red-600">आगे पढ़ें →</span>
+              </a>
+
+              ${item.photoUrl
+                ? `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-full sm:w-36 h-40 sm:h-24 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none block">
+                     <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
+                   </a>`
+                : ``
+              }
+            </div>
+
+            <!-- नीचे स्थान + शेयर बटन -->
+            <div class="px-4 py-2.5 bg-neutral-50/70 border-t border-neutral-100 flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-semibold text-neutral-700 truncate">${escapeHtml(item.panchayat || '')}${item.block ? " (" + escapeHtml(item.block) + ")" : ""} • ${escapeHtml(item.reporterName || 'संवाददाता')}</span>
+              <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" class="shrink-0 px-3.5 py-1 rounded-full bg-neutral-900 hover:bg-black text-white text-[10px] font-semibold transition inline-flex items-center gap-1">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                <span>शेयर</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     function loadPublicApprovedNews() {
-      const grid = document.getElementById("publicNewsGrid");
       const cb = "publicNewsCb_" + Date.now();
-
       window[cb] = function(res) {
         delete window[cb];
         const old = document.getElementById("jsonp_pubnews");
         if (old) old.remove();
 
         loadedNewsList = (res && res.news) ? res.news : [];
+        renderSidebarHeadlines(loadedNewsList);
         renderFilteredNewsCards();
       };
 
@@ -762,7 +1172,7 @@
       if (!item) return;
 
       const cleanArticleUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "news.html")}?id=${encodeURIComponent(item.id || "")}`;
-      currentShareCaption = `*${item.headline}*\n\uD83D\uDCCD ${item.panchayat}, ${item.block}\nपूरा समाचार यहाँ पढ़ें:\n${cleanArticleUrl}`;
+      currentShareCaption = `*${item.headline}*\n${item.panchayat || ""}${item.block ? ", " + item.block : ""}\nपूरा समाचार यहाँ पढ़ें:\n${cleanArticleUrl}`;
 
       const width = 900;
       const photoHeight = 540;
@@ -888,14 +1298,14 @@
         if (res && res.success) {
           fb.innerHTML = `
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-              <strong>✅ आवेदन सफलतापूर्वक प्राप्त हुआ!</strong>
+              <strong>आवेदन सफलतापूर्वक प्राप्त हुआ।</strong>
               <p class="mt-1">आपका विवरण संपादकीय डेस्क को भेज दिया गया है। स्थिति जाँचने के लिए <a href="id.html?mobile=${mobile}" class="underline font-bold text-red-700">यहाँ क्लिक करें</a>।</p>
             </div>`;
           document.getElementById("joinForm").reset();
         } else {
           fb.innerHTML = `
             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900">
-              <strong>⚠️ सूचना:</strong> ${res.message || "पंजीकरण पूरा नहीं हो सका।"}
+              <strong>सूचना:</strong> ${res.message || "पंजीकरण पूरा नहीं हो सका।"}
               <div class="mt-2">
                 <a href="id.html?mobile=${mobile}" class="underline font-bold text-red-700">अपनी वर्तमान स्थिति जाँचें →</a>
               </div>

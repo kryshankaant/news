@@ -96,8 +96,11 @@
       </div>
 
       <div class="flex items-center justify-center">
-        <a href="index.html" class="inline-flex items-center justify-center">
-          <img id="brandLogoImg" src="skgbnewswhite logo.png" alt="सब कुछ घर बैठे न्यूज़" class="h-10 sm:h-11 w-auto object-contain block" onerror="this.src='skgb.png'" />
+        <a href="index.html" class="inline-flex items-center justify-center gap-2">
+          <img id="brandLogoImg" src="skgbnewswhite logo.png" alt="सब कुछ घर बैठे न्यूज़" class="hidden sm:block h-10 sm:h-11 w-auto object-contain" onerror="this.src='skgb.png'" />
+          <span class="sm:hidden inline-flex items-center bg-white px-2.5 py-1 rounded-sm">
+            <img src="english logo.png" alt="Sabkuchh Ghar Baithe News" class="h-6 w-auto object-contain block" onerror="this.src='skgb.png'" />
+          </span>
         </a>
       </div>
 
@@ -118,7 +121,7 @@
 
   <!-- ================= हल्की ट्रांसपेरेंसी वाला डार्क साइडबार मेनू (3 लाइन क्लिक करने पर) ================= -->
   <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px]" onclick="closeMobileDrawer(event)">
-    <aside class="w-64 max-w-[78vw] h-[52vh] sm:h-full bg-neutral-950/88 backdrop-blur-md text-white border-r border-b sm:border-b-0 border-white/10 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+    <aside class="w-44 max-w-[48vw] h-full bg-neutral-950/88 backdrop-blur-md text-white border-r border-white/10 p-3 sm:p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
       <div class="space-y-5">
         <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
           <div class="flex items-center gap-2.5">

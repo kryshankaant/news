@@ -29,13 +29,18 @@
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
-    /* तिरछा लाल नेविगेशन बार (रेफ़रेंस जैसा Angled Red Header) */
+    /* तिरछा सफ़ेद-से-लाल हेडर (बाएँ सफ़ेद हिस्से में दोनों लोगो, फिर तिरछा कट और दाएँ लाल पट्टी) */
     .angled-red-nav {
-      background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 24%, var(--ref-red) 24.1%, var(--ref-red) 100%);
+      background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 64%, var(--ref-red) 64.3%, var(--ref-red) 100%);
     }
-    @media (max-width: 768px) {
+    @media (min-width: 640px) {
       .angled-red-nav {
-        background: var(--ref-red);
+        background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 36%, var(--ref-red) 36.2%, var(--ref-red) 100%);
+      }
+    }
+    @media (min-width: 1024px) {
+      .angled-red-nav {
+        background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 28%, var(--ref-red) 28.2%, var(--ref-red) 100%);
       }
     }
     /* लाल टिकर में बाएँ सफ़ेद बॉक्स का तिरछा कट */
@@ -84,28 +89,24 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- ================= 1. हेडर (बाएँ हिंदी लोगो + सेपरेटर + बीच में इंग्लिश लोगो • दाएँ 3-लाइन मेनू) ================= -->
-  <header class="sticky top-0 z-40 bg-[#C8102E] border-b border-red-950/30 shadow-sm">
-    <div class="max-w-7xl mx-auto grid grid-cols-3 sm:flex sm:items-center sm:justify-between items-center px-3 sm:px-8 py-2 gap-2">
-      <!-- बायाँ: हिंदी लोगो + सेपरेटर -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="index.html" class="inline-flex items-center">
-          <img id="brandLogoImg" src="skgbnewswhite logo.png" alt="सब कुछ घर बैठे न्यूज़" class="h-9 sm:h-11 w-auto object-contain block" onerror="this.src='skgb.png'" />
+  <!-- ================= 1. तिरछा हेडर (बाएँ सफ़ेद भाग में दोनों लोगो + सेपरेटर • दाएँ लाल भाग में 3-लाइन मेनू) ================= -->
+  <header class="sticky top-0 z-40 angled-red-nav border-b border-neutral-200 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-3.5 sm:px-8 py-2 gap-3">
+      <!-- बायाँ सफ़ेद हिस्सा: हिंदी लोगो + सेपरेटर + इंग्लिश लोगो (थोड़े बड़े और साफ़) -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <a href="index.html" class="inline-flex items-center shrink-0">
+          <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-11 sm:h-13 w-auto object-contain block" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/C8102E/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
         </a>
-        <span class="h-6 w-[1px] bg-white/35 inline-block shrink-0" aria-hidden="true"></span>
-      </div>
-
-      <!-- मध्य (हिंदी लोगो व सेपरेटर के बाद, फ़ोन पर भी सेंटर में): नया इंग्लिश PNG लोगो -->
-      <div class="flex items-center justify-center sm:justify-start sm:flex-1 min-w-0">
-        <a href="index.html" class="inline-flex items-center bg-white px-2 py-1 rounded-sm shrink-0">
-          <img src="english logo.png" alt="Sabkuchh Ghar Baithe News" class="h-5 sm:h-6 w-auto object-contain block" onerror="this.src='skgb.png'" />
+        <span class="h-7 w-[1.5px] bg-neutral-300 inline-block shrink-0" aria-hidden="true"></span>
+        <a href="index.html" class="inline-flex items-center shrink-0">
+          <img src="english logo.png" alt="Sabkuchh Ghar Baithe News" class="h-7 sm:h-8 w-auto object-contain block" onerror="this.style.display='none'" />
         </a>
       </div>
 
-      <!-- दायाँ: टॉप राइट 3-लाइन मेनू -->
+      <!-- दायाँ लाल हिस्सा: टॉप राइट 3-लाइन मेनू -->
       <div class="flex items-center justify-end shrink-0">
         <button type="button" id="menuToggleBtn" onclick="openMobileDrawer(event)" aria-label="मेनू" class="p-1.5 text-white hover:opacity-80 transition cursor-pointer focus:outline-none">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
@@ -1067,81 +1068,80 @@
         const vidId = extractYouTubeId(item.youtubeUrl || item.videoUrl || item.ytUrl || "");
 
         return `
-          <article class="ref-card rounded-none overflow-hidden bg-white flex flex-col justify-between">
-            <div>
-              <!-- चैनल / पब्लिशर हेडर व दिनांक -->
-              <div class="px-3.5 py-2 bg-neutral-50 border-b border-neutral-200/80 flex items-center justify-between gap-2 text-[10px]">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-4 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
-                  <span class="font-extrabold text-neutral-900 truncate">सब कुछ घर बैठे न्यूज़</span>
-                </div>
-                <span class="text-neutral-500 font-medium shrink-0">${escapeHtml(dtClean)}</span>
+          <article class="ref-card rounded-none overflow-hidden bg-white">
+            <!-- चैनल / पब्लिशर हेडर व दिनांक -->
+            <div class="px-3.5 py-2 bg-neutral-50 border-b border-neutral-200/80 flex items-center justify-between gap-2 text-[10px]">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-4 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
+                <span class="font-extrabold text-neutral-900 truncate">सब कुछ घर बैठे न्यूज़</span>
               </div>
+              <span class="text-neutral-500 font-medium shrink-0">${escapeHtml(dtClean)}</span>
+            </div>
 
-              <!-- रेक्टेंगुलर इमेज (वीडियो होने पर सर्कल प्ले बटन) -->
+            <!-- कॉम्पैक्ट कार्ड बॉडी: ऊपर श्रेणी + स्थान + रिपोर्टर नाम, नीचे हेडलाइन, विवरण, आगे पढ़ें व दाएँ फ़ोटो + सिंगल शेयर सिंबल -->
+            <div class="p-3.5 flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]">
+                  <span class="font-bold text-red-700">${escapeHtml(item.category || 'समाचार')}</span>
+                  <span class="text-neutral-300">•</span>
+                  <span class="text-neutral-500 font-semibold">${escapeHtml(formatCleanLocation(item.panchayat, item.block))}</span>
+                  <span class="text-neutral-300">•</span>
+                  <span class="text-neutral-600 font-semibold inline-flex items-center gap-1">
+                    <svg class="w-3 h-3 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>${escapeHtml(item.reporterName || 'संवाददाता')}</span>
+                  </span>
+                </div>
 
+                <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block group border-b border-neutral-200 pb-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                    ${escapeHtml(item.headline)}...
+                  </h3>
+                </a>
 
-              <div class="p-3.5 flex items-start justify-between gap-3">
-                <div class="flex-1 min-w-0 space-y-1.5">
-                  <div class="flex items-center gap-1.5 text-[10px] font-bold text-red-700">
-                    <span>${escapeHtml(item.category || 'समाचार')}</span>
-                    <span class="text-neutral-300">•</span>
-                    <span class="text-neutral-500 font-semibold truncate">${escapeHtml(formatCleanLocation(item.panchayat, item.block))}</span>
-                  </div>
+                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2 pt-0.5">
+                  ${escapeHtml(item.body)}
+                </p>
 
-                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block group border-b border-neutral-200 pb-2">
-                    <h3 class="text-sm sm:text-base font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                      ${escapeHtml(item.headline)}...
-                    </h3>
-                  </a>
-
-                  <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2 pt-0.5">
-                    ${escapeHtml(item.body)}
-                  </p>
-                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="inline-block pt-0.5 text-xs font-bold text-red-600 hover:underline">
+                <div class="flex items-center justify-between pt-0.5">
+                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="inline-block text-xs font-bold text-red-600 hover:underline">
                     आगे पढ़ें →
                   </a>
-                </div>
-
-                ${item.photoUrl
-                  ? `<div class="flex flex-col items-end gap-2 shrink-0">
-                       ${vidId
-                         ? `<button type="button" onclick="openYouTubeModal(${originalIdx})" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none relative group block">
-                              <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                              <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/25 transition">
-                                <span class="w-9 h-9 rounded-full bg-black/65 border border-white/85 flex items-center justify-center text-white">
-                                  <svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                                </span>
-                              </span>
-                            </button>`
-                         : `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none block">
-                              <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                            </a>`
-                       }
-                       <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="p-1.5 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
+                  ${!item.photoUrl
+                    ? `<button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="p-1 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
                          </svg>
-                       </button>
-                     </div>`
-                  : ``
-                }
+                       </button>`
+                    : ``
+                  }
+                </div>
               </div>
-            </div>
 
-            <!-- नीचे रिपोर्टर नाम (ह्यूमन सिंबल के साथ) व शेयर आइकन -->
-            <div class="px-3.5 py-2 bg-neutral-50 border-t border-neutral-200/70 flex items-center justify-between gap-2 text-[10px]">
-              <span class="font-semibold text-neutral-700 truncate inline-flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                </svg>
-                <span>${escapeHtml(item.reporterName || 'संवाददाता')}</span>
-              </span>
-              <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="shrink-0 p-1 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
-                </svg>
-              </button>
+              ${item.photoUrl
+                ? `<div class="flex flex-col items-end gap-1.5 shrink-0">
+                     ${vidId
+                       ? `<button type="button" onclick="openYouTubeModal(${originalIdx})" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none relative group block">
+                            <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
+                            <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/25 transition">
+                              <span class="w-9 h-9 rounded-full bg-black/65 border border-white/85 flex items-center justify-center text-white">
+                                <svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                              </span>
+                            </span>
+                          </button>`
+                       : `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none block">
+                            <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
+                          </a>`
+                     }
+                     <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="p-1 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
+                       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                         <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+                       </svg>
+                     </button>
+                   </div>`
+                : ``
+              }
             </div>
           </article>
         `;

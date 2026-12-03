@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>mobile news • सब कुछ घर बैठे न्यूज़</title>
+  <link rel="icon" href="skgb.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#10B981" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Devanagari", sans-serif;
+      background-color: #E5E7EB;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    .phone-stage {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #FFFFFF;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-emerald-600 selection:text-white">
+
+  <div class="phone-stage">
+
+    <!-- ================= VIEW 1: FEED ("mobile news" होम स्क्रीन) ================= -->
+    <div id="viewFeed" class="flex-1 flex flex-col justify-between pb-20">
+      <div class="space-y-4">
+        <!-- टॉप हेडर -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            <h1 class="text-xl font-extrabold tracking-tight text-neutral-900">mobile news</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="index.html" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition">
+              पोर्टल
+            </a>
+            <button type="button" onclick="switchTab('saved')" aria-label="अलर्ट व सहेजी खबरें" class="w-8 h-8 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-700 hover:bg-neutral-50">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- क्षेत्र स्विचर पट्टी -->
+        <div class="px-4 flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5">
+          <button type="button" onclick="selectArea('ALL')" data-mn-area="ALL" class="mn-area-chip shrink-0 px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold">
+            सभी क्षेत्र
+          </button>
+          <button type="button" onclick="selectArea('Aligarh')" data-mn-area="Aligarh" class="mn-area-chip shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            अलीगढ़ • अतरौली
+          </button>
+          <button type="button" onclick="selectArea('Agra')" data-mn-area="Agra" class="mn-area-chip shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            आगरा (6 तहसील)
+          </button>
+          <button type="button" onclick="selectArea('Bijauli')" data-mn-area="Bijauli" class="mn-area-chip shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            बिजौली
+          </button>
+          <button type="button" onclick="selectArea('Gangiri')" data-mn-area="Gangiri" class="mn-area-chip shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            गंगीरी
+          </button>
+        </div>
+
+        <!-- Breaking News फ़ीचर्ड कार्ड -->
+        <div class="px-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-neutral-900">Breaking News</h2>
+            <button type="button" onclick="fetchMobileNews()" class="text-[11px] font-bold text-emerald-600 hover:underline">
+              See All
+            </button>
+          </div>
+          <div id="breakingFeaturedBox" class="rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-900 text-white">
+            <div class="h-44 bg-neutral-200 animate-pulse"></div>
+          </div>
+        </div>
+
+        <!-- श्रेणी पिल्स -->
+        <div class="px-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" onclick="selectCategory('ALL')" data-mn-cat="ALL" class="mn-cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-900 text-white text-xs font-bold">
+            सभी विषय
+          </button>
+          <button type="button" onclick="selectCategory('ग्रामीण समस्या एवं जनहित')" data-mn-cat="ग्रामीण समस्या एवं जनहित" class="mn-cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            जनहित
+          </button>
+          <button type="button" onclick="selectCategory('विकास कार्य एवं योजनाएं')" data-mn-cat="विकास कार्य एवं योजनाएं" class="mn-cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            विकास कार्य
+          </button>
+          <button type="button" onclick="selectCategory('शिक्षा एवं स्वास्थ्य')" data-mn-cat="शिक्षा एवं स्वास्थ्य" class="mn-cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            शिक्षा व स्वास्थ्य
+          </button>
+          <button type="button" onclick="selectCategory('कृषि एवं किसान')" data-mn-cat="कृषि एवं किसान" class="mn-cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
+            कृषि
+          </button>
+        </div>
+
+        <!-- Recommend सूची -->
+        <div class="px-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-neutral-900">Recommend</h2>
+            <span id="newsCountLabel" class="text-[11px] text-neutral-400 font-semibold">0 खबरें</span>
+          </div>
+          <div id="recommendNewsList" class="space-y-3">
+            <div class="p-3 rounded-2xl border border-neutral-200 animate-pulse flex gap-3">
+              <div class="w-20 h-20 rounded-xl bg-neutral-200 shrink-0"></div>
+              <div class="flex-1 space-y-2">
+                <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
+                <div class="h-4 bg-neutral-200 rounded w-5/6"></div>
+                <div class="h-3 bg-neutral-200 rounded w-1/2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW 2: ARTICLE DETAIL ================= -->
+    <div id="viewArticle" class="hidden flex-1 flex flex-col justify-between pb-20 bg-white">
+      <div class="space-y-4">
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-3.5 py-2.5 flex items-center justify-between">
+          <button type="button" onclick="switchTab('feed')" aria-label="वापस जाएँ" class="w-9 h-9 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-800">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          <span class="text-xs font-bold text-neutral-500">mobile news</span>
+          <button type="button" onclick="shareCurrentArticle()" aria-label="लिंक शेयर करें" class="w-9 h-9 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </button>
+        </header>
+
+        <div id="readerContent" class="px-4 space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW 3: SAVED / ALERTS ================= -->
+    <div id="viewSaved" class="hidden flex-1 flex flex-col justify-between pb-20">
+      <div class="space-y-4">
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-neutral-900">सहेजी गई खबरें</h2>
+          <button type="button" onclick="switchTab('feed')" class="text-xs font-bold text-emerald-600">← सभी खबरें</button>
+        </header>
+        <div id="savedNewsList" class="px-4 space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW 4: PROFILE / DESK ================= -->
+    <div id="viewProfile" class="hidden flex-1 flex flex-col justify-between pb-20">
+      <div class="space-y-4">
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-4 py-3">
+          <h2 class="text-base font-extrabold text-neutral-900">सब कुछ घर बैठे न्यूज़ • डेस्क</h2>
+        </header>
+        <div class="px-4 space-y-3 text-xs">
+          <div class="p-4 rounded-2xl border border-neutral-200 bg-neutral-50 space-y-1.5">
+            <div class="flex items-center gap-2.5">
+              <img src="skgb.png" alt="SKGB" class="h-9 w-auto object-contain" onerror="this.style.display='none'" />
+              <div>
+                <strong class="text-sm font-extrabold text-neutral-900 block">सब कुछ घर बैठे न्यूज़</strong>
+                <span class="text-[11px] text-neutral-500">Lead India Group संबद्ध • RNI: DELHIN/2015/64915</span>
+              </div>
+            </div>
+            <p class="text-neutral-600 pt-1">अलीगढ़ (अतरौली), आगरा व अन्य क्षेत्रों की सत्यापित खबरों का मोबाइल संस्करण।</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="report.html" class="p-3.5 rounded-2xl bg-red-600 text-white font-bold text-center">खबर भेजें →</a>
+            <a href="id.html" class="p-3.5 rounded-2xl bg-neutral-900 text-white font-bold text-center">आई-कार्ड जाँच →</a>
+            <a href="index.html" class="col-span-2 p-3 rounded-2xl border border-neutral-300 bg-white text-neutral-900 font-bold text-center">पूरा मुख्य पोर्टल खोलें</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= BOTTOM APP BAR ================= -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-30 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-4 py-2 flex items-center justify-around">
+      <button type="button" onclick="switchTab('feed')" id="navBtnFeed" class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500 text-white text-xs font-bold transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" onclick="switchTab('article')" id="navBtnArticle" class="p-2.5 rounded-full text-neutral-500 hover:bg-neutral-100 transition" aria-label="समाचार पढ़ें">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+      </button>
+
+      <button type="button" onclick="switchTab('saved')" id="navBtnSaved" class="p-2.5 rounded-full text-neutral-500 hover:bg-neutral-100 transition" aria-label="सहेजी खबरें">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </button>
+
+      <button type="button" onclick="switchTab('profile')" id="navBtnProfile" class="p-2.5 rounded-full text-neutral-500 hover:bg-neutral-100 transition" aria-label="डेस्क व जानकारी">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdHR9AimQ-7gwEVL4OKMTDVeZpkCjNvWcszgCVQyRCRCgdpXtIvtUSc5zuHQtMfeh0/exec";
+    let allApprovedNews = [];
+    let selectedArea = "ALL";
+    let selectedCategory = "ALL";
+    let currentArticleItem = null;
+    let savedIds = JSON.parse(localStorage.getItem("mn_saved_ids") || "[]");
+
+    window.addEventListener("DOMContentLoaded", () => {
+      fetchMobileNews();
+    });
+
+    function switchTab(tabName) {
+      ["feed", "article", "saved", "profile"].forEach(t => {
+        const el = document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (el) el.classList.toggle("hidden", t !== tabName);
+      });
+
+      const navIds = ["navBtnFeed", "navBtnArticle", "navBtnSaved", "navBtnProfile"];
+      navIds.forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const active = id === "navBtn" + tabName.charAt(0).toUpperCase() + tabName.slice(1);
+        btn.className = active
+          ? "flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500 text-white text-xs font-bold transition"
+          : "p-2.5 rounded-full text-neutral-500 hover:bg-neutral-100 transition";
+      });
+
+      if (tabName === "saved") renderSavedList();
+      if (tabName === "article" && !currentArticleItem && allApprovedNews.length > 0) {
+        openArticleById(allApprovedNews[0].id);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectArea(areaKey) {
+      selectedArea = areaKey;
+      document.querySelectorAll(".mn-area-chip").forEach(btn => {
+        const active = btn.getAttribute("data-mn-area") === areaKey;
+        btn.className = active
+          ? "mn-area-chip shrink-0 px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold"
+          : "mn-area-chip shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold";
+      });
+      renderFeed();
+    }
+
+    function selectCategory(catKey) {
+      selectedCategory = catKey;
+      document.querySelectorAll(".mn-cat-pill").forEach(btn => {
+        const active = btn.getAttribute("data-mn-cat") === catKey;
+        btn.className = active
+          ? "mn-cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-900 text-white text-xs font-bold"
+          : "mn-cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold";
+      });
+      renderFeed();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function extractYouTubeId(rawUrl) {
+      if (!rawUrl) return "";
+      const u = String(rawUrl).trim();
+      const m = u.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (m && m[1]) return m[1];
+      if (/^[A-Za-z0-9_-]{11}$/.test(u)) return u;
+      return "";
+    }
+
+    function formatShortArea(item) {
+      const p = String(item.panchayat || "").trim();
+      const b = String(item.block || "").trim();
+      const d = String(item.district || "").trim();
+      if (/^atrauli$/i.test(b) || b === "अतरौली") return p && p !== b ? `${p}, अतरौली` : "अतरौली, Aligarh";
+      if (d && /^agra$/i.test(d)) return p ? `${p}, Agra` : (b ? `${b}, Agra` : "Agra");
+      return p || b || d || "क्षेत्रीय";
+    }
+
+    function formatShortDate(rawVal) {
+      if (!rawVal) return "";
+      const s = String(rawVal).trim();
+      const m = s.match(/(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})/);
+      return m ? m[1] : s.slice(0, 10);
+    }
+
+    function fetchMobileNews() {
+      const cb = "mnNewsCb_" + Date.now();
+      window[cb] = function(res) {
+        delete window[cb];
+        const old = document.getElementById("jsonp_mn_news");
+        if (old) old.remove();
+        allApprovedNews = (res && res.news) ? res.news : [];
+        renderFeed();
+      };
+      const s = document.createElement("script");
+      s.id = "jsonp_mn_news";
+      s.src = `${SCRIPT_URL}?action=getApprovedNews&callback=${cb}`;
+      document.body.appendChild(s);
+    }
+
+    function getFilteredList() {
+      return allApprovedNews.filter(item => {
+        const comb = `${item.district || ""} ${item.tahsil || ""} ${item.block || ""} ${item.panchayat || ""}`.toLowerCase();
+        let areaOk = true;
+        if (selectedArea === "Aligarh") areaOk = comb.includes("aligarh") || comb.includes("अलीगढ़") || comb.includes("atrauli") || comb.includes("अतरौली") || comb.includes("bijauli") || comb.includes("gangiri");
+        else if (selectedArea === "Agra") areaOk = comb.includes("agra") || comb.includes("आगरा");
+        else if (selectedArea === "Bijauli") areaOk = comb.includes("bijauli") || comb.includes("बिजौली");
+        else if (selectedArea === "Gangiri") areaOk = comb.includes("gangiri") || comb.includes("गंगीरी");
+
+        let catOk = true;
+        if (selectedCategory !== "ALL") {
+          catOk = String(item.category || "").includes(selectedCategory);
+        }
+        return areaOk && catOk;
+      });
+    }
+
+    function renderFeed() {
+      const list = getFilteredList();
+      const countEl = document.getElementById("newsCountLabel");
+      if (countEl) countEl.textContent = `${list.length} खबरें`;
+
+      const featBox = document.getElementById("breakingFeaturedBox");
+      const recBox = document.getElementById("recommendNewsList");
+
+      if (list.length === 0) {
+        featBox.innerHTML = `<div class="p-6 text-center text-xs text-neutral-300">इस फ़िल्टर में अभी कोई खबर नहीं है।</div>`;
+        recBox.innerHTML = `<div class="p-6 rounded-2xl border border-neutral-200 text-center text-xs text-neutral-500">शीट से नई खबर अप्रूव होते ही यहाँ दिखेगी।</div>`;
+        return;
+      }
+
+      const topItem = list[0];
+      const topVid = extractYouTubeId(topItem.youtubeUrl || topItem.videoUrl || topItem.ytUrl || "");
+
+      featBox.innerHTML = `
+        <div class="relative h-48 bg-neutral-900 cursor-pointer" onclick="openArticleById('${escapeHtml(topItem.id)}')">
+          ${topItem.photoUrl
+            ? `<img src="${escapeHtml(topItem.photoUrl)}" alt="${escapeHtml(topItem.headline)}" class="w-full h-full object-cover opacity-85" />`
+            : `<div class="w-full h-full bg-neutral-800"></div>`
+          }
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+          <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">
+            ${topVid ? "▶ Video" : "Breaking"}
+          </span>
+          <div class="absolute bottom-3 left-3.5 right-3.5 space-y-1">
+            <h3 class="text-sm font-extrabold text-white leading-snug line-clamp-2">
+              ${escapeHtml(topItem.headline)}
+            </h3>
+            <div class="flex items-center justify-between text-[10px] text-neutral-200">
+              <span>सब कुछ घर बैठे न्यूज़ • ${escapeHtml(formatShortArea(topItem))}</span>
+              <span>${escapeHtml(formatShortDate(topItem.dateTime))}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const restList = list.slice(1);
+      const itemsToRender = restList.length > 0 ? restList : list;
+
+      recBox.innerHTML = itemsToRender.map(item => {
+        const vidId = extractYouTubeId(item.youtubeUrl || item.videoUrl || item.ytUrl || "");
+        const isSaved = savedIds.includes(String(item.id));
+        return `
+          <div class="p-3 rounded-2xl border border-neutral-200/90 bg-white flex items-center gap-3 hover:border-neutral-300 transition">
+            <div class="w-20 h-20 rounded-xl overflow-hidden bg-neutral-100 shrink-0 relative cursor-pointer" onclick="openArticleById('${escapeHtml(item.id)}')">
+              ${item.photoUrl
+                ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover" />`
+                : `<div class="w-full h-full flex items-center justify-center text-[10px] font-bold text-neutral-400">SKGB</div>`
+              }
+              ${vidId
+                ? `<span class="absolute inset-0 flex items-center justify-center bg-black/20">
+                     <span class="w-7 h-7 rounded-full bg-black/65 border border-white/80 flex items-center justify-center text-white text-[10px]">▶</span>
+                   </span>`
+                : ``
+              }
+            </div>
+
+            <div class="flex-1 min-w-0 space-y-1 cursor-pointer" onclick="openArticleById('${escapeHtml(item.id)}')">
+              <span class="text-[10px] font-bold text-emerald-600 block truncate">${escapeHtml(item.category || "समाचार")}</span>
+              <h4 class="text-xs font-extrabold text-neutral-900 leading-snug line-clamp-2">${escapeHtml(item.headline)}</h4>
+              <div class="flex items-center justify-between text-[10px] text-neutral-400 pt-0.5">
+                <span class="truncate">${escapeHtml(formatShortArea(item))}</span>
+                <span>${escapeHtml(formatShortDate(item.dateTime))}</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="toggleSaveItem('${escapeHtml(item.id)}')" aria-label="सहेजें" class="p-1.5 text-neutral-400 hover:text-red-500 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isSaved ? "#EF4444" : "none"}" stroke="${isSaved ? "#EF4444" : "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openArticleById(newsId) {
+      const found = allApprovedNews.find(n => String(n.id) === String(newsId));
+      if (!found) return;
+      currentArticleItem = found;
+      const vidId = extractYouTubeId(found.youtubeUrl || found.videoUrl || found.ytUrl || "");
+      const isSaved = savedIds.includes(String(found.id));
+
+      document.getElementById("readerContent").innerHTML = `
+        <div class="space-y-1.5 pt-1">
+          <h2 class="text-lg font-extrabold text-neutral-900 leading-snug">${escapeHtml(found.headline)}</h2>
+          <div class="text-[11px] text-neutral-500 font-medium">
+            सब कुछ घर बैठे न्यूज़ • ${escapeHtml(formatShortArea(found))} • ${escapeHtml(formatShortDate(found.dateTime))}
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100">
+          ${vidId
+            ? `<div class="w-full aspect-video bg-black">
+                 <iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(vidId)}?rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+               </div>`
+            : (found.photoUrl
+                ? `<img src="${escapeHtml(found.photoUrl)}" alt="${escapeHtml(found.headline)}" class="w-full max-h-64 object-cover block" />`
+                : ``)
+          }
+        </div>
+
+        <div class="flex items-center justify-between py-2 border-y border-neutral-100">
+          <div class="flex items-center gap-2.5">
+            <img src="skgb.png" alt="SKGB" class="w-8 h-8 rounded-full object-contain border border-neutral-200 p-0.5" onerror="this.style.display='none'" />
+            <div>
+              <div class="text-xs font-extrabold text-neutral-900">${escapeHtml(found.reporterName || "संवाददाता")}</div>
+              <div class="text-[10px] text-neutral-400">${escapeHtml(found.category || "क्षेत्रीय समाचार")}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleSaveItem('${escapeHtml(found.id)}'); openArticleById('${escapeHtml(found.id)}');" class="px-3 py-1.5 rounded-full border border-neutral-200 text-[11px] font-bold text-neutral-700">
+              ${isSaved ? "♥ Saved" : "♡ Save"}
+            </button>
+            <button type="button" onclick="shareCurrentArticle()" class="px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold">
+              Share
+            </button>
+          </div>
+        </div>
+
+        <div class="text-xs sm:text-sm text-neutral-800 leading-relaxed whitespace-pre-line">
+          ${escapeHtml(found.body)}
+        </div>
+      `;
+
+      switchTab("article");
+    }
+
+    function toggleSaveItem(newsId) {
+      const idStr = String(newsId);
+      if (savedIds.includes(idStr)) {
+        savedIds = savedIds.filter(x => x !== idStr);
+      } else {
+        savedIds.push(idStr);
+      }
+      localStorage.setItem("mn_saved_ids", JSON.stringify(savedIds));
+      renderFeed();
+    }
+
+    function renderSavedList() {
+      const box = document.getElementById("savedNewsList");
+      const items = allApprovedNews.filter(n => savedIds.includes(String(n.id)));
+      if (items.length === 0) {
+        box.innerHTML = `<div class="p-6 rounded-2xl border border-neutral-200 text-center text-xs text-neutral-500">अभी कोई खबर सेव नहीं की गई है।</div>`;
+        return;
+      }
+      box.innerHTML = items.map(item => `
+        <div class="p-3 rounded-2xl border border-neutral-200 bg-white flex items-center justify-between gap-3 cursor-pointer" onclick="openArticleById('${escapeHtml(item.id)}')">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold text-emerald-600 block">${escapeHtml(formatShortArea(item))}</span>
+            <h4 class="text-xs font-extrabold text-neutral-900 line-clamp-2">${escapeHtml(item.headline)}</h4>
+          </div>
+          <span class="text-xs text-neutral-400">→</span>
+        </div>
+      `).join("");
+    }
+
+    function shareCurrentArticle() {
+      if (!currentArticleItem) return;
+      const url = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "news.html")}?id=${encodeURIComponent(currentArticleItem.id || "")}`;
+      const txt = `*${currentArticleItem.headline}*\n${formatShortArea(currentArticleItem)}\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
+    }
+  </script>
+</body>
+</html>

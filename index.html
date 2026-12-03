@@ -35,12 +35,12 @@
     }
     @media (min-width: 640px) {
       .angled-red-nav {
-        background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 36%, var(--ref-red) 36.2%, var(--ref-red) 100%);
+        background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 42%, var(--ref-red) 42.2%, var(--ref-red) 100%);
       }
     }
     @media (min-width: 1024px) {
       .angled-red-nav {
-        background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 28%, var(--ref-red) 28.2%, var(--ref-red) 100%);
+        background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 34%, var(--ref-red) 34.2%, var(--ref-red) 100%);
       }
     }
     /* लाल टिकर में बाएँ सफ़ेद बॉक्स का तिरछा कट */
@@ -103,8 +103,17 @@
         </a>
       </div>
 
-      <!-- दायाँ लाल हिस्सा: टॉप राइट 3-लाइन मेनू -->
-      <div class="flex items-center justify-end shrink-0">
+      <!-- दायाँ लाल हिस्सा: डेस्कटॉप त्वरित लिंक + टॉप राइट 3-लाइन मेनू -->
+      <div class="flex items-center justify-end gap-2 sm:gap-3 shrink-0">
+        <a href="#join-section" class="hidden md:inline-flex items-center px-3 py-1.5 bg-white text-neutral-900 hover:bg-neutral-100 text-xs font-bold transition">
+          सहयोगी बनें
+        </a>
+        <a href="report.html" class="hidden lg:inline-flex items-center px-3 py-1.5 bg-neutral-950 hover:bg-black text-white text-xs font-semibold transition">
+          खबर भेजें
+        </a>
+        <a href="id.html" class="hidden lg:inline-flex items-center px-3 py-1.5 bg-black/25 hover:bg-black/40 text-white border border-white/25 text-xs font-semibold transition">
+          आई-कार्ड
+        </a>
         <button type="button" id="menuToggleBtn" onclick="openMobileDrawer(event)" aria-label="मेनू" class="p-1.5 text-white hover:opacity-80 transition cursor-pointer focus:outline-none">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
@@ -141,11 +150,15 @@
         </div>
 
         <div class="space-y-1.5 text-xs font-semibold">
-          <a href="report.html" class="flex items-center justify-between px-3 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold transition">
+          <a href="#join-section" onclick="closeMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold transition">
+            <span>सहयोगी बनें</span>
+            <span>→</span>
+          </a>
+          <a href="report.html" class="flex items-center justify-between px-3 py-2.5 bg-white/12 hover:bg-white/20 text-white font-bold transition">
             <span>खबर भेजें</span>
             <span>→</span>
           </a>
-          <a href="id.html" class="flex items-center justify-between px-3 py-2.5 bg-white/10 hover:bg-white/15 text-white transition">
+          <a href="id.html" class="flex items-center justify-between px-3 py-2.5 bg-white/12 hover:bg-white/20 text-white font-bold transition">
             <span>आई-कार्ड</span>
             <span>→</span>
           </a>
@@ -154,10 +167,10 @@
         <div class="space-y-1 pt-2 border-t border-white/10 text-xs">
           <div class="text-[10px] uppercase tracking-wider text-neutral-400 px-2 pb-1">क्षेत्र अनुसार खबरें</div>
           <button type="button" onclick="setAreaFilter('ALL'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">सभी खबरें</button>
-          <button type="button" onclick="setAreaFilter('Atrauli'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">अतरौली (अलीगढ़)</button>
+          <button type="button" onclick="setAreaFilter('Aligarh'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">अलीगढ़ (अतरौली)</button>
+          <button type="button" onclick="setAreaFilter('Agra'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">आगरा (सभी तहसीलें)</button>
           <button type="button" onclick="setAreaFilter('Bijauli'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">बिजौली</button>
           <button type="button" onclick="setAreaFilter('Gangiri'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">गंगीरी</button>
-          <button type="button" onclick="setAreaFilter('Agra'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">आगरा</button>
           <button type="button" onclick="setAreaFilter('Other'); closeMobileDrawer();" class="w-full text-left px-3 py-2 text-neutral-200 hover:bg-white/10 transition">अन्य क्षेत्र</button>
         </div>
 
@@ -166,7 +179,6 @@
           <a href="#news-desk-section" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">ताज़ा ख़बरें</a>
           <a href="#pillars-section" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">सहभागिता के 3 स्तंभ</a>
           <a href="#legal-credentials" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">वैधानिक मान्यता</a>
-          <a href="#join-section" onclick="closeMobileDrawer()" class="block px-3 py-1.5 text-neutral-300 hover:bg-white/10 transition">निःशुल्क जुड़ें</a>
         </div>
       </div>
 
@@ -292,10 +304,10 @@
     <div class="hidden md:flex bg-white border border-neutral-200 px-4 py-2.5 flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button onclick="setAreaFilter('ALL')" data-area="ALL" class="area-pill px-3 py-1 text-xs font-bold bg-neutral-900 text-white shrink-0">सभी खबरें</button>
-        <button onclick="setAreaFilter('Atrauli')" data-area="Atrauli" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">अतरौली</button>
+        <button onclick="setAreaFilter('Aligarh')" data-area="Aligarh" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">अलीगढ़ (अतरौली)</button>
+        <button onclick="setAreaFilter('Agra')" data-area="Agra" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">आगरा</button>
         <button onclick="setAreaFilter('Bijauli')" data-area="Bijauli" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">बिजौली</button>
         <button onclick="setAreaFilter('Gangiri')" data-area="Gangiri" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">गंगीरी</button>
-        <button onclick="setAreaFilter('Agra')" data-area="Agra" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">आगरा</button>
         <button onclick="setAreaFilter('Other')" data-area="Other" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">अन्य क्षेत्र</button>
       </div>
 
@@ -568,15 +580,15 @@
       </div>
     </section>
 
-    <!-- ================= 8. नेटवर्क पंजीकरण फॉर्म व शिकायत निवारण ================= -->
+    <!-- ================= 8. सहयोगी बनें (नेटवर्क पंजीकरण फॉर्म: ज़िला → तहसील → ब्लॉक → ग्राम पंचायत) ================= -->
     <section id="join-section" class="ref-card rounded-none p-6 sm:p-8 max-w-2xl mx-auto">
       <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-neutral-200">
         <div class="flex items-center gap-3.5">
           <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="w-11 h-11 object-contain shrink-0 border border-neutral-200 p-1" onerror="this.style.display='none'" />
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600 block">त्वरित पंजीकरण</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">नेटवर्क पंजीकरण फॉर्म</h2>
-            <p class="text-xs text-neutral-500 mt-0.5">स्वच्छ छवि व सत्यनिष्ठा रखने वाले नागरिक निःशुल्क जुड़ें</p>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600 block">सहयोगी बनें • 100% निःशुल्क</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">सहयोगी बनें (पंजीकरण फॉर्म)</h2>
+            <p class="text-xs text-neutral-500 mt-0.5">अलीगढ़, आगरा तथा पूरे भारत के नागरिक निःशुल्क जुड़ें</p>
           </div>
         </div>
         <img src="leadindia.png" alt="Lead India" class="h-8 w-auto object-contain hidden sm:block" onerror="this.style.display='none'" />
@@ -606,25 +618,55 @@
           </select>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+        <!-- पदानुक्रम चयन: 1. ज़िला -> 2. तहसील -> 3. ब्लॉक -> 4. ग्राम पंचायत -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
           <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">तहसील / ज़िला क्षेत्र</label>
-            <input type="text" id="regTehsil" value="अतरौली, अलीगढ़" placeholder="जैसे: अतरौली, अलीगढ़, आगरा..."
-              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-800 focus:outline-none focus:border-neutral-900" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">विकास खंड / क्षेत्र (Block) *</label>
-            <select id="regBlock" required onchange="populatePanchayats()"
-              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:border-neutral-900">
-              <option value="">— ब्लॉक / क्षेत्र चुनें —</option>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">1. ज़िला चुनें (District) *</label>
+            <select id="regDistrict" required onchange="onDistrictChange()"
+              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-semibold text-neutral-900 focus:outline-none focus:border-neutral-900">
+              <option value="">— ज़िला चुनें —</option>
+              <option value="Aligarh">अलीगढ़ (Aligarh)</option>
+              <option value="Agra">आगरा (Agra)</option>
+              <option value="Other">अन्य ज़िला / राज्य (All India)</option>
             </select>
           </div>
+
           <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">ग्राम पंचायत / इकाई *</label>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">2. तहसील चुनें (Tahsil) *</label>
+            <select id="regTahsilSelect" required onchange="onTahsilChange()"
+              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
+              <option value="">— पहले ज़िला चुनें —</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">3. विकास खंड (Block) *</label>
+            <select id="regBlock" required onchange="onBlockChange()"
+              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
+              <option value="">— पहले तहसील चुनें —</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">4. ग्राम पंचायत / क्षेत्र *</label>
             <select id="regPanchayat" required
-              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium focus:outline-none focus:border-neutral-900">
-              <option value="">— पहले ब्लॉक / क्षेत्र चुनें —</option>
+              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
+              <option value="">— पहले ब्लॉक चुनें —</option>
             </select>
+          </div>
+        </div>
+
+        <!-- पूरे भारत / अन्य ज़िले के लिए कस्टम विवरण बॉक्स (जब 'Other' चुना जाए) -->
+        <div id="customIndiaLocationBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3.5 bg-neutral-50 border border-neutral-200">
+          <div>
+            <label class="block text-[11px] font-bold text-neutral-800 mb-1">राज्य व ज़िले का नाम लिखें *</label>
+            <input type="text" id="customDistrictInput" placeholder="जैसे: बुलंदशहर, मथुरा, हाथरस, दिल्ली..."
+              class="w-full px-3 py-2 bg-white border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-neutral-800 mb-1">तहसील / ब्लॉक / ग्राम पंचायत लिखें *</label>
+            <input type="text" id="customPanchayatInput" placeholder="अपनी तहसील, ब्लॉक व ग्राम पंचायत लिखें"
+              class="w-full px-3 py-2 bg-white border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900" />
           </div>
         </div>
 
@@ -637,7 +679,7 @@
 
         <button type="submit" id="regSubmitBtn"
           class="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
-          आवेदन सुरक्षित दर्ज करें →
+          सहयोगी के रूप में आवेदन दर्ज करें →
         </button>
       </form>
       <div id="regFeedback" class="hidden mt-4"></div>
@@ -732,7 +774,7 @@
   </footer>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0J7GrsmXcCyAj8gQnSxAYg_PXMcmhN_r_gj-lXeYV55_GIlt9yrtzHxbUDT5xKQ7c/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdHR9AimQ-7gwEVL4OKMTDVeZpkCjNvWcszgCVQyRCRCgdpXtIvtUSc5zuHQtMfeh0/exec";
     let PANCHAYAT_DATA = {};
     const CUSTOM_BRAND_STRIP_URI = "brand-strip.jpg";
 
@@ -862,39 +904,16 @@
       return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
     }
 
-    function renderBlockOptions(dataObj) {
-      PANCHAYAT_DATA = (dataObj && typeof dataObj === "object") ? dataObj : {};
-      const blockSel = document.getElementById("regBlock");
-      blockSel.innerHTML = `<option value="">— ब्लॉक / क्षेत्र चुनें —</option>`;
-      Object.keys(PANCHAYAT_DATA).forEach(blk => {
-        const opt = document.createElement("option");
-        opt.value = blk;
-        opt.textContent = blk;
-        blockSel.appendChild(opt);
-      });
-      if (!PANCHAYAT_DATA["Agra"]) {
-        const agraOpt = document.createElement("option");
-        agraOpt.value = "Agra";
-        agraOpt.textContent = "आगरा (Agra)";
-        blockSel.appendChild(agraOpt);
-      }
-      if (!PANCHAYAT_DATA["Other"]) {
-        const otherOpt = document.createElement("option");
-        otherOpt.value = "Other";
-        otherOpt.textContent = "अन्य क्षेत्र / ज़िला (Other)";
-        blockSel.appendChild(otherOpt);
-      }
-    }
+    let LOCATION_HIERARCHY = {"Aligarh": {"Atrauli": {"Atrauli": ["Ahamadpura", "Alampur Kayasthan", "Bahadurpur Tabyu", "Baharabud", "Baija", "Baimbirpur", "Barhauli", "Bhavigavh", "Bhojpur Ta Lohgarh", "Bidhipur", "Birner", "Chakathal", "Chalaipur", "Chandaula Sujanpur", "Chandauli Buzurg", "Chapauta", "Chaumuhen", "Chaupur Hauj", "Dadar Alupura", "Daud Garhi", "Dhurra Khas Urf Premnagar", "Fazalpur", "Gahtauli Nirmal", "Ganeshpur Govindpur", "Ganiyavali", "Gaon Khera", "Gazipur", "Gijrauli", "Govali", "Haibatpur", "Harbanshpux", "Izzatpur", "Jakhaira", "Jamal Garhi", "Jamanpur", "Jamuna", "Jirauli Dhoom Singh", "Jujharka", "Kadauli", "Kakethal", "Kalyanpur Rani", "Kanakpur", "Kasimpur Gadaipur", "Kazimabad", "Khairabad", "Khanpur Khitauli", "Khedia Bahadur Garhi", "Khedia Rafaytpur", "Khedia Ta Lohgarh", "Kherha Kalyanpur Bhagirathpur", "Kirthala", "Korah Raghupura", "Kunjalpur", "Kunvarpur", "Lohgarh", "Madhupur", "Mahgavan", "Malahpur", "Meer Garhi", "Mohsanpur", "Muhamedpur Badhera", "Nagla Harji", "Nahal", "Narona Akapur", "Nathpur", "Nauari", "Oreni Dalpatpur", "Pahar Garhi", "Panhara Abdulapur", "Panihara", "Pendra", "Pilkhuni", "Raipur Dalpatpur", "Raipur Munzapta", "Rajatau Seupur", "Rajmargpur", "Sahnaul", "Salarpur", "Shekhupur", "Sherpur", "Simthala", "Sindhauli", "Surajpur", "Suratgarh", "Tehara", "Usmanpur"], "Bijauli": ["Alipur Sesai", "Ata", "Bahona Kotra", "Banupura", "Barhauli", "Barhepura", "Barhsara", "Beelpura", "Bhamauri Khurd", "Bhamsoli Hussainpur", "Bhikanpur", "Bijauli", "Bisanpur Bahanpur", "Bulapur", "Chadzulva Govardhanpur", "Chhaugawan", "Dado", "Dari Alawlpur", "Data Choli Buzurg", "Data Choli Khurd", "Dhurra Todarpur", "Dinapur", "Dudhma", "Ganeshpur Tanah", "Gopalpur", "Haivatpur Kotra", "Hamidpur", "Haranpur Kala", "Hardoi", "Harnot Bhojpur", "Hussainpur Shahjadpur", "Kakrali", "Kalyan Nagar", "Kanchanpur", "Kasimpur Khushipur", "Kasimpur Nagri", "Khadawa", "Khiriri Mastipur", "Lahasiki", "Lehra Salempur", "Mandpur", "Maupur Bhaipur", "Muzaffara", "Nagalyia Jahar", "Nagla Aliya", "Narupura Katka", "Palimukimpur", "Pidhaul Mahmodpur", "Pipli", "Pyavali", "Raipur Khas", "Rajgaon", "Ram Nagar", "Rampur Chandiyana", "Ranmochna", "Rasaini", "Saifpur", "Sankra", "Shamaspur", "Shekhupur Satkuna", "Sihani Faridpur", "Sindhauli Khurd", "Singhpur Himmatpur", "Sirsa", "Taraichi", "Tevathu", "Tochhi", "Todar Pur"], "Gangiri": ["Abhaypur Bahlolpur", "Ajmaindher", "Allahdadpur", "Alampur Fatehpur", "Alampur Rani", "Arni", "Bahadurpur Rachoi", "Baikala", "Baikhuvd", "Bajidpur", "Barauli", "Berla", "Bhamori Buzurg", "Bhay", "Bhonai", "Bhuria Majra Rampur", "Bilauna Chitrasi", "Bisora", "Bonal", "Budhari Buzurg", "Burhagaon", "Chhabilpur", "Chharra Rafatpur", "Chitkura", "Datavali", "Dhansari", "Dorai", "Galibpur", "Gangiri", "Habibpur", "Hasanpur", "Hidramai", "Hussainpur Dehmafi", "Ijjathal", "Jirauli", "Kaka Begpur", "Kanaubi", "Kaser", "Kasimpur", "Khersa", "Madzpur", "Majhaula", "Makhdum Nagar", "Malsai", "Manlana Ummedpur", "Maupur Bahadurpur", "Mohkampur Pithan", "Mudhall", "Muniya Mazra Kaser", "Nabivpur", "Nah", "Naugavan", "Nausha", "Ninamai Ojipur", "Paheripur", "Paindra Nawabpur", "Paraura", "Phusavali", "Piploi", "Puraini Ismailpur", "Rahmapur", "Rajmau", "Rampur Mazra Bhuriya", "Rukhala", "Salgavan", "Samena Tatarpur", "Satarapur", "Shadipur Kamrua", "Shahjahanbad", "Shahjahanpur Vaijana", "Sidhauli Kalan", "Sihavali", "Sikarna", "Sirauli", "Sunhara", "Sunpehar Edalpur", "Tandauli", "Tikari", "Tikta", "Uttra"]}}, "Agra": {"Agra": {"Akola": ["Abhaypura", "Akhbai", "Akola", "Bain Khera", "Balhera", "Baman", "Baroda Sadar", "Basai Bobla", "Basaia Raimol", "Basarai Chahar", "Basia Jotiraj", "Chainkora", "Davli", "Gahara Kalan", "Gahara Khurd", "Gamari", "Ikram Nagar", "Jain Gara", "Jarua Katra", "Karahara", "Khera Bhagor", "Kheria", "Lalau", "Malpura", "Maniyan", "Mankenda", "Nagla Sikarwar", "Nahchani", "Pinani Ramnagar", "Salemabad", "Siroli", "Ujarai", "Bagha Soniga", "Dhanauli", "Jitora", "Sagunapur", "Naraul", "Khal"], "Barauli Ahir": ["Akbarpur", "Bad", "Bagda", "Bahenta", "Bamrauli Katara", "Barauli Ahir", "Barauli Gujar", "Bhandai", "Bijhamai", "Bilahani", "Bisarna", "Bishara Kalan", "Bishari Bhand", "Budhana Mustkil", "Budhera", "Chamrauli", "Deori", "Digner", "Etmadpur Madra", "Gangraua", "Gutla", "Hingot Kheria", "Ikthar", "Itaura", "Kaboolpur", "Kahrai", "Kakrari", "Kakua", "Kalal Kheria", "Kalika Nagla", "Karmana Mustkil", "Kaulakha", "Kuan Khera", "Kundol", "Kuthawati", "Lakavali", "Lodhai", "Mahua Khera", "Mehra Naharganj", "Nadauta", "Nainana-brahman", "Naubari", "Pachgain Khera", "Pawawali", "Rajrai", "Rohta", "Saimari", "Salemabad", "Samogar Mustkil", "Shyamo", "Tanora Nurpur Mustkil", "Tora", "Nainana Jat", "Islampur", "Ghamota", "Mayapur", "Bajhera", "Sarbatpura", "Bhahai"], "Bichpuri": ["Angoothi", "Artauni", "Bamrauli Ahir", "Barara", "Bichpuri", "Chauhatna", "Dehtora", "Deoretha", "Garhsani", "Jaupura", "Kalwari", "Khallauwa", "Khaspur Mustkil", "Lakhanpur", "Laramada", "Manghatai", "Midhakur", "Mohammadpur", "Patholi", "Sadarban", "Sahara", "Sucheta", "Sunari", "Swami Mustkil", "Tapara", "Baipur Mustkil", "Jakhoda", "Sutendi", "Nanpur", "Azizpur"]}, "Etmadpur": {"Etmadpur": ["Agwar Khas", "Aharan", "Amanabad", "Arela", "Bahrampur", "Barhan", "Benai Kalan", "Bhikanpur Bakarpur", "Biruni", "Chaoli", "Chirhauli", "Chuharpur", "Dharera", "Garhibachchi", "Jampur", "Kheri Aru", "Kurgawan Khokar", "Lakhna Mai", "Mitaoli", "Mukhwar", "Murthar Alipur", "Nagla Bari", "Nagla Beal", "Nagla Mani", "Nagla Pachauri", "Nagla Sarup", "Nagla Tulsi", "Nayabans", "Nawal Pur", "Saifuddinpur", "Sarai Jairam", "Sawai", "Siktara", "Sujanpur", "Surehra (must.)", "Tamachgarh", "Tehu", "Yusufpur", "Rasulpur", "Jamalnagar Bhains", "Biharipur", "Mohisinabad", "Kharkana", "Nagla Gola", "Nagala Mahasingh", "Sataul", "Nagla Sirj"], "Khandauli": ["Anwal Khera", "Bailoth", "Baman", "Bandhanu", "Bhagupur", "Chaugan", "Chaukra", "Dhaurra", "Dhorau", "Gijauli Mustkil", "Gurha", "Hasanpur", "Hazipur", "Khanda", "Khandauli", "Khandia", "Kuberpur", "Malupur", "Mundi Jahangirpur", "Nadau", "Naharra", "Nekpur", "Pant Khara", "Pesai", "Poiya", "Rahan Kalan", "Raipur", "Ramnagar Khandauli", "Roopdhandu", "Sarai Day Ruppa", "Semra", "Seora", "Sherkhan", "Sorai", "Ujrai", "Uncha Agarpur", "Usmanpur", "Kheriya Khandauli", "Rahan Khudra", "Gadpura", "Parihar"]}, "Kiraoli": {"Achhnera": ["Abhaudopura", "Akabara", "Ardaya", "Arrua Khas", "Arsena", "Atus", "Babrod", "Barauli", "Bastai", "Bhilawati", "Biara", "Bidhapur", "Chhae Pokhar", "Dhanoli", "Fatehpura", "Gadi Candarman", "Garhima", "Gobra", "Gopau", "Hansela", "Janutha", "Jharoti", "Kachaura", "Kathawari", "Kharbai", "Khera Bakanda", "Khera Sadhan", "Kitham", "Kukathala", "Loh Karera", "Mahuar", "Mai", "Mangarol Gujar", "Mangaroli Jat", "Mangura", "Mubarikpur", "Muranda", "Nagar", "Nagla Arua", "Panwari", "Puramana", "Raibha", "Raipura Ahir", "Runkata", "Sahai", "Sakatpur", "Sandhan", "Sehta", "Singma", "Anganpur", "Basaia Rajput", "Bhandiri"], "Fatehpur Sikri": ["Arhera", "Aulenda", "Badanpur", "Banpur", "Baseri Kazi", "Bharhkol", "Bho Pur", "Chauma Shahpur", "Churiyari", "Dabar", "Daudpur", "Daultabad", "Deonari", "Deorentha", "Didhwar", "Doora", "Dulhara", "Gothara", "Gurki Mandi", "Jahanpur", "Jajauli", "Jajau", "Jautana", "Karahi", "Khera Jat", "Korai", "Mahdav", "Mai Bujurg", "Malikpur", "Mandi Mirza Khan", "Mandoli", "Nagla Baharwati", "Nagla Mangoli", "Nagla Sarai", "Ninbaya", "Pali Kiraoli", "Patsal", "Rasulpur Kiraoli", "Rojauli", "Sahanpur", "Samara", "Santha", "Sarsa", "Sika Rauda", "Sikri Hissa IV", "Singarpur", "Sirauli", "Sonothi", "Tajpur Nagariya", "Teekri", "Tehra Rawat", "Undera", "Badrauli", "Gujarpura", "Surothi", "Nurpur"]}, "Kheragarh": {"Jagner": ["Baghour", "Bamnai Kalan", "Bargawan Buzurg", "Barigwama Khurd", "Basai Jagner", "Bazidpur", "Bhara", "Bidhouli Jagner", "Chandsora", "Dahgawan", "Dhanina", "Ghaskata", "Gugawand", "Meoli", "Nagla Kasimpur", "Nagla Virbhan", "Nauni", "Nayagaon", "Nimena", "Pipretha", "Richhoha", "Sarendhi", "Singaicha", "Singrawali", "Soni Khera", "Tantpur", "Udena", "Jalalpur", "Chachond", "Garhi Karimpur", "Kathumari", "Bhawanpura"], "Kheragarh": ["Ata", "Aurangpur", "Ayela", "Bakalpur", "Basai Kheragarh", "Beesalpur", "Beri Chahar", "Bhaker", "Bhenson", "Bidhauli Kheragarh", "Bishrampur", "Burhera", "Cheet", "Dankasa", "Digrauta", "Dungarwala", "Ghusiana", "Gorau", "Kagarol", "Khanpur", "Kulhara", "Lakhanpura", "Lalpur", "Mahua Khera", "Nagla Duleh Khan", "Pahadi Kalan", "Rasulpur", "Rithori", "Salahnagar Barbar", "Sarenda", "Sitouli", "Soun", "Untgiri", "Danda", "Roodhau", "Bhilawali"], "Saiyan": ["Basai Kalan", "Biraharu", "Birai", "Bisahara", "Brithala", "Chitapur", "Garsan", "Goharra", "Hironda", "Iradat Nagar", "Jajau", "Jonai", "Khedia", "Kukawar", "Ladukhera", "Lahchora", "Mahao", "Mahdewa", "Mihawa", "Mukhrai", "Murkia", "Nadim", "Nagla Inami", "Nagla Mohare", "Pachmori", "Panota", "Pusenta", "Raghupura", "Rahalai", "Rajpura", "Saiyan", "Siarmau", "Sikandar Pur", "Silokhar", "Sonra", "Taharpur", "Tehra", "Thapenra", "Sherpur", "Darki", "Shahpur Nadim", "Mohanpur", "Mangalpur Bantara", "Bhidavali"]}, "Fatehabad": {"Fatehabad": ["Aie", "Bamrauli", "Barna", "Basai", "Begampur", "Bhalokhara", "Bharapur", "Bhikanpur", "Bichola", "Biloni", "Bilpura", "Chamrauli", "Dhimsiri", "Garhi Udairaj", "Gari Daryab", "Gubrauth", "Himayunpur Edoin", "Humayonpur Gujar", "Jagraj Pura", "Jarari", "Jatpura", "Kalayan Pur", "Kanharpura", "Khandar", "Maharajpur", "Mahra Chaudhri", "Maraina", "Mewali Kalan", "Mewali Khurd", "Mithpura", "Mohammadpur", "Murawal", "Musepura", "Mutawai", "Nagar", "Nagar Chand", "Nagariya", "Nagla Haji", "Nagla Mawai", "Nibohra", "Nichakhera", "Paliya", "Paroli Sikarwar", "Penti Khera", "Pratap Pura", "Ramgarh", "Rampura", "Ran Pura", "Rasulpur", "Rihauli", "Ruppur", "Salempur Ghankar", "Salempur Muria", "Sankuri Kalan", "Sarangpur", "Shahved", "Sikrara", "Swara", "Tarauli Gujar", "Tiwaha", "Wazidpur", "Arrji Paliya", "Bihari", "Ujhaoli", "Koomppura", "Sankuri Khurd", "Silauli", "Fatehabad Rural", "Behri", "Dhaurra"], "Shamsabad": ["Bakalpur", "Banguri", "Barobara Kalan", "Barobara Khurd", "Bhanpura", "Bisauri Gaurwa", "Chitaura", "Dabari", "Dhanaula Kalan", "Dauki", "Etmadpur Ajnera", "Gubrari", "Gurha", "Himayunpur Rohai", "Hirner Nawadakhera", "Inayatpur", "Isauli", "Jarauli", "Karaudhna", "Kolara Kalan", "Kolara Khurd", "Kolari", "Kurra Chitterpur", "Lahar Patti", "Lahara", "Lakhurani", "Lohari", "Loheta", "Maharampur", "Mirpur", "Mubarikpur", "Mutnai", "Muzaffarpur", "Nagla Bhikki", "Nagla Dhir", "Nagla Patam", "Patti Shaikhupur", "Pauser", "Phulpur", "Qutubpur Rohai", "Rohai Khas", "Sewala Gorawa", "Shahpur Toola", "Siktara", "Singaicha", "Sudhrai", "Thana Shankar Dwari", "Thap Khargh", "Thap Mahadwari", "Therai", "Tondra", "Uncha", "Usara Gadi", "Shekhupur", "Gadoli Kalan", "Surajpura", "Tor", "Sewla Ahir", "Gooharpur"]}, "Bah": {"Bah": ["Abhaypura", "Badous", "Bamroli", "Basoni", "Bateshwar", "Bhadroli", "Bichoula", "Bitholi", "Chamraua", "Changoli", "Chousingi", "Derak", "Dodapura", "Emanpura", "Gonsili", "Gopal Pura", "Gungawali", "Hingot Khera", "Itaili", "Jarar", "Kalinjar", "Kenjra", "Kunwar Kheda", "Kwaari", "Lakhanpur Khalsa", "Mai", "Mangadpur", "Narholi", "Parbatipura", "Pharaira", "Pharairi", "Raipura Bhadoriya", "Rajpura", "Rampur Chandrasaini", "Rudmuli", "Sannpura", "Sidhaoli", "Simrahi", "Sunsar", "Tarson", "Veri", "Vijoli", "Vikarampur", "Zebara", "Barah", "Siyainch", "Pratap Pura", "Mudiyapura", "Padkoli", "Bhartar"], "Jaitpur Kalan": ["Amahi", "Badagaon", "Bithona", "Chitrahar", "Chourangahar", "Fatehpura", "Gadhbar", "Gadhia Pratappura", "Garhi Baroli", "Jaitpura Kalan", "Kachora Ghat", "Kamtari", "Karanpura", "Khera Rathor", "Khilawali", "Khohri", "Kookapur", "Korath", "Kyari", "Madhepura", "Mahua", "Maloni", "Mau", "Mukutpura", "Nadgawan", "Nahtoli", "Naugawan", "Nayepura", "Paharpura", "Pai", "Parana", "Pyarampura", "Richhapura", "Rooppura", "Sajaiti", "Samaramau", "Shahapur Brahaman", "Shahapur Goojar", "Sujanpura", "Udaypur Kalan", "Udhannapura", "Bedpura", "Garhi Rampra", "Chorangabehar", "Chandrapura"], "Pinahat": ["Arjun Pura", "Arnota", "Baghrena", "Balai", "Barenda", "Basai Arela", "Bhari Nagla", "Gajoura", "Husainpura", "Kankar Kheda", "Karkoli", "Kherdanda", "Kiyori", "Kukthari", "Ladhavapura", "Manikpura", "Manona", "Nagla Dalel", "Ondh", "Paprinagar", "Pidhora", "Rajaura", "Ratauti", "Reha", "Sabora", "Seha", "Serab", "Sikthara", "Sutahari", "Udaypur Khalsa", "Umretha", "Utsana", "Vipraoli", "Shahpur Khalsa", "Basai Bhadoriya", "Chachiha"]}}};
 
     function initBlockDropdown() {
-      renderBlockOptions({});
       const cb = "locCb_" + Date.now();
       window[cb] = function(res) {
         delete window[cb];
         const old = document.getElementById("jsonp_loc");
         if (old) old.remove();
-        if (res && res.locations) {
-          renderBlockOptions(res.locations);
+        if (res && res.hierarchy && Object.keys(res.hierarchy).length > 0) {
+          LOCATION_HIERARCHY = res.hierarchy;
         }
       };
       const s = document.createElement("script");
@@ -903,29 +922,70 @@
       document.body.appendChild(s);
     }
 
-    function populatePanchayats() {
+    function onDistrictChange() {
+      const dist = document.getElementById("regDistrict").value;
+      const tahSel = document.getElementById("regTahsilSelect");
+      const blkSel = document.getElementById("regBlock");
+      const gpSel = document.getElementById("regPanchayat");
+      const customBox = document.getElementById("customIndiaLocationBox");
+
+      tahSel.innerHTML = `<option value="">— तहसील चुनें —</option>`;
+      blkSel.innerHTML = `<option value="">— पहले तहसील चुनें —</option>`;
+      gpSel.innerHTML = `<option value="">— पहले ब्लॉक चुनें —</option>`;
+
+      if (dist === "Other") {
+        customBox.classList.remove("hidden");
+        tahSel.innerHTML = `<option value="All India / Other">अन्य तहसील (All India)</option>`;
+        blkSel.innerHTML = `<option value="All India / Other">अन्य ब्लॉक / क्षेत्र</option>`;
+        gpSel.innerHTML = `<option value="All India / Other">कस्टम ग्राम पंचायत / इकाई</option>`;
+        return;
+      } else {
+        customBox.classList.add("hidden");
+      }
+
+      if (dist && LOCATION_HIERARCHY[dist]) {
+        Object.keys(LOCATION_HIERARCHY[dist]).forEach(tah => {
+          const opt = document.createElement("option");
+          opt.value = tah;
+          opt.textContent = tah;
+          tahSel.appendChild(opt);
+        });
+      }
+    }
+
+    function onTahsilChange() {
+      const dist = document.getElementById("regDistrict").value;
+      const tah = document.getElementById("regTahsilSelect").value;
+      const blkSel = document.getElementById("regBlock");
+      const gpSel = document.getElementById("regPanchayat");
+
+      blkSel.innerHTML = `<option value="">— ब्लॉक चुनें —</option>`;
+      gpSel.innerHTML = `<option value="">— पहले ब्लॉक चुनें —</option>`;
+
+      if (dist && tah && LOCATION_HIERARCHY[dist] && LOCATION_HIERARCHY[dist][tah]) {
+        Object.keys(LOCATION_HIERARCHY[dist][tah]).forEach(blk => {
+          const opt = document.createElement("option");
+          opt.value = blk;
+          opt.textContent = blk;
+          blkSel.appendChild(opt);
+        });
+      }
+    }
+
+    function onBlockChange() {
+      const dist = document.getElementById("regDistrict").value;
+      const tah = document.getElementById("regTahsilSelect").value;
       const blk = document.getElementById("regBlock").value;
-      const panchSel = document.getElementById("regPanchayat");
-      panchSel.innerHTML = `<option value="">— ग्राम पंचायत / इकाई चुनें —</option>`;
-      if (blk && PANCHAYAT_DATA[blk]) {
-        PANCHAYAT_DATA[blk].forEach(p => {
+      const gpSel = document.getElementById("regPanchayat");
+
+      gpSel.innerHTML = `<option value="">— ग्राम पंचायत चुनें —</option>`;
+      if (dist && tah && blk && LOCATION_HIERARCHY[dist] && LOCATION_HIERARCHY[dist][tah] && LOCATION_HIERARCHY[dist][tah][blk]) {
+        LOCATION_HIERARCHY[dist][tah][blk].forEach(gp => {
           const opt = document.createElement("option");
-          opt.value = p;
-          opt.textContent = p;
-          panchSel.appendChild(opt);
+          opt.value = gp;
+          opt.textContent = gp;
+          gpSel.appendChild(opt);
         });
-      } else if (blk === "Agra") {
-        ["Agra City / सदर", "Achnera / अछनेरा", "Agra Rural / अन्य क्षेत्र"].forEach(p => {
-          const opt = document.createElement("option");
-          opt.value = p;
-          opt.textContent = p;
-          panchSel.appendChild(opt);
-        });
-      } else if (blk === "Other") {
-        const opt = document.createElement("option");
-        opt.value = "अन्य क्षेत्रीय इकाई";
-        opt.textContent = "अन्य क्षेत्रीय इकाई";
-        panchSel.appendChild(opt);
       }
     }
 
@@ -934,14 +994,18 @@
       document.getElementById("join-section").scrollIntoView({ behavior: "smooth" });
     }
 
-    function formatCleanLocation(panchayat, block) {
+    function formatCleanLocation(panchayat, block, district) {
       const p = String(panchayat || "").trim();
       const b = String(block || "").trim();
+      const d = String(district || "").trim();
       if (/^atrauli$/i.test(b) || b === "अतरौली") {
-        return p ? `${p}, अतरौली, Aligarh` : "अतरौली, Aligarh";
+        return p && p !== b ? `${p}, अतरौली, Aligarh` : "अतरौली, Aligarh";
       }
-      if (p && b) return `${p}, ${b}`;
-      return p || b || "";
+      if (d && /^agra$/i.test(d)) {
+        return p ? `${p}, ${b ? b + ", " : ""}Agra` : (b ? `${b}, Agra` : "Agra");
+      }
+      if (p && b && p !== b) return `${p}, ${b}${d ? ", " + d : ""}`;
+      return p || b || d || "";
     }
 
     function escapeHtml(str) {
@@ -1024,20 +1088,24 @@
         .map((item, originalIdx) => ({ item, originalIdx }))
         .filter(({ item }) => {
           const b = String(item.block || "").toLowerCase();
+          const d = String(item.district || "").toLowerCase();
+          const t = String(item.tahsil || "").toLowerCase();
+          const combined = `${d} ${t} ${b}`;
           let areaMatch = true;
           if (currentAreaFilter === "Other") {
-            areaMatch = !b.includes("atrauli") && !b.includes("अतरौली") &&
-                        !b.includes("bijauli") && !b.includes("बिजौली") &&
-                        !b.includes("gangiri") && !b.includes("गंगीरी") &&
-                        !b.includes("agra") && !b.includes("आगरा");
-          } else if (currentAreaFilter === "Atrauli") {
-            areaMatch = b.includes("atrauli") || b.includes("अतरौली") || b.includes("aligarh") || b.includes("अलीगढ़");
+            areaMatch = !combined.includes("atrauli") && !combined.includes("अतरौली") &&
+                        !combined.includes("bijauli") && !combined.includes("बिजौली") &&
+                        !combined.includes("gangiri") && !combined.includes("गंगीरी") &&
+                        !combined.includes("aligarh") && !combined.includes("अलीगढ़") &&
+                        !combined.includes("agra") && !combined.includes("आगरा");
+          } else if (currentAreaFilter === "Aligarh" || currentAreaFilter === "Atrauli") {
+            areaMatch = combined.includes("atrauli") || combined.includes("अतरौली") || combined.includes("aligarh") || combined.includes("अलीगढ़") || combined.includes("bijauli") || combined.includes("gangiri");
           } else if (currentAreaFilter === "Bijauli") {
             areaMatch = b.includes("bijauli") || b.includes("बिजौली");
           } else if (currentAreaFilter === "Gangiri") {
             areaMatch = b.includes("gangiri") || b.includes("गंगीरी");
           } else if (currentAreaFilter === "Agra") {
-            areaMatch = b.includes("agra") || b.includes("आगरा");
+            areaMatch = combined.includes("agra") || combined.includes("आगरा");
           }
 
           let topicMatch = true;
@@ -1084,7 +1152,7 @@
                 <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]">
                   <span class="font-bold text-red-700">${escapeHtml(item.category || 'समाचार')}</span>
                   <span class="text-neutral-300">•</span>
-                  <span class="text-neutral-500 font-semibold">${escapeHtml(formatCleanLocation(item.panchayat, item.block))}</span>
+                  <span class="text-neutral-500 font-semibold">${escapeHtml(formatCleanLocation(item.panchayat, item.block, item.district))}</span>
                   <span class="text-neutral-300">•</span>
                   <span class="text-neutral-600 font-semibold inline-flex items-center gap-1">
                     <svg class="w-3 h-3 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1319,9 +1387,23 @@
       const name = document.getElementById("regName").value.trim();
       const mobile = document.getElementById("regMobile").value.trim().replace(/\D/g, "");
       const role = document.getElementById("regRole").value;
-      const block = document.getElementById("regBlock").value;
-      const panchayat = document.getElementById("regPanchayat").value;
-      const tehsil = document.getElementById("regTehsil").value;
+      let district = document.getElementById("regDistrict").value;
+      let tehsil = document.getElementById("regTahsilSelect").value;
+      let block = document.getElementById("regBlock").value;
+      let panchayat = document.getElementById("regPanchayat").value;
+
+      if (district === "Other") {
+        const cDist = document.getElementById("customDistrictInput").value.trim();
+        const cPanch = document.getElementById("customPanchayatInput").value.trim();
+        if (!cDist || !cPanch) {
+          alert("कृपया अपने राज्य/ज़िले और ग्राम पंचायत/इकाई का विवरण दर्ज करें।");
+          return;
+        }
+        district = cDist;
+        tehsil = cPanch;
+        block = cPanch;
+        panchayat = cPanch;
+      }
 
       if (mobile.length !== 10) {
         alert("कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें।");
@@ -1361,7 +1443,7 @@
         }
       };
 
-      const url = `${SCRIPT_URL}?action=register&name=${encodeURIComponent(name)}&mobile=${encodeURIComponent(mobile)}&role=${encodeURIComponent(role)}&block=${encodeURIComponent(block)}&panchayat=${encodeURIComponent(panchayat)}&reason=${encodeURIComponent("Tehsil: " + tehsil)}&callback=${cb}`;
+      const url = `${SCRIPT_URL}?action=register&name=${encodeURIComponent(name)}&mobile=${encodeURIComponent(mobile)}&role=${encodeURIComponent(role)}&district=${encodeURIComponent(district)}&tahsil=${encodeURIComponent(tehsil)}&block=${encodeURIComponent(block)}&panchayat=${encodeURIComponent(panchayat)}&callback=${cb}`;
       const s = document.createElement("script");
       s.id = "jsonp_reg";
       s.src = url;

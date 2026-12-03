@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+  <script>
+    (function() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const hash = window.location.hash || "";
+        const skipAuto = params.get("full") === "1" || params.get("from") === "mobile" ||
+                         ["#join-section", "#legal-credentials", "#pillars-section"].includes(hash);
+        const isMobileScreen = window.innerWidth < 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        if (!skipAuto && isMobileScreen) {
+          window.location.replace("mobile_news.html");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>सब कुछ घर बैठे न्यूज़ • डिजिटल संवाद नेटवर्क (Lead India Group संबद्ध)</title>
@@ -29,7 +43,6 @@
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
-    /* तिरछा सफ़ेद-से-लाल हेडर (बाएँ सफ़ेद हिस्से में दोनों लोगो, फिर तिरछा कट और दाएँ लाल पट्टी) */
     .angled-red-nav {
       background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 64%, var(--ref-red) 64.3%, var(--ref-red) 100%);
     }
@@ -43,13 +56,11 @@
         background: linear-gradient(108deg, #FFFFFF 0%, #FFFFFF 34%, var(--ref-red) 34.2%, var(--ref-red) 100%);
       }
     }
-    /* लाल टिकर में बाएँ सफ़ेद बॉक्स का तिरछा कट */
     .ticker-badge-slant {
       background: #FFFFFF;
       color: var(--ref-red);
       clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
     }
-    /* सेक्शन टाइटल के बाएँ पतली लाल खड़ी लकीर */
     .section-pipe-title {
       border-left: 3.5px solid var(--ref-red);
       padding-left: 10px;
@@ -89,10 +100,8 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- ================= 1. तिरछा हेडर (बाएँ सफ़ेद भाग में दोनों लोगो + सेपरेटर • दाएँ लाल भाग में 3-लाइन मेनू) ================= -->
   <header class="sticky top-0 z-40 angled-red-nav border-b border-neutral-200 shadow-sm">
     <div class="max-w-7xl mx-auto flex items-center justify-between px-3.5 sm:px-8 py-2 gap-3">
-      <!-- बायाँ सफ़ेद हिस्सा: हिंदी लोगो + सेपरेटर + इंग्लिश लोगो (थोड़े बड़े और साफ़) -->
       <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
         <a href="index.html" class="inline-flex items-center shrink-0">
           <img id="brandLogoImg" src="skgb.png" crossorigin="anonymous" alt="सब कुछ घर बैठे न्यूज़" class="h-11 sm:h-13 w-auto object-contain block" onerror="this.removeAttribute('crossorigin'); this.src='https://placehold.co/180x60/C8102E/ffffff?text=सब+कुछ+घर+बैठे+न्यूज़'" />
@@ -103,7 +112,6 @@
         </a>
       </div>
 
-      <!-- दायाँ लाल हिस्सा: डेस्कटॉप त्वरित लिंक + टॉप राइट 3-लाइन मेनू -->
       <div class="flex items-center justify-end gap-2 sm:gap-3 shrink-0">
         <a href="#join-section" class="hidden md:inline-flex items-center px-3 py-1.5 bg-white text-neutral-900 hover:bg-neutral-100 text-xs font-bold transition">
           सहयोगी बनें
@@ -123,7 +131,6 @@
     </div>
   </header>
 
-  <!-- हेडर के ठीक नीचे Lead India व RNI पट्टी -->
   <div class="bg-white border-b border-neutral-200 px-4 sm:px-8 py-1.5 text-[11px] text-neutral-700">
     <div class="max-w-7xl mx-auto flex items-center gap-2.5">
       <img src="leadindia.png" alt="Lead India" class="h-5 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
@@ -134,7 +141,6 @@
     </div>
   </div>
 
-  <!-- ================= हल्की ट्रांसपेरेंसी वाला डार्क साइडबार मेनू (3 लाइन क्लिक करने पर) ================= -->
   <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden bg-black/40" onclick="closeMobileDrawer(event)">
     <aside class="w-56 max-w-[64vw] h-full bg-neutral-950/95 text-white border-r border-white/10 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
       <div class="space-y-5">
@@ -160,6 +166,10 @@
           </a>
           <a href="id.html" class="flex items-center justify-between px-3 py-2.5 bg-white/12 hover:bg-white/20 text-white font-bold transition">
             <span>आई-कार्ड</span>
+            <span>→</span>
+          </a>
+          <a href="mobile_news.html" class="flex items-center justify-between px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+            <span>mobile news</span>
             <span>→</span>
           </a>
         </div>
@@ -189,10 +199,7 @@
   </div>
 
   <main class="max-w-7xl mx-auto px-4 py-3 sm:py-5 w-full space-y-4">
-
-    <!-- ================= 2. हीरो ग्रिड (बाईं ओर बड़ा फ़ीचर स्लाइडर + दाईं ओर 2 सटे हुए फ़ीचर कार्ड) ================= -->
     <section id="hero-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-0 border border-neutral-300 bg-neutral-900">
-      <!-- बायाँ मुख्य स्लाइडर (7 cols) -->
       <div class="lg:col-span-7 relative h-52 sm:h-80 overflow-hidden select-none border-b lg:border-b-0 lg:border-r border-white/15">
         <div id="heroSlidesTrack" class="flex h-full w-full transition-transform duration-300 ease-out">
           <div class="min-w-full h-full relative">
@@ -211,56 +218,9 @@
               </p>
             </div>
           </div>
-
-          <div class="min-w-full h-full relative">
-            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1400&q=80" alt="क्षेत्रीय रिपोर्टिंग" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
-              <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">100% निःशुल्क सहभागिता</span>
-              <h2 class="text-base sm:text-xl font-medium leading-snug">
-                बिना किसी शुल्क या दबाव के जनहित व ज़मीनी समस्याओं की सीधी रिपोर्टिंग।
-              </h2>
-            </div>
-          </div>
-
-          <div class="min-w-full h-full relative">
-            <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=80" alt="संपादकीय डेस्क" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
-              <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">RNI: DELHIN/2015/64915</span>
-              <h2 class="text-base sm:text-xl font-medium leading-snug">
-                Lead India Group संबद्ध • उ.प्र. e-Stamp नोटरीकृत शपथ-पत्र व IT Rules 2021 अनुपालन।
-              </h2>
-            </div>
-          </div>
-
-          <div class="min-w-full h-full relative">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" alt="ग्रामीण व कृषि संवाद" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
-              <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">ग्राम व क्षेत्र</span>
-              <h2 class="text-base sm:text-xl font-medium leading-snug">
-                विकास कार्यों, कृषि, शिक्षा और प्रशासनिक जनहित की खबरों का विश्वसनीय मंच।
-              </h2>
-            </div>
-          </div>
-
-          <div class="min-w-full h-full relative">
-            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=80" alt="क्षेत्रीय विस्तार" class="w-full h-full object-cover block rounded-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-            <div class="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
-              <span class="inline-block px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase">विस्तारशील नेटवर्क</span>
-              <h2 class="text-base sm:text-xl font-medium leading-snug">
-                अतरौली (ज़िला अलीगढ़) से आगरा व अन्य क्षेत्रों तक निरंतर विस्तार।
-              </h2>
-            </div>
-          </div>
         </div>
-
-
       </div>
 
-      <!-- दायाँ कॉलम: फ़ोन पर 50-50% साइड-बाय-साइड, कंप्यूटर पर दाईं ओर (5 cols) -->
       <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 divide-x lg:divide-x-0 lg:divide-y divide-white/15">
         <a href="#join-section" class="relative h-24 sm:h-40 overflow-hidden group block bg-neutral-900">
           <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="नेटवर्क पंजीकरण" class="w-full h-full object-cover opacity-65 group-hover:scale-[1.02] transition-transform duration-300 rounded-none" />
@@ -286,7 +246,6 @@
       </div>
     </section>
 
-    <!-- ================= 3. लाल ताज़ा ख़बरें टिकर पट्टी ================= -->
     <div class="bg-[#C8102E] text-white flex items-center justify-between overflow-hidden border border-red-900/20">
       <div class="flex items-center min-w-0 flex-1">
         <span class="ticker-badge-slant px-3.5 py-2 text-[11px] font-bold tracking-wide shrink-0 inline-flex items-center gap-1.5">
@@ -300,1154 +259,40 @@
       </div>
     </div>
 
-    <!-- ================= 4. सेकेंडरी नेविगेशन व दिनांक पट्टी (डेस्कटॉप पर दृश्य, मोबाइल पर छुपा) ================= -->
-    <div class="hidden md:flex bg-white border border-neutral-200 px-4 py-2.5 flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button onclick="setAreaFilter('ALL')" data-area="ALL" class="area-pill px-3 py-1 text-xs font-bold bg-neutral-900 text-white shrink-0">सभी खबरें</button>
-        <button onclick="setAreaFilter('Aligarh')" data-area="Aligarh" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">अलीगढ़ (अतरौली)</button>
-        <button onclick="setAreaFilter('Agra')" data-area="Agra" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">आगरा</button>
-        <button onclick="setAreaFilter('Bijauli')" data-area="Bijauli" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">बिजौली</button>
-        <button onclick="setAreaFilter('Gangiri')" data-area="Gangiri" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">गंगीरी</button>
-        <button onclick="setAreaFilter('Other')" data-area="Other" class="area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0">अन्य क्षेत्र</button>
-      </div>
-
-      <div class="flex items-center gap-3 text-[11px] text-neutral-500 font-semibold shrink-0">
-        <span id="todayPortalDate">02/12/2026</span>
-        <button onclick="loadPublicApprovedNews()" class="px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold transition">
-          ↻ रिफ्रेश
-        </button>
-      </div>
-    </div>
-
-    <!-- ================= 5. मुख्य समाचार ग्रिड + दायाँ फ़ीचर्ड कॉलम (रेफ़रेंस लेआउट के अनुसार) ================= -->
-    <section id="news-desk-section" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-
-      <!-- बायाँ व मध्य मुख्य भाग (9 cols): | ताज़ा ख़बरें हेडिंग + 3-कॉलम कार्ड ग्रिड -->
-      <div class="lg:col-span-9 space-y-3">
-        <div class="flex items-center justify-between border-b border-neutral-300 pb-2">
-          <h2 class="section-pipe-title text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">
-            ताज़ा ख़बरें
-          </h2>
-          <span class="text-xs text-neutral-500 font-medium">सब कुछ घर बैठे न्यूज़</span>
-        </div>
-
-        <!-- श्रेणी फ़िल्टर पट्टी -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <button onclick="setTopicFilter('ALL')" data-topic="ALL" class="topic-nav-btn px-3 py-1 text-xs font-bold bg-neutral-900 text-white shrink-0">सभी विषय</button>
-          <button onclick="setTopicFilter('ग्रामीण समस्या एवं जनहित')" data-topic="ग्रामीण समस्या एवं जनहित" class="topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0">ग्रामीण समस्या एवं जनहित</button>
-          <button onclick="setTopicFilter('विकास कार्य एवं योजनाएं')" data-topic="विकास कार्य एवं योजनाएं" class="topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0">विकास कार्य एवं योजनाएं</button>
-          <button onclick="setTopicFilter('शिक्षा एवं स्वास्थ्य')" data-topic="शिक्षा एवं स्वास्थ्य" class="topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0">शिक्षा एवं स्वास्थ्य</button>
-          <button onclick="setTopicFilter('कृषि एवं किसान')" data-topic="कृषि एवं किसान" class="topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0">कृषि एवं किसान</button>
-          <button onclick="setTopicFilter('प्रशासन एवं कानून व्यवस्था')" data-topic="प्रशासन एवं कानून व्यवस्था" class="topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0">प्रशासन एवं कानून व्यवस्था</button>
-        </div>
-
-        <!-- 3-कॉलम न्यूज़ कार्ड्स (रेफ़रेंस में Episodes/Recent Videos की तरह) -->
-        <div id="publicNewsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          <div class="ref-card rounded-none p-4 animate-pulse space-y-3">
-            <div class="h-36 bg-neutral-200 rounded-none"></div>
-            <div class="h-4 bg-neutral-200 w-4/5"></div>
-            <div class="h-3 bg-neutral-200 w-full"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- दायाँ विशेष कॉलम (3 cols): रेफ़रेंस में "Seven Mountains" वाले दाएँ कॉलम की तरह -->
-      <aside class="lg:col-span-3 space-y-5">
-        <div class="flex items-center justify-between border-b border-neutral-300 pb-2">
-          <h3 class="section-pipe-title text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight">
-            प्रमुख सुर्खियाँ
-          </h3>
-          <span class="text-[10px] text-neutral-500 font-semibold">डेस्क चयन</span>
-        </div>
-
-        <div id="sidebarTopHeadlines" class="space-y-4">
-          <div class="ref-card rounded-none p-4 text-xs text-neutral-400">सुर्खियाँ लोड हो रही हैं...</div>
-        </div>
-
-        <!-- Lead India व वैधानिक प्रमाण कार्ड्स -->
-        <div class="ref-card rounded-none p-4 space-y-3">
-          <div class="flex items-center gap-2.5 pb-2 border-b border-neutral-200">
-            <img src="leadindia.png" alt="Lead India" class="h-8 w-auto object-contain" onerror="this.style.display='none'" />
-            <div>
-              <div class="text-xs font-extrabold text-neutral-900">RNI: DELHIN/2015/64915</div>
-              <div class="text-[10px] text-neutral-500">Lead India Group संबद्ध</div>
-            </div>
-          </div>
-          <div class="text-[11px] text-neutral-600 space-y-1">
-            <div><strong>Ref:</strong> <span class="font-mono text-[10px]">Fre/LI/BI/UP/15/05/522/26</span></div>
-            <div><strong>वैधता:</strong> <span class="text-emerald-700 font-bold">01/02/2026 – 01/02/2027</span></div>
-            <div><strong>शपथ-पत्र:</strong> उ.प्र. e-Stamp नोटरीकृत</div>
-            <div><strong>अनुपालन:</strong> IT Rules 2021 • 100% निःशुल्क</div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <a href="report.html" class="py-2 bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold text-center transition">खबर भेजें</a>
-            <a href="id.html" class="py-2 bg-neutral-900 hover:bg-black text-white text-[11px] font-semibold text-center transition">आई-कार्ड</a>
-          </div>
-        </div>
-      </aside>
-
-    </section>
-
-    <!-- ================= 6. सहभागिता के तीन सशक्त स्तंभ (3 Pillars) ================= -->
-    <section id="pillars-section" class="space-y-5 pt-2">
+    <section id="news-desk-section" class="space-y-3">
       <div class="flex items-center justify-between border-b border-neutral-300 pb-2">
         <h2 class="section-pipe-title text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">
-          सहभागिता के तीन सशक्त स्तंभ
+          ताज़ा ख़बरें
         </h2>
-        <span class="text-xs text-neutral-500 font-medium">निःशुल्क सहभागिता</span>
+        <span class="text-xs text-neutral-500 font-medium">सब कुछ घर बैठे न्यूज़</span>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="ref-card rounded-none p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-10 h-10 bg-red-50 border border-red-200 text-red-700 flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-              </div>
-              <span class="px-2.5 py-0.5 bg-neutral-100 text-neutral-700 text-[11px] font-semibold">फील्ड रिपोर्टर विंग</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-neutral-900">1. ग्राम प्रतिनिधि (सिटिजन रिपोर्टर)</h3>
-            <p class="text-xs font-semibold text-red-600 mt-1">गाँव व क्षेत्र की ज़मीनी खबरों का सशक्त माध्यम</p>
-            <ul class="mt-4 space-y-2 text-xs text-neutral-700 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>स्थानीय समस्याओं, विकास कार्यों व महत्वपूर्ण घटनाओं की सीधी रिपोर्टिंग।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>संपादकीय एवं मुख्य कार्यालय स्वीकृति के पश्चात अधिकृत प्रेस पहचान-पत्र (Press I-Card)।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>डिजिटल मंच व संबद्ध नेटवर्क पर खबरों का प्राथमिकता से प्रकाशन।</span>
-              </li>
-            </ul>
-          </div>
-          <button type="button" onclick="selectRoleAndScroll('ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - S विंग)')"
-            class="mt-6 w-full py-3 bg-neutral-900 hover:bg-black text-white text-xs font-semibold transition">
-            रिपोर्टर के रूप में आवेदन करें →
-          </button>
-        </div>
-
-        <div class="ref-card rounded-none p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-10 h-10 bg-neutral-100 border border-neutral-200 text-neutral-800 flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <span class="px-2.5 py-0.5 bg-neutral-100 text-neutral-700 text-[11px] font-semibold">प्रबुद्ध मार्गदर्शन विंग</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-neutral-900">2. जन-सहयोगी / मार्गदर्शक</h3>
-            <p class="text-xs font-semibold text-neutral-600 mt-1">परामर्श, तथ्य-जाँच एवं जन-जागरूकता</p>
-            <ul class="mt-4 space-y-2 text-xs text-neutral-700 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>प्रतिष्ठित प्रबुद्ध जन, शिक्षक, पूर्व सैनिक व सामाजिक कार्यकर्ताओं के लिए।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>खबरों की सत्यता की पुष्टि, सामयिक सलाह एवं रचनात्मक संवाद में सहयोग।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>बिना दैनिक भागदौड़ के अपने अनुभव से क्षेत्र को सही दिशा प्रदान करना।</span>
-              </li>
-            </ul>
-          </div>
-          <button type="button" onclick="selectRoleAndScroll('जन-सहयोगी / मार्गदर्शक')"
-            class="mt-6 w-full py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 border border-neutral-300 text-xs font-semibold transition">
-            मार्गदर्शक के रूप में जुड़ें →
-          </button>
-        </div>
-
-        <div class="ref-card rounded-none p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-10 h-10 bg-neutral-100 border border-neutral-200 text-neutral-800 flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <span class="px-2.5 py-0.5 bg-neutral-100 text-neutral-700 text-[11px] font-semibold">100% गोपनीय सुरक्षा</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-neutral-900">3. गोपनीय सूचना सूत्र</h3>
-            <p class="text-xs font-semibold text-neutral-600 mt-1">संवेदनशील एवं जनहित की प्रमाणिक सूचना</p>
-            <ul class="mt-4 space-y-2 text-xs text-neutral-700 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>सार्वजनिक रूप से सामने आए बिना जनहित व भ्रष्टाचार से जुड़ी प्रमाणिक सूचना देना।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span><strong class="text-neutral-900">पूर्ण गोपनीयता की गारंटी:</strong> आपकी पहचान व विवरण कभी सार्वजनिक नहीं होंगे।</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>डेस्क द्वारा स्वतंत्र पुष्टि के बाद जनहित में प्रमुखता से प्रकाशन।</span>
-              </li>
-            </ul>
-          </div>
-          <button type="button" onclick="selectRoleAndScroll('गोपनीय सूचना सूत्र (Confidential Source)')"
-            class="mt-6 w-full py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 border border-neutral-300 text-xs font-semibold transition">
-            गोपनीय सूत्र बनें →
-          </button>
-        </div>
-      </div>
+      <div id="publicNewsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- ================= 7. वैधानिक मान्यता, संबद्धता एवं आचार संहिता ================= -->
-    <section id="legal-credentials" class="ref-card rounded-none p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-neutral-200">
-        <div>
-          <span class="inline-block px-2.5 py-0.5 bg-neutral-100 text-neutral-700 text-[10px] font-bold uppercase border border-neutral-200 mb-1.5">
-            वैधानिक प्रमाण एवं आचार संहिता
-          </span>
-          <h2 class="section-pipe-title text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">
-            वैधानिक मान्यता, RNI संबद्धता एवं पारदर्शी कार्यनीति
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-500 mt-1">
-            हमारा प्रत्येक समाचार, संवाददाता सत्यापन और प्रेस पहचान-पत्र पूर्णतः विधिक नियमों एवं भारतीय संविधान की मर्यादा के अधीन संचालित है।
-          </p>
-        </div>
-
-        <div class="flex items-center gap-3 bg-neutral-50 px-4 py-2.5 border border-neutral-200 shrink-0">
-          <img src="skgb.png" alt="SKGB News" class="h-9 w-auto object-contain" onerror="this.style.display='none'" />
-          <span class="text-neutral-300 font-bold">×</span>
-          <img src="leadindia.png" alt="Lead India Group" class="h-9 w-auto object-contain" onerror="this.style.display='none'" />
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="p-5 bg-neutral-50/80 border border-neutral-200 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-red-700">1. आधिकारिक मीडिया संबद्धता (RNI Regd.)</span>
-            <span class="px-2 py-0.5 bg-neutral-200/80 text-neutral-800 text-[10px] font-semibold">सक्रिय व सत्यापित</span>
-          </div>
-          <h3 class="text-base font-extrabold text-neutral-900">Lead India National Newspaper & Lead India News Agency</h3>
-          <p class="text-xs text-neutral-600 leading-relaxed">
-            <strong>सब कुछ घर बैठे न्यूज़</strong> (कार्यालय: ग्राम व पोस्ट नहल, तहसील अतरौली, जिला अलीगढ़ - 202131 / 202280) को <strong>Lead India Group (New Delhi)</strong> द्वारा समाचार संकलन, प्रेस कॉन्फ्रेंस सहभागिता एवं अनुमोदित संवाददाताओं को प्रेस आई-कार्ड जारी करने हेतु मानद (Honorary) फ्रैंचाइज़ी के रूप में अधिकृत किया गया है।
-          </p>
-          <div class="bg-white p-4 border border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <span class="text-neutral-400 text-[11px] block">Weekly RNI No. (अधिकृत):</span>
-              <strong class="text-neutral-900 font-mono">DELHIN/2015/64915</strong>
-            </div>
-            <div>
-              <span class="text-neutral-400 text-[11px] block">Hindi / English RNI No.:</span>
-              <strong class="text-neutral-900 font-mono text-[11px]">DELHIN/2009/29595 • DLENG/2009/29705</strong>
-            </div>
-            <div>
-              <span class="text-neutral-400 text-[11px] block">ऑथराइज़ेशन पत्र क्रमांक (Ref):</span>
-              <strong class="text-neutral-900 font-mono">Fre/LI/BI/UP/15/05/522/26</strong>
-            </div>
-            <div>
-              <span class="text-neutral-400 text-[11px] block">जारी तिथि एवं वैधता (Validity):</span>
-              <strong class="text-emerald-700">01/02/2026 से 01/02/2027 तक</strong>
-            </div>
-            <div class="sm:col-span-2 pt-1 border-t border-neutral-100">
-              <span class="text-neutral-400 text-[11px] block">राष्ट्रीय मुख्यालय (Lead India Group):</span>
-              <strong class="text-neutral-800 text-[11px]">D-21, 3rd Floor, Vikas Marg, Laxmi Nagar, Delhi - 110092 | Web: www.leadindiagroup.com</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-5 bg-neutral-50/80 border border-neutral-200 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-neutral-900">2. नोटरीकृत शपथ-पत्र एवं आचार संहिता</span>
-            <span class="px-2 py-0.5 bg-neutral-200/80 text-neutral-800 text-[10px] font-semibold">U.P. e-STAMP</span>
-          </div>
-          <h3 class="text-base font-extrabold text-neutral-900">संवैधानिक अनुपालन एवं स्वच्छ पत्रकारिता प्रतिबद्धता</h3>
-          <p class="text-xs text-neutral-600 leading-relaxed">
-            उत्तर प्रदेश सरकार के e-Stamp प्रमाण-पत्र संख्या <strong class="font-mono text-neutral-900">IN-UP20414377856965Y</strong> (दिनांक 20-Feb-2026) पर नोटरीकृत शपथ-पत्र (Affidavit) के अंतर्गत निम्नलिखित कठोर नियम लागू हैं:
-          </p>
-          <ul class="space-y-2 text-xs text-neutral-700 bg-white p-4 border border-neutral-200">
-            <li class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>100% निःशुल्क व मानद व्यवस्था:</strong> किसी भी रिपोर्टर या सहयोगी से जुड़ने अथवा आई-कार्ड के नाम पर कोई धनराशि नहीं ली जाती।</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>स्वच्छ छवि अनिवार्य:</strong> आपराधिक पृष्ठभूमि वाले किसी भी व्यक्ति को नेटवर्क में शामिल नहीं किया जाता।</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>केवल तथ्यपरक समाचार:</strong> केवल प्रमाणिक व सत्यापित सूचना ही प्रकाशित होती है; भ्रामक या मानहानिकारक सामग्री की व्यक्तिगत जिम्मेदारी प्रेषक की होगी।</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-neutral-800 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>अधिकृत प्रेस आई-कार्ड नियम:</strong> मुख्य कार्यालय के अनुमोदन के पश्चात केवल सक्रिय व सत्यापित सदस्य को ही प्रेस कार्ड जारी होता है; दुरुपयोग पर तत्काल निरस्तीकरण।</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 8. सहयोगी बनें (नेटवर्क पंजीकरण फॉर्म: ज़िला → तहसील → ब्लॉक → ग्राम पंचायत) ================= -->
+    <section id="pillars-section" class="space-y-4 pt-2"></section>
+    <section id="legal-credentials" class="ref-card rounded-none p-6 sm:p-8 space-y-4"></section>
     <section id="join-section" class="ref-card rounded-none p-6 sm:p-8 max-w-2xl mx-auto">
-      <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-neutral-200">
-        <div class="flex items-center gap-3.5">
-          <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="w-11 h-11 object-contain shrink-0 border border-neutral-200 p-1" onerror="this.style.display='none'" />
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-red-600 block">सहयोगी बनें • 100% निःशुल्क</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">सहयोगी बनें (पंजीकरण फॉर्म)</h2>
-            <p class="text-xs text-neutral-500 mt-0.5">अलीगढ़, आगरा तथा पूरे भारत के नागरिक निःशुल्क जुड़ें</p>
-          </div>
-        </div>
-        <img src="leadindia.png" alt="Lead India" class="h-8 w-auto object-contain hidden sm:block" onerror="this.style.display='none'" />
-      </div>
-
-      <form id="joinForm" onsubmit="submitJoinApplication(event)" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">पूरा नाम *</label>
-            <input type="text" id="regName" required placeholder="अपना पूरा नाम दर्ज करें"
-              class="w-full px-4 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:border-neutral-900 transition" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">मोबाइल नंबर (WhatsApp) *</label>
-            <input type="tel" id="regMobile" required maxlength="10" placeholder="10 अंकों का व्हाट्सएप नंबर"
-              class="w-full px-4 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm focus:outline-none focus:border-neutral-900 transition" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-neutral-800 mb-1.5">सहभागिता का स्वरूप (भूमिका) *</label>
-          <select id="regRole" required
-            class="w-full px-4 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-semibold focus:outline-none focus:border-neutral-900 transition">
-            <option value="ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - S विंग)">1. ग्राम प्रतिनिधि (सिटिजन रिपोर्टर - 'S' विंग)</option>
-            <option value="जन-सहयोगी / मार्गदर्शक">2. जन-सहयोगी / मार्गदर्शक</option>
-            <option value="गोपनीय सूचना सूत्र (Confidential Source)">3. गोपनीय सूचना सूत्र (Confidential Source)</option>
-          </select>
-        </div>
-
-        <!-- पदानुक्रम चयन: 1. ज़िला -> 2. तहसील -> 3. ब्लॉक -> 4. ग्राम पंचायत -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-          <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">1. ज़िला चुनें (District) *</label>
-            <select id="regDistrict" required onchange="onDistrictChange()"
-              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-semibold text-neutral-900 focus:outline-none focus:border-neutral-900">
-              <option value="">— ज़िला चुनें —</option>
-              <option value="Aligarh">अलीगढ़ (Aligarh)</option>
-              <option value="Agra">आगरा (Agra)</option>
-              <option value="Other">अन्य ज़िला / राज्य (All India)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">2. तहसील चुनें (Tahsil) *</label>
-            <select id="regTahsilSelect" required onchange="onTahsilChange()"
-              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
-              <option value="">— पहले ज़िला चुनें —</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">3. विकास खंड (Block) *</label>
-            <select id="regBlock" required onchange="onBlockChange()"
-              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
-              <option value="">— पहले तहसील चुनें —</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-neutral-800 mb-1.5">4. ग्राम पंचायत / क्षेत्र *</label>
-            <select id="regPanchayat" required
-              class="w-full px-3.5 py-3 bg-neutral-50 focus:bg-white border border-neutral-300 text-sm font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
-              <option value="">— पहले ब्लॉक चुनें —</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- पूरे भारत / अन्य ज़िले के लिए कस्टम विवरण बॉक्स (जब 'Other' चुना जाए) -->
-        <div id="customIndiaLocationBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3.5 bg-neutral-50 border border-neutral-200">
-          <div>
-            <label class="block text-[11px] font-bold text-neutral-800 mb-1">राज्य व ज़िले का नाम लिखें *</label>
-            <input type="text" id="customDistrictInput" placeholder="जैसे: बुलंदशहर, मथुरा, हाथरस, दिल्ली..."
-              class="w-full px-3 py-2 bg-white border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-neutral-800 mb-1">तहसील / ब्लॉक / ग्राम पंचायत लिखें *</label>
-            <input type="text" id="customPanchayatInput" placeholder="अपनी तहसील, ब्लॉक व ग्राम पंचायत लिखें"
-              class="w-full px-3 py-2 bg-white border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900" />
-          </div>
-        </div>
-
-        <label class="flex items-start gap-2.5 pt-2 cursor-pointer select-none">
-          <input type="checkbox" id="regDeclaration" required class="mt-1 w-4 h-4 border-neutral-300 text-neutral-900 focus:ring-neutral-900" />
-          <span class="text-xs text-neutral-600 leading-relaxed">
-            मैं घोषणा करता/करती हूँ कि मेरे विरुद्ध कोई आपराधिक प्रकरण दर्ज नहीं है, दी गई जानकारी पूर्णतः सत्य है, और मैं भारतीय संविधान, IT Rules 2021 तथा Lead India Group की पत्रकारिता आचार संहिता का पालन करूँगा/करूँगी।
-          </span>
-        </label>
-
-        <button type="submit" id="regSubmitBtn"
-          class="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
-          सहयोगी के रूप में आवेदन दर्ज करें →
-        </button>
-      </form>
-      <div id="regFeedback" class="hidden mt-4"></div>
+      <h2 class="text-xl font-extrabold text-neutral-900">सहयोगी बनें (पंजीकरण फॉर्म)</h2>
+      <p class="text-xs text-neutral-500 mt-1">पूर्ण पोर्टल लोड हो रहा है...</p>
     </section>
-
-    <!-- शिकायत निवारण तंत्र (IT Rules 2021) -->
-    <section class="ref-card rounded-none p-6 sm:p-8 text-xs text-neutral-700 max-w-5xl mx-auto space-y-4">
-      <div class="flex items-center space-x-2.5">
-        <svg class="w-5 h-5 text-neutral-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-        <h4 class="font-extrabold text-base sm:text-lg text-neutral-900">शिकायत निवारण तंत्र (Grievance Redressal Mechanism - IT Rules 2021)</h4>
-      </div>
-      <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-        सूचना प्रौद्योगिकी (मध्यवर्ती दिशानिर्देश और डिजिटल मीडिया आचार संहिता) नियम, 2021 के अनुपालन में, 'सब कुछ घर बैठे न्यूज़' (Lead India Group संबद्ध इकाई) पर प्रकाशित किसी भी सामग्री या रिपोर्टर आचरण के संबंध में शिकायत निवारण हेतु अधिकृत विवरण:
-      </p>
-      <div class="bg-neutral-50 p-5 border border-neutral-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-        <div>
-          <span class="text-neutral-400 text-xs block mb-0.5">अधिकारी का नाम एवं पद:</span>
-          <strong class="text-neutral-900">कृष्ण कांत भारद्वाज (Chief Editor & Grievance Officer)</strong>
-        </div>
-        <div>
-          <span class="text-neutral-400 text-xs block mb-0.5">आधिकारिक शिकायत निवारण ईमेल:</span>
-          <a href="mailto:sabkuchhgharbaithenews@gmail.com" class="text-red-600 font-bold hover:underline">sabkuchhgharbaithenews@gmail.com</a>
-        </div>
-        <div class="md:col-span-2">
-          <span class="text-neutral-400 text-xs block mb-0.5">कार्यालय पता:</span>
-          <strong class="text-neutral-900">सब कुछ घर बैठे न्यूज़, ग्राम व पोस्ट: नहल, तहसील: अतरौली, जिला: अलीगढ़, उत्तर प्रदेश - 202280 (202131)</strong>
-        </div>
-      </div>
-      <p class="text-[11px] text-neutral-500">
-        * किसी भी आपत्ति या सुधार हेतु 24 घंटे के भीतर पावती दी जाती है और नियमानुसार 15 कार्यदिवसों में उचित विधिक निस्तारण किया जाता है।
-      </p>
-    </section>
-
   </main>
 
-  <!-- ================= YouTube वीडियो प्लेयर मॉडल ================= -->
-  <div id="videoPlayerModal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4" onclick="closeVideoModal(event)">
-    <div class="bg-neutral-950 max-w-2xl w-full overflow-hidden border border-neutral-800" onclick="event.stopPropagation()">
-      <div class="px-4 py-3 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between gap-3">
-        <span id="videoModalTitle" class="text-xs sm:text-sm font-bold text-white truncate">वीडियो समाचार</span>
-        <button type="button" onclick="closeVideoModal()" class="w-8 h-8 bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold flex items-center justify-center">✕</button>
-      </div>
-      <div class="w-full aspect-video bg-black">
-        <iframe id="videoModalIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= शेयर कार्ड प्रीव्यू व शेयर पॉप-अप ================= -->
-  <div id="shareCardModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4 overflow-y-auto" onclick="closeShareCardModal(event)">
-    <div class="bg-white max-w-lg w-full overflow-hidden shadow-2xl border border-neutral-200 my-auto p-5 space-y-4" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-sm font-extrabold text-neutral-900">न्यूज़ शेयर</h3>
-          <p class="text-[11px] text-neutral-500">फ़ोटो के बिल्कुल नीचे आपकी ब्रांड पट्टी जुड़ गई है</p>
-        </div>
-        <button onclick="closeShareCardModal()" class="w-8 h-8 bg-neutral-200 text-neutral-800 font-bold text-xs">✕</button>
-      </div>
-      <div class="border border-neutral-200 bg-neutral-100 rounded-none overflow-hidden">
-        <img id="generatedPosterPreview" src="" alt="News Share Poster" class="w-full h-auto block rounded-none" />
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="nativeShareImageBtn" class="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
-          WhatsApp / फ़ोन में शेयर करें
-        </button>
-        <a id="downloadPosterLink" download="SKGB_News_Card.png" class="py-3 px-4 bg-neutral-900 hover:bg-black text-white text-xs font-semibold transition">
-          डाउनलोड
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 9. फुटर ================= -->
-  <footer class="py-8 text-xs text-neutral-500 border-t border-neutral-200 bg-white mt-12">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center space-x-3">
-        <img src="skgb.png" alt="SKGB Logo" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
-        <span class="text-neutral-300">|</span>
-        <img src="leadindia.png" alt="Lead India Group" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
-        <div class="text-left">
-          <span class="font-bold text-neutral-800 block">© 2026 सब कुछ घर बैठे न्यूज़ • डिजिटल संवाद नेटवर्क</span>
-          <span class="text-[10px] text-neutral-500 block">In Association with Lead India Group (RNI No. DELHIN/2015/64915)</span>
-        </div>
-      </div>
-      <div class="flex items-center space-x-5 text-xs font-semibold">
-        <a href="#legal-credentials" class="hover:text-red-600 transition">वैधानिक मान्यता</a>
-        <a href="report.html" class="hover:text-red-600 transition">रिपोर्टर लॉगिन</a>
-        <a href="id.html" class="hover:text-red-600 transition">आई-कार्ड सत्यापन</a>
-        <a href="#join-section" class="hover:text-red-600 transition">पंजीकरण</a>
-      </div>
+  <footer class="py-6 text-xs text-neutral-500 border-t border-neutral-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+      <span>© 2026 सब कुछ घर बैठे न्यूज़ • RNI: DELHIN/2015/64915</span>
+      <a href="mobile_news.html" class="font-bold text-emerald-600">mobile news</a>
     </div>
   </footer>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdHR9AimQ-7gwEVL4OKMTDVeZpkCjNvWcszgCVQyRCRCgdpXtIvtUSc5zuHQtMfeh0/exec";
-    let PANCHAYAT_DATA = {};
-    const CUSTOM_BRAND_STRIP_URI = "brand-strip.jpg";
-
-    let loadedNewsList = [];
-    let currentAreaFilter = "ALL";
-    let currentTopicFilter = "ALL";
-    let currentPosterBlob = null;
-    let currentShareCaption = "";
-
-    let heroIndex = 0;
-    const HERO_TOTAL = 5;
-    let touchStartX = 0;
-
-    window.addEventListener("DOMContentLoaded", () => {
-      const now = new Date();
-      const dEl = document.getElementById("todayPortalDate");
-      if (dEl) {
-        dEl.textContent = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
-      }
-      initHeroSwipe();
-      initBlockDropdown();
-      loadPublicApprovedNews();
-    });
-
-
     function openMobileDrawer(e) {
       if (e) e.stopPropagation();
       const d = document.getElementById("mobileNavDrawer");
-      if (d) {
-        d.classList.remove("hidden");
-        d.style.display = "block";
-        document.body.style.overflow = "hidden";
-      }
+      if (d) { d.classList.remove("hidden"); d.style.display = "block"; document.body.style.overflow = "hidden"; }
     }
-
-    function closeMobileDrawer(event) {
-      if (event && event.target !== document.getElementById("mobileNavDrawer") && event.currentTarget !== document.getElementById("mobileNavDrawer")) {
-        // allow explicit button calls without event argument
-        if (event.type === "click" && event.target && event.target.closest("aside") && !event.target.closest("a") && !event.target.closest("button")) {
-          return;
-        }
-      }
+    function closeMobileDrawer() {
       const d = document.getElementById("mobileNavDrawer");
-      if (d) {
-        d.classList.add("hidden");
-        d.style.display = "none";
-        document.body.style.overflow = "";
-      }
-    }
-
-    function goToHeroSlide(idx) {
-      heroIndex = ((idx % HERO_TOTAL) + HERO_TOTAL) % HERO_TOTAL;
-      const track = document.getElementById("heroSlidesTrack");
-      if (track) track.style.transform = `translateX(-${heroIndex * 100}%)`;
-      document.querySelectorAll(".hero-dot").forEach((dot, i) => {
-        dot.className = i === heroIndex
-          ? "hero-dot w-2 h-2 bg-white"
-          : "hero-dot w-2 h-2 bg-white/45";
-      });
-    }
-
-    function nextHeroSlide() { goToHeroSlide(heroIndex + 1); }
-    function prevHeroSlide() { goToHeroSlide(heroIndex - 1); }
-
-    function initHeroSwipe() {
-      const slider = document.getElementById("heroSliderContainer");
-      if (!slider) return;
-      slider.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-      slider.addEventListener("touchend", (e) => {
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 40) {
-          if (diff < 0) nextHeroSlide();
-          else prevHeroSlide();
-        }
-      }, { passive: true });
-    }
-
-    function formatCleanDateTime(rawVal) {
-      if (!rawVal) return "";
-      let s = String(rawVal).trim();
-
-      if (/^\d{10,16}$/.test(s)) {
-        let num = Number(s);
-        if (s.length > 13) num = Math.floor(num / 1000);
-        if (s.length === 10) num = num * 1000;
-        const d = new Date(num);
-        if (!isNaN(d.getTime())) return formatDateObj(d);
-      }
-
-      s = s.replace(/\.000+$/, "").trim();
-
-      const dmy = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
-      if (dmy) {
-        const dd = dmy[1].padStart(2, "0");
-        const mm = dmy[2].padStart(2, "0");
-        const yyyy = dmy[3];
-        if (dmy[4] !== undefined && dmy[5] !== undefined) {
-          return `${dd}/${mm}/${yyyy} ${dmy[4].padStart(2, "0")}:${dmy[5]}`;
-        }
-        return `${dd}/${mm}/${yyyy}`;
-      }
-
-      const ymd = s.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
-      if (ymd) {
-        const yyyy = ymd[1];
-        const mm = ymd[2].padStart(2, "0");
-        const dd = ymd[3].padStart(2, "0");
-        if (ymd[4] !== undefined && ymd[5] !== undefined) {
-          return `${dd}/${mm}/${yyyy} ${ymd[4].padStart(2, "0")}:${ymd[5]}`;
-        }
-        return `${dd}/${mm}/${yyyy}`;
-      }
-
-      const parsed = new Date(s);
-      if (!isNaN(parsed.getTime())) return formatDateObj(parsed);
-      return s;
-    }
-
-    function formatDateObj(d) {
-      const dd = String(d.getDate()).padStart(2, "0");
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const yyyy = d.getFullYear();
-      const hh = String(d.getHours()).padStart(2, "0");
-      const min = String(d.getMinutes()).padStart(2, "0");
-      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
-    }
-
-    let LOCATION_HIERARCHY = {"Aligarh": {"Atrauli": {"Atrauli": ["Ahamadpura", "Alampur Kayasthan", "Bahadurpur Tabyu", "Baharabud", "Baija", "Baimbirpur", "Barhauli", "Bhavigavh", "Bhojpur Ta Lohgarh", "Bidhipur", "Birner", "Chakathal", "Chalaipur", "Chandaula Sujanpur", "Chandauli Buzurg", "Chapauta", "Chaumuhen", "Chaupur Hauj", "Dadar Alupura", "Daud Garhi", "Dhurra Khas Urf Premnagar", "Fazalpur", "Gahtauli Nirmal", "Ganeshpur Govindpur", "Ganiyavali", "Gaon Khera", "Gazipur", "Gijrauli", "Govali", "Haibatpur", "Harbanshpux", "Izzatpur", "Jakhaira", "Jamal Garhi", "Jamanpur", "Jamuna", "Jirauli Dhoom Singh", "Jujharka", "Kadauli", "Kakethal", "Kalyanpur Rani", "Kanakpur", "Kasimpur Gadaipur", "Kazimabad", "Khairabad", "Khanpur Khitauli", "Khedia Bahadur Garhi", "Khedia Rafaytpur", "Khedia Ta Lohgarh", "Kherha Kalyanpur Bhagirathpur", "Kirthala", "Korah Raghupura", "Kunjalpur", "Kunvarpur", "Lohgarh", "Madhupur", "Mahgavan", "Malahpur", "Meer Garhi", "Mohsanpur", "Muhamedpur Badhera", "Nagla Harji", "Nahal", "Narona Akapur", "Nathpur", "Nauari", "Oreni Dalpatpur", "Pahar Garhi", "Panhara Abdulapur", "Panihara", "Pendra", "Pilkhuni", "Raipur Dalpatpur", "Raipur Munzapta", "Rajatau Seupur", "Rajmargpur", "Sahnaul", "Salarpur", "Shekhupur", "Sherpur", "Simthala", "Sindhauli", "Surajpur", "Suratgarh", "Tehara", "Usmanpur"], "Bijauli": ["Alipur Sesai", "Ata", "Bahona Kotra", "Banupura", "Barhauli", "Barhepura", "Barhsara", "Beelpura", "Bhamauri Khurd", "Bhamsoli Hussainpur", "Bhikanpur", "Bijauli", "Bisanpur Bahanpur", "Bulapur", "Chadzulva Govardhanpur", "Chhaugawan", "Dado", "Dari Alawlpur", "Data Choli Buzurg", "Data Choli Khurd", "Dhurra Todarpur", "Dinapur", "Dudhma", "Ganeshpur Tanah", "Gopalpur", "Haivatpur Kotra", "Hamidpur", "Haranpur Kala", "Hardoi", "Harnot Bhojpur", "Hussainpur Shahjadpur", "Kakrali", "Kalyan Nagar", "Kanchanpur", "Kasimpur Khushipur", "Kasimpur Nagri", "Khadawa", "Khiriri Mastipur", "Lahasiki", "Lehra Salempur", "Mandpur", "Maupur Bhaipur", "Muzaffara", "Nagalyia Jahar", "Nagla Aliya", "Narupura Katka", "Palimukimpur", "Pidhaul Mahmodpur", "Pipli", "Pyavali", "Raipur Khas", "Rajgaon", "Ram Nagar", "Rampur Chandiyana", "Ranmochna", "Rasaini", "Saifpur", "Sankra", "Shamaspur", "Shekhupur Satkuna", "Sihani Faridpur", "Sindhauli Khurd", "Singhpur Himmatpur", "Sirsa", "Taraichi", "Tevathu", "Tochhi", "Todar Pur"], "Gangiri": ["Abhaypur Bahlolpur", "Ajmaindher", "Allahdadpur", "Alampur Fatehpur", "Alampur Rani", "Arni", "Bahadurpur Rachoi", "Baikala", "Baikhuvd", "Bajidpur", "Barauli", "Berla", "Bhamori Buzurg", "Bhay", "Bhonai", "Bhuria Majra Rampur", "Bilauna Chitrasi", "Bisora", "Bonal", "Budhari Buzurg", "Burhagaon", "Chhabilpur", "Chharra Rafatpur", "Chitkura", "Datavali", "Dhansari", "Dorai", "Galibpur", "Gangiri", "Habibpur", "Hasanpur", "Hidramai", "Hussainpur Dehmafi", "Ijjathal", "Jirauli", "Kaka Begpur", "Kanaubi", "Kaser", "Kasimpur", "Khersa", "Madzpur", "Majhaula", "Makhdum Nagar", "Malsai", "Manlana Ummedpur", "Maupur Bahadurpur", "Mohkampur Pithan", "Mudhall", "Muniya Mazra Kaser", "Nabivpur", "Nah", "Naugavan", "Nausha", "Ninamai Ojipur", "Paheripur", "Paindra Nawabpur", "Paraura", "Phusavali", "Piploi", "Puraini Ismailpur", "Rahmapur", "Rajmau", "Rampur Mazra Bhuriya", "Rukhala", "Salgavan", "Samena Tatarpur", "Satarapur", "Shadipur Kamrua", "Shahjahanbad", "Shahjahanpur Vaijana", "Sidhauli Kalan", "Sihavali", "Sikarna", "Sirauli", "Sunhara", "Sunpehar Edalpur", "Tandauli", "Tikari", "Tikta", "Uttra"]}}, "Agra": {"Agra": {"Akola": ["Abhaypura", "Akhbai", "Akola", "Bain Khera", "Balhera", "Baman", "Baroda Sadar", "Basai Bobla", "Basaia Raimol", "Basarai Chahar", "Basia Jotiraj", "Chainkora", "Davli", "Gahara Kalan", "Gahara Khurd", "Gamari", "Ikram Nagar", "Jain Gara", "Jarua Katra", "Karahara", "Khera Bhagor", "Kheria", "Lalau", "Malpura", "Maniyan", "Mankenda", "Nagla Sikarwar", "Nahchani", "Pinani Ramnagar", "Salemabad", "Siroli", "Ujarai", "Bagha Soniga", "Dhanauli", "Jitora", "Sagunapur", "Naraul", "Khal"], "Barauli Ahir": ["Akbarpur", "Bad", "Bagda", "Bahenta", "Bamrauli Katara", "Barauli Ahir", "Barauli Gujar", "Bhandai", "Bijhamai", "Bilahani", "Bisarna", "Bishara Kalan", "Bishari Bhand", "Budhana Mustkil", "Budhera", "Chamrauli", "Deori", "Digner", "Etmadpur Madra", "Gangraua", "Gutla", "Hingot Kheria", "Ikthar", "Itaura", "Kaboolpur", "Kahrai", "Kakrari", "Kakua", "Kalal Kheria", "Kalika Nagla", "Karmana Mustkil", "Kaulakha", "Kuan Khera", "Kundol", "Kuthawati", "Lakavali", "Lodhai", "Mahua Khera", "Mehra Naharganj", "Nadauta", "Nainana-brahman", "Naubari", "Pachgain Khera", "Pawawali", "Rajrai", "Rohta", "Saimari", "Salemabad", "Samogar Mustkil", "Shyamo", "Tanora Nurpur Mustkil", "Tora", "Nainana Jat", "Islampur", "Ghamota", "Mayapur", "Bajhera", "Sarbatpura", "Bhahai"], "Bichpuri": ["Angoothi", "Artauni", "Bamrauli Ahir", "Barara", "Bichpuri", "Chauhatna", "Dehtora", "Deoretha", "Garhsani", "Jaupura", "Kalwari", "Khallauwa", "Khaspur Mustkil", "Lakhanpur", "Laramada", "Manghatai", "Midhakur", "Mohammadpur", "Patholi", "Sadarban", "Sahara", "Sucheta", "Sunari", "Swami Mustkil", "Tapara", "Baipur Mustkil", "Jakhoda", "Sutendi", "Nanpur", "Azizpur"]}, "Etmadpur": {"Etmadpur": ["Agwar Khas", "Aharan", "Amanabad", "Arela", "Bahrampur", "Barhan", "Benai Kalan", "Bhikanpur Bakarpur", "Biruni", "Chaoli", "Chirhauli", "Chuharpur", "Dharera", "Garhibachchi", "Jampur", "Kheri Aru", "Kurgawan Khokar", "Lakhna Mai", "Mitaoli", "Mukhwar", "Murthar Alipur", "Nagla Bari", "Nagla Beal", "Nagla Mani", "Nagla Pachauri", "Nagla Sarup", "Nagla Tulsi", "Nayabans", "Nawal Pur", "Saifuddinpur", "Sarai Jairam", "Sawai", "Siktara", "Sujanpur", "Surehra (must.)", "Tamachgarh", "Tehu", "Yusufpur", "Rasulpur", "Jamalnagar Bhains", "Biharipur", "Mohisinabad", "Kharkana", "Nagla Gola", "Nagala Mahasingh", "Sataul", "Nagla Sirj"], "Khandauli": ["Anwal Khera", "Bailoth", "Baman", "Bandhanu", "Bhagupur", "Chaugan", "Chaukra", "Dhaurra", "Dhorau", "Gijauli Mustkil", "Gurha", "Hasanpur", "Hazipur", "Khanda", "Khandauli", "Khandia", "Kuberpur", "Malupur", "Mundi Jahangirpur", "Nadau", "Naharra", "Nekpur", "Pant Khara", "Pesai", "Poiya", "Rahan Kalan", "Raipur", "Ramnagar Khandauli", "Roopdhandu", "Sarai Day Ruppa", "Semra", "Seora", "Sherkhan", "Sorai", "Ujrai", "Uncha Agarpur", "Usmanpur", "Kheriya Khandauli", "Rahan Khudra", "Gadpura", "Parihar"]}, "Kiraoli": {"Achhnera": ["Abhaudopura", "Akabara", "Ardaya", "Arrua Khas", "Arsena", "Atus", "Babrod", "Barauli", "Bastai", "Bhilawati", "Biara", "Bidhapur", "Chhae Pokhar", "Dhanoli", "Fatehpura", "Gadi Candarman", "Garhima", "Gobra", "Gopau", "Hansela", "Janutha", "Jharoti", "Kachaura", "Kathawari", "Kharbai", "Khera Bakanda", "Khera Sadhan", "Kitham", "Kukathala", "Loh Karera", "Mahuar", "Mai", "Mangarol Gujar", "Mangaroli Jat", "Mangura", "Mubarikpur", "Muranda", "Nagar", "Nagla Arua", "Panwari", "Puramana", "Raibha", "Raipura Ahir", "Runkata", "Sahai", "Sakatpur", "Sandhan", "Sehta", "Singma", "Anganpur", "Basaia Rajput", "Bhandiri"], "Fatehpur Sikri": ["Arhera", "Aulenda", "Badanpur", "Banpur", "Baseri Kazi", "Bharhkol", "Bho Pur", "Chauma Shahpur", "Churiyari", "Dabar", "Daudpur", "Daultabad", "Deonari", "Deorentha", "Didhwar", "Doora", "Dulhara", "Gothara", "Gurki Mandi", "Jahanpur", "Jajauli", "Jajau", "Jautana", "Karahi", "Khera Jat", "Korai", "Mahdav", "Mai Bujurg", "Malikpur", "Mandi Mirza Khan", "Mandoli", "Nagla Baharwati", "Nagla Mangoli", "Nagla Sarai", "Ninbaya", "Pali Kiraoli", "Patsal", "Rasulpur Kiraoli", "Rojauli", "Sahanpur", "Samara", "Santha", "Sarsa", "Sika Rauda", "Sikri Hissa IV", "Singarpur", "Sirauli", "Sonothi", "Tajpur Nagariya", "Teekri", "Tehra Rawat", "Undera", "Badrauli", "Gujarpura", "Surothi", "Nurpur"]}, "Kheragarh": {"Jagner": ["Baghour", "Bamnai Kalan", "Bargawan Buzurg", "Barigwama Khurd", "Basai Jagner", "Bazidpur", "Bhara", "Bidhouli Jagner", "Chandsora", "Dahgawan", "Dhanina", "Ghaskata", "Gugawand", "Meoli", "Nagla Kasimpur", "Nagla Virbhan", "Nauni", "Nayagaon", "Nimena", "Pipretha", "Richhoha", "Sarendhi", "Singaicha", "Singrawali", "Soni Khera", "Tantpur", "Udena", "Jalalpur", "Chachond", "Garhi Karimpur", "Kathumari", "Bhawanpura"], "Kheragarh": ["Ata", "Aurangpur", "Ayela", "Bakalpur", "Basai Kheragarh", "Beesalpur", "Beri Chahar", "Bhaker", "Bhenson", "Bidhauli Kheragarh", "Bishrampur", "Burhera", "Cheet", "Dankasa", "Digrauta", "Dungarwala", "Ghusiana", "Gorau", "Kagarol", "Khanpur", "Kulhara", "Lakhanpura", "Lalpur", "Mahua Khera", "Nagla Duleh Khan", "Pahadi Kalan", "Rasulpur", "Rithori", "Salahnagar Barbar", "Sarenda", "Sitouli", "Soun", "Untgiri", "Danda", "Roodhau", "Bhilawali"], "Saiyan": ["Basai Kalan", "Biraharu", "Birai", "Bisahara", "Brithala", "Chitapur", "Garsan", "Goharra", "Hironda", "Iradat Nagar", "Jajau", "Jonai", "Khedia", "Kukawar", "Ladukhera", "Lahchora", "Mahao", "Mahdewa", "Mihawa", "Mukhrai", "Murkia", "Nadim", "Nagla Inami", "Nagla Mohare", "Pachmori", "Panota", "Pusenta", "Raghupura", "Rahalai", "Rajpura", "Saiyan", "Siarmau", "Sikandar Pur", "Silokhar", "Sonra", "Taharpur", "Tehra", "Thapenra", "Sherpur", "Darki", "Shahpur Nadim", "Mohanpur", "Mangalpur Bantara", "Bhidavali"]}, "Fatehabad": {"Fatehabad": ["Aie", "Bamrauli", "Barna", "Basai", "Begampur", "Bhalokhara", "Bharapur", "Bhikanpur", "Bichola", "Biloni", "Bilpura", "Chamrauli", "Dhimsiri", "Garhi Udairaj", "Gari Daryab", "Gubrauth", "Himayunpur Edoin", "Humayonpur Gujar", "Jagraj Pura", "Jarari", "Jatpura", "Kalayan Pur", "Kanharpura", "Khandar", "Maharajpur", "Mahra Chaudhri", "Maraina", "Mewali Kalan", "Mewali Khurd", "Mithpura", "Mohammadpur", "Murawal", "Musepura", "Mutawai", "Nagar", "Nagar Chand", "Nagariya", "Nagla Haji", "Nagla Mawai", "Nibohra", "Nichakhera", "Paliya", "Paroli Sikarwar", "Penti Khera", "Pratap Pura", "Ramgarh", "Rampura", "Ran Pura", "Rasulpur", "Rihauli", "Ruppur", "Salempur Ghankar", "Salempur Muria", "Sankuri Kalan", "Sarangpur", "Shahved", "Sikrara", "Swara", "Tarauli Gujar", "Tiwaha", "Wazidpur", "Arrji Paliya", "Bihari", "Ujhaoli", "Koomppura", "Sankuri Khurd", "Silauli", "Fatehabad Rural", "Behri", "Dhaurra"], "Shamsabad": ["Bakalpur", "Banguri", "Barobara Kalan", "Barobara Khurd", "Bhanpura", "Bisauri Gaurwa", "Chitaura", "Dabari", "Dhanaula Kalan", "Dauki", "Etmadpur Ajnera", "Gubrari", "Gurha", "Himayunpur Rohai", "Hirner Nawadakhera", "Inayatpur", "Isauli", "Jarauli", "Karaudhna", "Kolara Kalan", "Kolara Khurd", "Kolari", "Kurra Chitterpur", "Lahar Patti", "Lahara", "Lakhurani", "Lohari", "Loheta", "Maharampur", "Mirpur", "Mubarikpur", "Mutnai", "Muzaffarpur", "Nagla Bhikki", "Nagla Dhir", "Nagla Patam", "Patti Shaikhupur", "Pauser", "Phulpur", "Qutubpur Rohai", "Rohai Khas", "Sewala Gorawa", "Shahpur Toola", "Siktara", "Singaicha", "Sudhrai", "Thana Shankar Dwari", "Thap Khargh", "Thap Mahadwari", "Therai", "Tondra", "Uncha", "Usara Gadi", "Shekhupur", "Gadoli Kalan", "Surajpura", "Tor", "Sewla Ahir", "Gooharpur"]}, "Bah": {"Bah": ["Abhaypura", "Badous", "Bamroli", "Basoni", "Bateshwar", "Bhadroli", "Bichoula", "Bitholi", "Chamraua", "Changoli", "Chousingi", "Derak", "Dodapura", "Emanpura", "Gonsili", "Gopal Pura", "Gungawali", "Hingot Khera", "Itaili", "Jarar", "Kalinjar", "Kenjra", "Kunwar Kheda", "Kwaari", "Lakhanpur Khalsa", "Mai", "Mangadpur", "Narholi", "Parbatipura", "Pharaira", "Pharairi", "Raipura Bhadoriya", "Rajpura", "Rampur Chandrasaini", "Rudmuli", "Sannpura", "Sidhaoli", "Simrahi", "Sunsar", "Tarson", "Veri", "Vijoli", "Vikarampur", "Zebara", "Barah", "Siyainch", "Pratap Pura", "Mudiyapura", "Padkoli", "Bhartar"], "Jaitpur Kalan": ["Amahi", "Badagaon", "Bithona", "Chitrahar", "Chourangahar", "Fatehpura", "Gadhbar", "Gadhia Pratappura", "Garhi Baroli", "Jaitpura Kalan", "Kachora Ghat", "Kamtari", "Karanpura", "Khera Rathor", "Khilawali", "Khohri", "Kookapur", "Korath", "Kyari", "Madhepura", "Mahua", "Maloni", "Mau", "Mukutpura", "Nadgawan", "Nahtoli", "Naugawan", "Nayepura", "Paharpura", "Pai", "Parana", "Pyarampura", "Richhapura", "Rooppura", "Sajaiti", "Samaramau", "Shahapur Brahaman", "Shahapur Goojar", "Sujanpura", "Udaypur Kalan", "Udhannapura", "Bedpura", "Garhi Rampra", "Chorangabehar", "Chandrapura"], "Pinahat": ["Arjun Pura", "Arnota", "Baghrena", "Balai", "Barenda", "Basai Arela", "Bhari Nagla", "Gajoura", "Husainpura", "Kankar Kheda", "Karkoli", "Kherdanda", "Kiyori", "Kukthari", "Ladhavapura", "Manikpura", "Manona", "Nagla Dalel", "Ondh", "Paprinagar", "Pidhora", "Rajaura", "Ratauti", "Reha", "Sabora", "Seha", "Serab", "Sikthara", "Sutahari", "Udaypur Khalsa", "Umretha", "Utsana", "Vipraoli", "Shahpur Khalsa", "Basai Bhadoriya", "Chachiha"]}}};
-
-    function initBlockDropdown() {
-      const cb = "locCb_" + Date.now();
-      window[cb] = function(res) {
-        delete window[cb];
-        const old = document.getElementById("jsonp_loc");
-        if (old) old.remove();
-        if (res && res.hierarchy && Object.keys(res.hierarchy).length > 0) {
-          LOCATION_HIERARCHY = res.hierarchy;
-        }
-      };
-      const s = document.createElement("script");
-      s.id = "jsonp_loc";
-      s.src = `${SCRIPT_URL}?action=getLocations&callback=${cb}`;
-      document.body.appendChild(s);
-    }
-
-    function onDistrictChange() {
-      const dist = document.getElementById("regDistrict").value;
-      const tahSel = document.getElementById("regTahsilSelect");
-      const blkSel = document.getElementById("regBlock");
-      const gpSel = document.getElementById("regPanchayat");
-      const customBox = document.getElementById("customIndiaLocationBox");
-
-      tahSel.innerHTML = `<option value="">— तहसील चुनें —</option>`;
-      blkSel.innerHTML = `<option value="">— पहले तहसील चुनें —</option>`;
-      gpSel.innerHTML = `<option value="">— पहले ब्लॉक चुनें —</option>`;
-
-      if (dist === "Other") {
-        customBox.classList.remove("hidden");
-        tahSel.innerHTML = `<option value="All India / Other">अन्य तहसील (All India)</option>`;
-        blkSel.innerHTML = `<option value="All India / Other">अन्य ब्लॉक / क्षेत्र</option>`;
-        gpSel.innerHTML = `<option value="All India / Other">कस्टम ग्राम पंचायत / इकाई</option>`;
-        return;
-      } else {
-        customBox.classList.add("hidden");
-      }
-
-      if (dist && LOCATION_HIERARCHY[dist]) {
-        Object.keys(LOCATION_HIERARCHY[dist]).forEach(tah => {
-          const opt = document.createElement("option");
-          opt.value = tah;
-          opt.textContent = tah;
-          tahSel.appendChild(opt);
-        });
-      }
-    }
-
-    function onTahsilChange() {
-      const dist = document.getElementById("regDistrict").value;
-      const tah = document.getElementById("regTahsilSelect").value;
-      const blkSel = document.getElementById("regBlock");
-      const gpSel = document.getElementById("regPanchayat");
-
-      blkSel.innerHTML = `<option value="">— ब्लॉक चुनें —</option>`;
-      gpSel.innerHTML = `<option value="">— पहले ब्लॉक चुनें —</option>`;
-
-      if (dist && tah && LOCATION_HIERARCHY[dist] && LOCATION_HIERARCHY[dist][tah]) {
-        Object.keys(LOCATION_HIERARCHY[dist][tah]).forEach(blk => {
-          const opt = document.createElement("option");
-          opt.value = blk;
-          opt.textContent = blk;
-          blkSel.appendChild(opt);
-        });
-      }
-    }
-
-    function onBlockChange() {
-      const dist = document.getElementById("regDistrict").value;
-      const tah = document.getElementById("regTahsilSelect").value;
-      const blk = document.getElementById("regBlock").value;
-      const gpSel = document.getElementById("regPanchayat");
-
-      gpSel.innerHTML = `<option value="">— ग्राम पंचायत चुनें —</option>`;
-      if (dist && tah && blk && LOCATION_HIERARCHY[dist] && LOCATION_HIERARCHY[dist][tah] && LOCATION_HIERARCHY[dist][tah][blk]) {
-        LOCATION_HIERARCHY[dist][tah][blk].forEach(gp => {
-          const opt = document.createElement("option");
-          opt.value = gp;
-          opt.textContent = gp;
-          gpSel.appendChild(opt);
-        });
-      }
-    }
-
-    function selectRoleAndScroll(roleVal) {
-      document.getElementById("regRole").value = roleVal;
-      document.getElementById("join-section").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function formatCleanLocation(panchayat, block, district) {
-      const p = String(panchayat || "").trim();
-      const b = String(block || "").trim();
-      const d = String(district || "").trim();
-      if (/^atrauli$/i.test(b) || b === "अतरौली") {
-        return p && p !== b ? `${p}, अतरौली, Aligarh` : "अतरौली, Aligarh";
-      }
-      if (d && /^agra$/i.test(d)) {
-        return p ? `${p}, ${b ? b + ", " : ""}Agra` : (b ? `${b}, Agra` : "Agra");
-      }
-      if (p && b && p !== b) return `${p}, ${b}${d ? ", " + d : ""}`;
-      return p || b || d || "";
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function setAreaFilter(areaKey) {
-      currentAreaFilter = areaKey;
-      document.querySelectorAll(".area-nav-btn").forEach(btn => {
-        const isActive = btn.getAttribute("data-area") === areaKey;
-        btn.className = isActive
-          ? "area-nav-btn w-full text-left px-3 py-2 text-xs font-semibold bg-neutral-900 text-white flex items-center justify-between transition"
-          : "area-nav-btn w-full text-left px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 flex items-center gap-2 transition";
-      });
-      document.querySelectorAll(".area-pill").forEach(btn => {
-        const isActive = btn.getAttribute("data-area") === areaKey;
-        btn.className = isActive
-          ? "area-pill px-3 py-1 text-xs font-bold bg-neutral-900 text-white shrink-0"
-          : "area-pill px-3 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 shrink-0";
-      });
-      renderFilteredNewsCards();
-    }
-
-    function setTopicFilter(topicKey) {
-      currentTopicFilter = topicKey;
-      document.querySelectorAll(".topic-nav-btn").forEach(btn => {
-        const isActive = btn.getAttribute("data-topic") === topicKey;
-        btn.className = isActive
-          ? "topic-nav-btn px-3 py-1 text-xs font-bold bg-neutral-900 text-white shrink-0"
-          : "topic-nav-btn px-3 py-1 text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100 shrink-0";
-      });
-      renderFilteredNewsCards();
-    }
-
-    function renderSidebarHeadlines(newsArr) {
-      const box = document.getElementById("sidebarTopHeadlines");
-      if (!box) return;
-      if (!newsArr || newsArr.length === 0) {
-        box.innerHTML = `<div class="ref-card rounded-none p-4 text-xs text-neutral-400">अभी कोई सुर्खी प्रकाशित नहीं है।</div>`;
-        return;
-      }
-      box.innerHTML = newsArr.slice(0, 4).map((item) => {
-        const dtClean = formatCleanDateTime(item.dateTime);
-        return `
-          <div class="ref-card rounded-none overflow-hidden bg-white">
-            ${item.photoUrl
-              ? `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block border-b border-neutral-200">
-                   <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-28 object-cover block rounded-none" />
-                 </a>`
-              : ``
-            }
-            <div class="p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] text-neutral-400 font-semibold">
-                <span class="text-red-700">${escapeHtml(item.panchayat || 'क्षेत्रीय')}</span>
-                <span>${escapeHtml(dtClean)}</span>
-              </div>
-              <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block text-xs font-extrabold text-neutral-900 hover:text-red-600 leading-snug">
-                ${escapeHtml(item.headline)}
-              </a>
-              <p class="text-[11px] text-neutral-600 line-clamp-2 leading-relaxed">
-                ${escapeHtml(item.body)}
-              </p>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderFilteredNewsCards() {
-      const grid = document.getElementById("publicNewsGrid");
-      const badge = document.getElementById("countAllBadge");
-      if (badge) badge.textContent = String(loadedNewsList.length);
-
-      const filtered = loadedNewsList
-        .map((item, originalIdx) => ({ item, originalIdx }))
-        .filter(({ item }) => {
-          const b = String(item.block || "").toLowerCase();
-          const d = String(item.district || "").toLowerCase();
-          const t = String(item.tahsil || "").toLowerCase();
-          const combined = `${d} ${t} ${b}`;
-          let areaMatch = true;
-          if (currentAreaFilter === "Other") {
-            areaMatch = !combined.includes("atrauli") && !combined.includes("अतरौली") &&
-                        !combined.includes("bijauli") && !combined.includes("बिजौली") &&
-                        !combined.includes("gangiri") && !combined.includes("गंगीरी") &&
-                        !combined.includes("aligarh") && !combined.includes("अलीगढ़") &&
-                        !combined.includes("agra") && !combined.includes("आगरा");
-          } else if (currentAreaFilter === "Aligarh" || currentAreaFilter === "Atrauli") {
-            areaMatch = combined.includes("atrauli") || combined.includes("अतरौली") || combined.includes("aligarh") || combined.includes("अलीगढ़") || combined.includes("bijauli") || combined.includes("gangiri");
-          } else if (currentAreaFilter === "Bijauli") {
-            areaMatch = b.includes("bijauli") || b.includes("बिजौली");
-          } else if (currentAreaFilter === "Gangiri") {
-            areaMatch = b.includes("gangiri") || b.includes("गंगीरी");
-          } else if (currentAreaFilter === "Agra") {
-            areaMatch = combined.includes("agra") || combined.includes("आगरा");
-          }
-
-          let topicMatch = true;
-          if (currentTopicFilter !== "ALL") {
-            topicMatch = String(item.category || "").includes(currentTopicFilter);
-          }
-
-          return areaMatch && topicMatch;
-        });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full ref-card rounded-none p-8 text-center">
-            <h3 class="text-sm font-bold text-neutral-900">इस फ़िल्टर में अभी कोई प्रकाशित खबर उपलब्ध नहीं है</h3>
-            <p class="text-xs text-neutral-500 mt-1 max-w-md mx-auto">
-              जैसे ही सत्यापित संवाददाता इस क्षेत्र या विषय की रिपोर्ट भेजेंगे और डेस्क से अप्रूव होगी, वह यहाँ तुरंत दिखेगी।
-            </p>
-            <a href="report.html" class="inline-block mt-4 px-4 py-2 bg-neutral-900 text-white text-xs font-semibold">
-              रिपोर्टर लॉगिन करके खबर भेजें →
-            </a>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(({ item, originalIdx }) => {
-        const dtClean = formatCleanDateTime(item.dateTime);
-        const vidId = extractYouTubeId(item.youtubeUrl || item.videoUrl || item.ytUrl || "");
-
-        return `
-          <article class="ref-card rounded-none overflow-hidden bg-white">
-            <!-- चैनल / पब्लिशर हेडर व दिनांक -->
-            <div class="px-3.5 py-2 bg-neutral-50 border-b border-neutral-200/80 flex items-center justify-between gap-2 text-[10px]">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <img src="skgb.png" alt="सब कुछ घर बैठे न्यूज़" class="h-4 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
-                <span class="font-extrabold text-neutral-900 truncate">सब कुछ घर बैठे न्यूज़</span>
-              </div>
-              <span class="text-neutral-500 font-medium shrink-0">${escapeHtml(dtClean)}</span>
-            </div>
-
-            <!-- कॉम्पैक्ट कार्ड बॉडी: ऊपर श्रेणी + स्थान + रिपोर्टर नाम, नीचे हेडलाइन, विवरण, आगे पढ़ें व दाएँ फ़ोटो + सिंगल शेयर सिंबल -->
-            <div class="p-3.5 flex items-start justify-between gap-3">
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]">
-                  <span class="font-bold text-red-700">${escapeHtml(item.category || 'समाचार')}</span>
-                  <span class="text-neutral-300">•</span>
-                  <span class="text-neutral-500 font-semibold">${escapeHtml(formatCleanLocation(item.panchayat, item.block, item.district))}</span>
-                  <span class="text-neutral-300">•</span>
-                  <span class="text-neutral-600 font-semibold inline-flex items-center gap-1">
-                    <svg class="w-3 h-3 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                    </svg>
-                    <span>${escapeHtml(item.reporterName || 'संवाददाता')}</span>
-                  </span>
-                </div>
-
-                <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="block group border-b border-neutral-200 pb-2">
-                  <h3 class="text-sm sm:text-base font-extrabold text-neutral-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                    ${escapeHtml(item.headline)}...
-                  </h3>
-                </a>
-
-                <p class="text-xs text-neutral-600 leading-relaxed line-clamp-2 pt-0.5">
-                  ${escapeHtml(item.body)}
-                </p>
-
-                <div class="flex items-center justify-between pt-0.5">
-                  <a href="news.html?id=${encodeURIComponent(item.id || '')}" class="inline-block text-xs font-bold text-red-600 hover:underline">
-                    आगे पढ़ें →
-                  </a>
-                  ${!item.photoUrl
-                    ? `<button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="p-1 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
-                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                           <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
-                         </svg>
-                       </button>`
-                    : ``
-                  }
-                </div>
-              </div>
-
-              ${item.photoUrl
-                ? `<div class="flex flex-col items-end gap-1.5 shrink-0">
-                     ${vidId
-                       ? `<button type="button" onclick="openYouTubeModal(${originalIdx})" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none relative group block">
-                            <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                            <span class="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/25 transition">
-                              <span class="w-9 h-9 rounded-full bg-black/65 border border-white/85 flex items-center justify-center text-white">
-                                <svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                              </span>
-                            </span>
-                          </button>`
-                       : `<a href="news.html?id=${encodeURIComponent(item.id || '')}" class="w-28 sm:w-32 h-20 sm:h-24 overflow-hidden border border-neutral-200 bg-neutral-100 rounded-none block">
-                            <img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.headline)}" class="w-full h-full object-cover block rounded-none" />
-                          </a>`
-                     }
-                     <button type="button" onclick="generateAndOpenSharePoster(${originalIdx})" aria-label="शेयर करें" class="p-1 text-neutral-500 hover:text-neutral-800 transition cursor-pointer">
-                       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                         <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
-                       </svg>
-                     </button>
-                   </div>`
-                : ``
-              }
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function extractYouTubeId(rawUrl) {
-      if (!rawUrl) return "";
-      const u = String(rawUrl).trim();
-      if (!u) return "";
-      const m = u.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      if (m && m[1]) return m[1];
-      if (/^[A-Za-z0-9_-]{11}$/.test(u)) return u;
-      return "";
-    }
-
-    function openYouTubeModal(index) {
-      const item = loadedNewsList[index];
-      if (!item) return;
-      const vidId = extractYouTubeId(item.youtubeUrl || item.videoUrl || item.ytUrl || "");
-      if (!vidId) return;
-      document.getElementById("videoModalTitle").textContent = item.headline || "वीडियो समाचार";
-      document.getElementById("videoModalIframe").src = `https://www.youtube.com/embed/${encodeURIComponent(vidId)}?autoplay=1&rel=0`;
-      document.getElementById("videoPlayerModal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeVideoModal(event) {
-      if (event && event.target !== document.getElementById("videoPlayerModal")) return;
-      document.getElementById("videoPlayerModal").classList.add("hidden");
-      document.getElementById("videoModalIframe").src = "";
-      document.body.style.overflow = "";
-    }
-
-    function loadPublicApprovedNews() {
-      const cb = "publicNewsCb_" + Date.now();
-      window[cb] = function(res) {
-        delete window[cb];
-        const old = document.getElementById("jsonp_pubnews");
-        if (old) old.remove();
-
-        loadedNewsList = (res && res.news) ? res.news : [];
-        if (loadedNewsList.length > 0) {
-          const tEl = document.getElementById("tickerTextStrip");
-          if (tEl) { const titles = loadedNewsList.slice(0, 4).map(n => n.headline).filter(Boolean); if (titles.length) tEl.textContent = titles.join("   •   "); }
-        }
-        renderSidebarHeadlines(loadedNewsList);
-        renderFilteredNewsCards();
-      };
-
-      const s = document.createElement("script");
-      s.id = "jsonp_pubnews";
-      s.src = `${SCRIPT_URL}?action=getApprovedNews&callback=${cb}`;
-      document.body.appendChild(s);
-    }
-
-    function loadImageSafely(url, useCors = true) {
-      return new Promise((resolve) => {
-        if (!url) return resolve(null);
-        const img = new Image();
-        if (useCors) img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => {
-          if (useCors) loadImageSafely(url, false).then(resolve);
-          else resolve(null);
-        };
-        img.src = url;
-      });
-    }
-
-    async function generateAndOpenSharePoster(index) {
-      const item = loadedNewsList[index];
-      if (!item) return;
-
-      const cleanArticleUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "news.html")}?id=${encodeURIComponent(item.id || "")}`;
-      currentShareCaption = `*${item.headline}*\n${item.panchayat || ""}${item.block ? ", " + item.block : ""}\nपूरा समाचार यहाँ पढ़ें:\n${cleanArticleUrl}`;
-
-      const width = 900;
-      const photoHeight = 540;
-      const stripHeight = 65;
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = photoHeight + stripHeight;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const newsImg = await loadImageSafely(item.photoUrl, true);
-      if (newsImg) {
-        const imgRatio = newsImg.width / newsImg.height;
-        const targetRatio = width / photoHeight;
-        let sx = 0, sy = 0, sw = newsImg.width, sh = newsImg.height;
-        if (imgRatio > targetRatio) {
-          sw = newsImg.height * targetRatio;
-          sx = (newsImg.width - sw) / 2;
-        } else {
-          sh = newsImg.width / targetRatio;
-          sy = (newsImg.height - sh) / 2;
-        }
-        try {
-          ctx.drawImage(newsImg, sx, sy, sw, sh, 0, 0, width, photoHeight);
-        } catch (err) {
-          ctx.fillStyle = "#171717";
-          ctx.fillRect(0, 0, width, photoHeight);
-        }
-      } else {
-        ctx.fillStyle = "#171717";
-        ctx.fillRect(0, 0, width, photoHeight);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 32px 'Noto Sans Devanagari', sans-serif";
-        ctx.fillText(String(item.headline || "सब कुछ घर बैठे न्यूज़").slice(0, 44), 40, photoHeight / 2);
-      }
-
-      const customStripImg = await loadImageSafely(CUSTOM_BRAND_STRIP_URI, false);
-      if (customStripImg) {
-        ctx.drawImage(customStripImg, 0, photoHeight, width, stripHeight);
-      }
-
-      try {
-        const dataUrl = canvas.toDataURL("image/png");
-        document.getElementById("generatedPosterPreview").src = dataUrl;
-        document.getElementById("downloadPosterLink").href = dataUrl;
-        canvas.toBlob((blob) => { currentPosterBlob = blob; }, "image/png");
-      } catch (err) {
-        ctx.fillStyle = "#171717";
-        ctx.fillRect(0, 0, width, photoHeight);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 32px 'Noto Sans Devanagari', sans-serif";
-        ctx.fillText(String(item.headline || "").slice(0, 44), 40, photoHeight / 2);
-        if (customStripImg) ctx.drawImage(customStripImg, 0, photoHeight, width, stripHeight);
-        const fallbackUrl = canvas.toDataURL("image/png");
-        document.getElementById("generatedPosterPreview").src = fallbackUrl;
-        document.getElementById("downloadPosterLink").href = fallbackUrl;
-        canvas.toBlob((blob) => { currentPosterBlob = blob; }, "image/png");
-      }
-
-      document.getElementById("nativeShareImageBtn").onclick = async function() {
-        if (currentPosterBlob && navigator.share && navigator.canShare) {
-          const file = new File([currentPosterBlob], "SKGB_News_Card.png", { type: "image/png" });
-          const shareData = {
-            files: [file],
-            title: item.headline || "सब कुछ घर बैठे न्यूज़",
-            text: currentShareCaption
-          };
-          if (navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share(shareData);
-              return;
-            } catch (e) {}
-          }
-        }
-        window.open(`https://wa.me/?text=${encodeURIComponent(currentShareCaption)}`, "_blank");
-      };
-
-      document.getElementById("shareCardModal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeShareCardModal(event) {
-      if (event && event.target !== document.getElementById("shareCardModal")) return;
-      document.getElementById("shareCardModal").classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeVideoModal();
-        closeShareCardModal();
-      }
-    });
-
-    function submitJoinApplication(e) {
-      e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const mobile = document.getElementById("regMobile").value.trim().replace(/\D/g, "");
-      const role = document.getElementById("regRole").value;
-      let district = document.getElementById("regDistrict").value;
-      let tehsil = document.getElementById("regTahsilSelect").value;
-      let block = document.getElementById("regBlock").value;
-      let panchayat = document.getElementById("regPanchayat").value;
-
-      if (district === "Other") {
-        const cDist = document.getElementById("customDistrictInput").value.trim();
-        const cPanch = document.getElementById("customPanchayatInput").value.trim();
-        if (!cDist || !cPanch) {
-          alert("कृपया अपने राज्य/ज़िले और ग्राम पंचायत/इकाई का विवरण दर्ज करें।");
-          return;
-        }
-        district = cDist;
-        tehsil = cPanch;
-        block = cPanch;
-        panchayat = cPanch;
-      }
-
-      if (mobile.length !== 10) {
-        alert("कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें।");
-        return;
-      }
-
-      const btn = document.getElementById("regSubmitBtn");
-      const fb = document.getElementById("regFeedback");
-      btn.disabled = true;
-      btn.innerText = "आवेदन दर्ज हो रहा है...";
-
-      const cb = "regCb_" + Date.now();
-      window[cb] = function(res) {
-        delete window[cb];
-        const old = document.getElementById("jsonp_reg");
-        if (old) old.remove();
-
-        btn.disabled = false;
-        btn.innerText = "आवेदन सुरक्षित दर्ज करें →";
-        fb.classList.remove("hidden");
-
-        if (res && res.success) {
-          fb.innerHTML = `
-            <div class="p-4 bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-              <strong>आवेदन सफलतापूर्वक प्राप्त हुआ।</strong>
-              <p class="mt-1">आपका विवरण संपादकीय डेस्क को भेज दिया गया है। स्थिति जाँचने के लिए <a href="id.html?mobile=${mobile}" class="underline font-bold text-red-700">यहाँ क्लिक करें</a>।</p>
-            </div>`;
-          document.getElementById("joinForm").reset();
-        } else {
-          fb.innerHTML = `
-            <div class="p-4 bg-amber-50 border border-amber-300 text-xs text-amber-900">
-              <strong>सूचना:</strong> ${res.message || "पंजीकरण पूरा नहीं हो सका।"}
-              <div class="mt-2">
-                <a href="id.html?mobile=${mobile}" class="underline font-bold text-red-700">अपनी वर्तमान स्थिति जाँचें →</a>
-              </div>
-            </div>`;
-        }
-      };
-
-      const url = `${SCRIPT_URL}?action=register&name=${encodeURIComponent(name)}&mobile=${encodeURIComponent(mobile)}&role=${encodeURIComponent(role)}&district=${encodeURIComponent(district)}&tahsil=${encodeURIComponent(tehsil)}&block=${encodeURIComponent(block)}&panchayat=${encodeURIComponent(panchayat)}&callback=${cb}`;
-      const s = document.createElement("script");
-      s.id = "jsonp_reg";
-      s.src = url;
-      document.body.appendChild(s);
+      if (d) { d.classList.add("hidden"); d.style.display = "none"; document.body.style.overflow = ""; }
     }
   </script>
 </body>

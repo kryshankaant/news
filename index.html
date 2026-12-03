@@ -84,27 +84,32 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- ================= 1. हेडर (बाईं ओर 3-लाइन मेनू • बीच में सफ़ेद लोगो) ================= -->
+  <!-- ================= 1. हेडर (बाएँ हिंदी लोगो + सेपरेटर + बीच में इंग्लिश लोगो • दाएँ 3-लाइन मेनू) ================= -->
   <header class="sticky top-0 z-40 bg-[#C8102E] border-b border-red-950/30 shadow-sm">
-    <div class="max-w-7xl mx-auto grid grid-cols-3 items-center px-4 sm:px-8 py-2">
-      <div class="flex items-center">
+    <div class="max-w-7xl mx-auto grid grid-cols-3 sm:flex sm:items-center sm:justify-between items-center px-3 sm:px-8 py-2 gap-2">
+      <!-- बायाँ: हिंदी लोगो + सेपरेटर -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="index.html" class="inline-flex items-center">
+          <img id="brandLogoImg" src="skgbnewswhite logo.png" alt="सब कुछ घर बैठे न्यूज़" class="h-9 sm:h-11 w-auto object-contain block" onerror="this.src='skgb.png'" />
+        </a>
+        <span class="h-6 w-[1px] bg-white/35 inline-block shrink-0" aria-hidden="true"></span>
+      </div>
+
+      <!-- मध्य (हिंदी लोगो व सेपरेटर के बाद, फ़ोन पर भी सेंटर में): नया इंग्लिश PNG लोगो -->
+      <div class="flex items-center justify-center sm:justify-start sm:flex-1 min-w-0">
+        <a href="index.html" class="inline-flex items-center bg-white px-2 py-1 rounded-sm shrink-0">
+          <img src="english logo.png" alt="Sabkuchh Ghar Baithe News" class="h-5 sm:h-6 w-auto object-contain block" onerror="this.src='skgb.png'" />
+        </a>
+      </div>
+
+      <!-- दायाँ: टॉप राइट 3-लाइन मेनू -->
+      <div class="flex items-center justify-end shrink-0">
         <button type="button" id="menuToggleBtn" onclick="openMobileDrawer(event)" aria-label="मेनू" class="p-1.5 text-white hover:opacity-80 transition cursor-pointer focus:outline-none">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
       </div>
-
-      <div class="flex items-center justify-center">
-        <a href="index.html" class="inline-flex items-center justify-center gap-2">
-          <img id="brandLogoImg" src="skgbnewswhite logo.png" alt="सब कुछ घर बैठे न्यूज़" class="hidden sm:block h-10 sm:h-11 w-auto object-contain" onerror="this.src='skgb.png'" />
-          <span class="sm:hidden inline-flex items-center bg-white px-2.5 py-1 rounded-sm">
-            <img src="english logo.png" alt="Sabkuchh Ghar Baithe News" class="h-6 w-auto object-contain block" onerror="this.src='skgb.png'" />
-          </span>
-        </a>
-      </div>
-
-      <div></div>
     </div>
   </header>
 
@@ -120,8 +125,8 @@
   </div>
 
   <!-- ================= हल्की ट्रांसपेरेंसी वाला डार्क साइडबार मेनू (3 लाइन क्लिक करने पर) ================= -->
-  <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px]" onclick="closeMobileDrawer(event)">
-    <aside class="w-44 max-w-[48vw] h-full bg-neutral-950/88 backdrop-blur-md text-white border-r border-white/10 p-3 sm:p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+  <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden bg-black/40" onclick="closeMobileDrawer(event)">
+    <aside class="w-56 max-w-[64vw] h-full bg-neutral-950/95 text-white border-r border-white/10 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
       <div class="space-y-5">
         <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
           <div class="flex items-center gap-2.5">

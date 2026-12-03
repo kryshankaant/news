@@ -2,7 +2,8 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="manifest" href="manifest.json" />
   <title>रिपोर्टर न्यूज़ डेस्क • सब कुछ घर बैठे न्यूज़</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,7 +108,7 @@
               <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold border border-emerald-200">APPROVED</span>
             </div>
             <p class="text-xs text-neutral-600 mt-0.5">
-              ग्राम पंचायत: <strong id="repPanchayatDisplay" class="text-neutral-900">-</strong> • ब्लॉक: <strong id="repBlockDisplay" class="text-neutral-900">-</strong>
+              ग्राम पंचायत: <strong id="repPanchayatDisplay" class="text-neutral-900">-</strong> • ब्लॉक: <strong id="repBlockDisplay" class="text-neutral-900">-</strong> • ज़िला: <strong id="repDistrictDisplay" class="text-neutral-900">-</strong>
             </p>
           </div>
         </div>
@@ -159,7 +160,16 @@
               class="w-full px-4 py-3 rounded-xl bg-white border border-neutral-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600"></textarea>
           </div>
 
-          <!-- फ़ोटो अपलोड (केवल इमेज - वीडियो नहीं) -->
+          <!-- YouTube वीडियो लिंक (वैकल्पिक — जिस खबर में वीडियो हो उसी का लिंक दें) -->
+          <div>
+            <label class="block text-xs font-bold text-neutral-800 mb-1.5">YouTube वीडियो लिंक (वैकल्पिक)</label>
+            <input type="url" id="newsYoutubeUrl"
+              placeholder="उदाहरण: https://www.youtube.com/watch?v=... या https://youtu.be/..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-600" />
+            <p class="text-[10px] text-neutral-500 mt-1">यदि खबर के साथ YouTube वीडियो है तो लिंक डालें; मुख्य इमेज के ऊपर प्ले बटन दिखेगा। वीडियो न हो तो खाली छोड़ दें।</p>
+          </div>
+
+          <!-- फ़ोटो अपलोड -->
           <div>
             <label class="block text-xs font-bold text-neutral-800 mb-1.5">घटनास्थल की फ़ोटो संलग्न करें (वैकल्पिक / अनुशंसित)</label>
             <div class="border-2 border-dashed border-neutral-300 rounded-2xl p-4 text-center bg-neutral-50/70 hover:border-red-400 transition">
@@ -219,7 +229,7 @@
 
   <script>
     // अपना नया डिप्लॉय किया गया Apps Script Web App URL यहाँ डालें:
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0J7GrsmXcCyAj8gQnSxAYg_PXMcmhN_r_gj-lXeYV55_GIlt9yrtzHxbUDT5xKQ7c/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdHR9AimQ-7gwEVL4OKMTDVeZpkCjNvWcszgCVQyRCRCgdpXtIvtUSc5zuHQtMfeh0/exec";
 
     let currentReporter = null;
     let compressedPhotoBase64 = "";
@@ -304,7 +314,9 @@
       document.getElementById("reporterStudio").classList.remove("hidden");
       document.getElementById("repNameDisplay").innerText = user.name;
       document.getElementById("repPanchayatDisplay").innerText = user.panchayat;
-      document.getElementById("repBlockDisplay").innerText = user.block;
+      document.getElementById("repBlockDisplay").innerText = user.block || "-";
+      const distEl = document.getElementById("repDistrictDisplay");
+      if (distEl) distEl.innerText = (user.district || "Aligarh") + (user.tahsil ? " (" + user.tahsil + ")" : "");
       loadMySubmittedNews();
     }
 
@@ -381,11 +393,14 @@
         action: "submitNews",
         mobile: currentReporter.mobile,
         reporterName: currentReporter.name,
+        district: currentReporter.district || "Aligarh",
+        tahsil: currentReporter.tahsil || "",
         panchayat: currentReporter.panchayat,
         block: currentReporter.block,
         category: document.getElementById("newsCategory").value,
         headline: document.getElementById("newsHeadline").value.trim(),
         newsBody: document.getElementById("newsBody").value.trim(),
+        youtubeUrl: document.getElementById("newsYoutubeUrl").value.trim(),
         photoBase64: compressedPhotoBase64,
         photoMimeType: compressedPhotoMime
       };
